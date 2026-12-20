@@ -1,0 +1,210 @@
+{
+  "id": "q06_tax",
+  "title": "First Tax Return",
+  "tagline": "Freelancer, employee, or brave first-timer: file it.",
+  "district": "tax_tower",
+  "icon": "calculator",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "Federal Board of Revenue (official website / IRIS portal) — verify before launch"
+  ],
+  "intake": [
+    {
+      "id": "kind",
+      "q": "How do you earn?",
+      "options": [
+        "Salaried job",
+        "Freelancing / remote work",
+        "Small business",
+        "A mix"
+      ]
+    },
+    {
+      "id": "ntn",
+      "q": "Do you have a tax number (NTN)?",
+      "options": [
+        "Yes",
+        "No, need to register",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "records",
+      "q": "Are your income records organised?",
+      "options": [
+        "Spreadsheet ready",
+        "Bank statements only",
+        "Shoebox method"
+      ]
+    },
+    {
+      "id": "deadline",
+      "q": "Do you know this year's filing deadline?",
+      "options": [
+        "Yes",
+        "No — that is why I am here"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "type": "documents",
+      "where": "home",
+      "title": "Gather your records",
+      "body": "Munshi opens a spreadsheet like a treasure map. 'Tax is just storytelling with receipts. Make it a true story.'",
+      "tip": "Keep records year-round; reconstructing a year in a weekend is a boss fight.",
+      "docs": [
+        {
+          "id": "national_id",
+          "label": "National ID card details"
+        },
+        {
+          "id": "income_proof",
+          "label": "Salary slips or client payment records"
+        },
+        {
+          "id": "bank_statements",
+          "label": "Bank statements for the tax year"
+        },
+        {
+          "id": "tax_deducted",
+          "label": "Certificates of tax already deducted, if any"
+        },
+        {
+          "id": "expenses",
+          "label": "Business expense records, if self-employed"
+        }
+      ],
+      "decoys": [
+        "Screenshots of half your invoices",
+        "A confident guess at your income",
+        "Last year's numbers with the year changed"
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "form",
+      "where": "tax_tower",
+      "title": "Register for a tax number",
+      "body": "If you do not have an NTN (National Tax Number), registration happens through the official online portal. Your ID card number usually anchors it.",
+      "tip": "Use only the official portal; never share your password with anyone."
+    },
+    {
+      "id": "s3",
+      "type": "counter",
+      "where": "tax_tower",
+      "title": "Help desk",
+      "body": "The patient clerk at the tax help desk: 'First return? Good. Most people fear the form; the form fears organised people.'",
+      "tip": "Ask which form applies to your income type before you start.",
+      "clerk": "patient",
+      "choices": [
+        {
+          "text": "Explain your income type and ask which form applies",
+          "correct": true,
+          "feedback": "'Salaried plus freelance? Here is exactly your form.'"
+        },
+        {
+          "text": "Ask someone to just file it with your password",
+          "correct": false,
+          "feedback": "Never share portal passwords. File yourself or use a registered professional properly."
+        },
+        {
+          "text": "Guess the form that looks shortest",
+          "correct": false,
+          "feedback": "Shortest form, longest correction process."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "boss",
+      "where": "tax_tower",
+      "title": "Boss: System Down",
+      "body": "A dusty monitor monster spins its loading wheel like a hypnotist. The portal is having a moment.",
+      "tip": "File well before the deadline; portals get crowded at the end.",
+      "boss": "boss_system_down"
+    },
+    {
+      "id": "s5",
+      "type": "form",
+      "where": "tax_tower",
+      "title": "Fill the return",
+      "body": "Income, deductions, tax already paid. Section by section, saving as you go. Munshi brings biscuits. This is a marathon, not a sprint.",
+      "tip": "Match figures to documents, not memory."
+    },
+    {
+      "id": "s6",
+      "type": "twist",
+      "where": "tax_tower",
+      "title": "Twist: a missing certificate",
+      "body": "One employer certificate is missing. You request it, note the amount from payslips meanwhile, and do not invent numbers.",
+      "tip": "Request deduction certificates early in the season."
+    },
+    {
+      "id": "s7",
+      "type": "payment",
+      "where": "tax_tower",
+      "title": "Pay any balance due",
+      "body": "If tax remains payable, pay through official banking channels and keep the payment proof with your return.",
+      "tip": "Check the official portal for amounts and channels; never pay cash to individuals."
+    },
+    {
+      "id": "s8",
+      "type": "outcome",
+      "where": "tax_tower",
+      "title": "Acknowledgment received",
+      "body": "Submit, and save the acknowledgment receipt. You are now a filer — with the status and peace of mind that brings.",
+      "tip": "Save the acknowledgment PDF in two places."
+    }
+  ],
+  "mistakes": [
+    "Filing on the deadline day when the portal is crowded",
+    "Guessing income instead of using records",
+    "Sharing portal password with strangers",
+    "Forgetting tax already deducted by employer/bank"
+  ],
+  "glossary": [
+    "NTN",
+    "filer",
+    "tax return",
+    "deduction certificate",
+    "acknowledgment"
+  ],
+  "outcome": {
+    "stars": [
+      60,
+      80,
+      95
+    ],
+    "certificate": "cert_tax",
+    "rank": [
+      "Rookie Applicant",
+      "Queue Survivor",
+      "Paperwork Pilot",
+      "Grand Munshi"
+    ]
+  },
+  "checklist": {
+    "documents": [
+      "ID card details",
+      "Salary slips / client payment records",
+      "Bank statements",
+      "Tax deduction certificates",
+      "Expense records if self-employed"
+    ],
+    "steps": [
+      "Register for NTN on the official portal if needed",
+      "Organise income and deduction records",
+      "Choose the correct form for your income type",
+      "Fill, save, review against documents",
+      "Pay any balance via official channels",
+      "Submit and save acknowledgment"
+    ],
+    "tips": [
+      "File weeks before the deadline",
+      "Never share your portal password",
+      "This is general guidance, not tax advice — consult a professional for complex cases"
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "id": "q04_newborn",
+  "title": "Register a Newborn",
+  "tagline": "A tiny human, a surprisingly large folder.",
+  "district": "registry_row",
+  "icon": "baby",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "Union Council / local government registration (official guidance) — verify before launch"
+  ],
+  "intake": [
+    {
+      "id": "when",
+      "q": "How recent is the birth?",
+      "options": [
+        "Within the last few weeks",
+        "A few months ago",
+        "Over a year ago (late registration)"
+      ]
+    },
+    {
+      "id": "where",
+      "q": "Where was the baby born?",
+      "options": [
+        "Hospital",
+        "At home",
+        "Abroad"
+      ]
+    },
+    {
+      "id": "parents",
+      "q": "Do both parents have ID cards?",
+      "options": [
+        "Yes",
+        "One needs updating",
+        "Not yet sorted"
+      ]
+    },
+    {
+      "id": "name",
+      "q": "Is the baby's name final and spelled consistently?",
+      "options": [
+        "Yes, locked in",
+        "Still debating with grandparents"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "type": "documents",
+      "where": "home",
+      "title": "Gather your documents",
+      "body": "Munshi speaks softly; the baby is asleep and so is the folder, briefly. 'Hospital paper first. Everything grows from that.'",
+      "tip": "Exact requirements vary by area — confirm with your local union council office.",
+      "docs": [
+        {
+          "id": "hospital_paper",
+          "label": "Hospital birth notification / discharge paper"
+        },
+        {
+          "id": "parent_ids",
+          "label": "Both parents' ID cards (originals and copies)"
+        },
+        {
+          "id": "marriage_cert",
+          "label": "Parents' marriage registration certificate, if asked"
+        },
+        {
+          "id": "form",
+          "label": "Birth registration form from the union council"
+        },
+        {
+          "id": "family_record",
+          "label": "Family registration details, if you have them"
+        }
+      ],
+      "decoys": [
+        "A cute photo of the baby as the only document",
+        "The hospital bill with no birth details",
+        "Grandmother's handwritten family tree (lovely, not official)"
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "queue",
+      "where": "registry_row",
+      "title": "At the union council",
+      "body": "Registry Row smells of old ledgers and chai. A ceiling fan wobbles heroically. Filey naps on a ledger.",
+      "tip": "Union council = your local registration office for births, marriages and deaths."
+    },
+    {
+      "id": "s3",
+      "type": "counter",
+      "where": "registry_row",
+      "title": "At the counter",
+      "body": "The patient clerk smiles at the sleeping baby. 'Birth registration? Hospital paper, parents' IDs, and the name — spelled how?'",
+      "tip": "Decide the exact spelling before you arrive; changing it later is a whole new quest.",
+      "clerk": "patient",
+      "choices": [
+        {
+          "text": "Present hospital paper, IDs, and the agreed spelling",
+          "correct": true,
+          "feedback": "'Beautiful name.' She writes it carefully, letter by letter."
+        },
+        {
+          "text": "Say the name is still being voted on",
+          "correct": false,
+          "feedback": "The register cannot record 'maybe Ahmed, maybe not'."
+        },
+        {
+          "text": "Ask to register without the hospital paper",
+          "correct": false,
+          "feedback": "The hospital paper is the root of the record. Bring it."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "boss",
+      "where": "registry_row",
+      "title": "Boss: The Late Fee Dragon",
+      "body": "A coin-and-calendar dragon coils around the register, ticker tape smouldering. It grows with every month of delay.",
+      "tip": "Register promptly; late registration usually means extra steps and fees — check locally.",
+      "boss": "boss_late_fee"
+    },
+    {
+      "id": "s5",
+      "type": "form",
+      "where": "registry_row",
+      "title": "The register entry",
+      "body": "Names, dates, parents' details — written into the big book and the computer. Read it back before it is finalised.",
+      "tip": "Check dates twice; a wrong birth date follows a person forever."
+    },
+    {
+      "id": "s6",
+      "type": "payment",
+      "where": "registry_row",
+      "title": "Fee and receipt",
+      "body": "A small official fee may apply, varying by area and timing. Pay at the counter, take the receipt.",
+      "tip": "Check the official/local guidance for the current amount."
+    },
+    {
+      "id": "s7",
+      "type": "twist",
+      "where": "registry_row",
+      "title": "Twist: spelling duel",
+      "body": "Two relatives, two spellings, one register. Munshi referees with tea. The parents' chosen spelling wins — as it should.",
+      "tip": "Parents decide; write the spelling on paper before you go."
+    },
+    {
+      "id": "s8",
+      "type": "outcome",
+      "where": "registry_row",
+      "title": "Birth certificate issued",
+      "body": "You receive the birth certificate, and the child's record joins the national system in due course. Frame a copy; file the original.",
+      "tip": "Keep digital photos of the certificate in two places."
+    }
+  ],
+  "mistakes": [
+    "Waiting months and triggering late-registration steps",
+    "Name spelling not agreed before arrival",
+    "Missing hospital birth paper",
+    "Wrong birth date copied into the register"
+  ],
+  "glossary": [
+    "union council",
+    "birth certificate",
+    "family registration",
+    "attested copy",
+    "register"
+  ],
+  "outcome": {
+    "stars": [
+      60,
+      80,
+      95
+    ],
+    "certificate": "cert_newborn",
+    "rank": [
+      "Rookie Applicant",
+      "Queue Survivor",
+      "Paperwork Pilot",
+      "Grand Munshi"
+    ]
+  },
+  "checklist": {
+    "documents": [
+      "Hospital birth notification paper",
+      "Both parents' ID cards (originals + copies)",
+      "Marriage registration certificate if asked",
+      "Agreed name spelling, written down"
+    ],
+    "steps": [
+      "Confirm requirements with your union council",
+      "Visit with hospital paper and parents' IDs",
+      "Register the birth; check spelling and dates",
+      "Pay any official fee; keep receipt",
+      "Collect birth certificate; store safely"
+    ],
+    "tips": [
+      "Register early — late means extra steps",
+      "Parents agree the spelling at home, not at the counter",
+      "Photograph the certificate the same day"
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "id": "q05_marriage",
+  "title": "Register a Marriage",
+  "tagline": "Two hearts, one register, several witnesses.",
+  "district": "registry_row",
+  "icon": "rings",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "Union Council / local government registration (official guidance) — verify before launch"
+  ],
+  "intake": [
+    {
+      "id": "where",
+      "q": "Where was/will the marriage be solemnised?",
+      "options": [
+        "Locally, in Pakistan",
+        "Abroad",
+        "Already done, need registration"
+      ]
+    },
+    {
+      "id": "ids",
+      "q": "Do both partners have valid ID cards?",
+      "options": [
+        "Yes",
+        "One needs updating",
+        "Name change planned after"
+      ]
+    },
+    {
+      "id": "witnesses",
+      "q": "Are your witnesses available with their ID cards?",
+      "options": [
+        "Yes, lined up",
+        "Still herding them"
+      ]
+    },
+    {
+      "id": "copies",
+      "q": "Do you have copies of the marriage contract?",
+      "options": [
+        "Yes, several",
+        "Only the original",
+        "Not yet"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "type": "documents",
+      "where": "home",
+      "title": "Gather your documents",
+      "body": "Munshi straightens his cardigan. 'A wedding is a day. Registration is forever — in a good way. Folder, please.'",
+      "tip": "Confirm exact requirements with your union council; they vary by area.",
+      "docs": [
+        {
+          "id": "nikah_nama",
+          "label": "Marriage contract (nikah nama) — original and copies"
+        },
+        {
+          "id": "bride_id",
+          "label": "Bride's ID card (original and copy)"
+        },
+        {
+          "id": "groom_id",
+          "label": "Groom's ID card (original and copy)"
+        },
+        {
+          "id": "witness_ids",
+          "label": "Witnesses' ID card copies"
+        },
+        {
+          "id": "photos",
+          "label": "Recent photos if your office asks for them"
+        }
+      ],
+      "decoys": [
+        "Wedding invitation cards as ID",
+        "A photo album instead of the contract",
+        "Unsigned contract copies"
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "queue",
+      "where": "registry_row",
+      "title": "Registry Row, again",
+      "body": "Garlands on a rickshaw outside, ledgers inside. Filey wears a tiny paper flower. Nobody knows how.",
+      "tip": "Both partners may need to attend — confirm before you go."
+    },
+    {
+      "id": "s3",
+      "type": "counter",
+      "where": "registry_row",
+      "title": "At the counter",
+      "body": "The chatty clerk beams. 'Mubarak! Contract, IDs, witnesses — let's make it official-official.'",
+      "tip": "Bring witnesses' ID copies even if they cannot attend; ask what your office requires.",
+      "clerk": "chatty",
+      "choices": [
+        {
+          "text": "Present contract, both IDs, and witness copies",
+          "correct": true,
+          "feedback": "'Complete folder. You two will do well.'"
+        },
+        {
+          "text": "Say the witnesses are on their way, probably",
+          "correct": false,
+          "feedback": "Probably is not a witness. Confirm attendance first."
+        },
+        {
+          "text": "Ask to register from a photo of the contract only",
+          "correct": false,
+          "feedback": "The original contract matters. Bring it, guard it."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "boss",
+      "where": "registry_row",
+      "title": "Boss: The Wrong Spelling",
+      "body": "A mound of jumbled letters in a ruler dunce cap blocks the register. It feeds on mismatched spellings.",
+      "tip": "Names must match ID cards exactly, letter for letter.",
+      "boss": "boss_wrong_spelling"
+    },
+    {
+      "id": "s5",
+      "type": "form",
+      "where": "registry_row",
+      "title": "Check the register entry",
+      "body": "Both names, ID numbers, dates, witnesses. Read every line like it is your wedding vows. It kind of is.",
+      "tip": "Fix errors now; corrections later take extra visits."
+    },
+    {
+      "id": "s6",
+      "type": "payment",
+      "where": "registry_row",
+      "title": "Fee and receipt",
+      "body": "Pay the official fee at the counter and keep the receipt. Amounts vary by area — check local guidance for the current amount.",
+      "tip": "Ask how many certified copies you can get; extras are useful."
+    },
+    {
+      "id": "s7",
+      "type": "twist",
+      "where": "registry_row",
+      "title": "Twist: name change question",
+      "body": "'Will the bride update her ID card name?' Munshi notes: 'Optional, personal, and a separate process if chosen.'",
+      "tip": "Decide together; there is no rush and no obligation."
+    },
+    {
+      "id": "s8",
+      "type": "outcome",
+      "where": "registry_row",
+      "title": "Marriage certificate issued",
+      "body": "The computerised marriage registration certificate is issued, typically the same visit or within days. Two copies: one framed, one filed.",
+      "tip": "Store digital copies somewhere both partners can reach."
+    }
+  ],
+  "mistakes": [
+    "Names spelled differently on contract and ID cards",
+    "Witnesses unavailable or without ID copies",
+    "Only bringing a photo of the contract",
+    "Not checking the register entry before it is final"
+  ],
+  "glossary": [
+    "nikah nama",
+    "union council",
+    "marriage registration certificate",
+    "attested copy",
+    "witness"
+  ],
+  "outcome": {
+    "stars": [
+      60,
+      80,
+      95
+    ],
+    "certificate": "cert_marriage",
+    "rank": [
+      "Rookie Applicant",
+      "Queue Survivor",
+      "Paperwork Pilot",
+      "Grand Munshi"
+    ]
+  },
+  "checklist": {
+    "documents": [
+      "Marriage contract original + copies",
+      "Both partners' ID cards (originals + copies)",
+      "Witnesses' ID copies",
+      "Photos if your office asks"
+    ],
+    "steps": [
+      "Confirm requirements with your union council",
+      "Attend with contract, IDs and witnesses as required",
+      "Check register entry letter by letter",
+      "Pay official fee; get receipt and copies",
+      "Store certificate safely; share digital copies"
+    ],
+    "tips": [
+      "Spellings must match ID cards exactly",
+      "Get extra certified copies while you are there",
+      "Check local guidance for the current amount"
+    ]
+  }
+}

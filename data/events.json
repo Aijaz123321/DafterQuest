@@ -1,0 +1,74 @@
+[
+  {
+    "id": "power_cut",
+    "name": "Power Cut",
+    "line": "Lights flicker, the fan sighs to a stop, and a generator coughs awake somewhere behind the building.",
+    "effect": "Lights dim, fan slows, then warm generator light returns."
+  },
+  {
+    "id": "system_down",
+    "name": "System Down",
+    "line": "The display board freezes mid-number. The clerk taps the monitor. The monitor remains unimpressed.",
+    "effect": "Board freezes; queue groans; wait begins."
+  },
+  {
+    "id": "lunch_break",
+    "name": "Lunch Break",
+    "line": "CLANG. The shutter drops. A hand-written sign swings: back in 30 minutes.",
+    "effect": "Counter closes briefly; queue relaxes and sits."
+  },
+  {
+    "id": "rain",
+    "name": "Monsoon Rain",
+    "line": "Rain hammers the awning, umbrellas bloom, and puddles redraw the courtyard map.",
+    "effect": "Rain particles, umbrellas, wet reflections."
+  },
+  {
+    "id": "token_machine_empty",
+    "name": "Token Machine Out of Paper",
+    "line": "The token machine whirs, thinks, and produces absolutely nothing. A repair gag begins.",
+    "effect": "Token printing pauses; guard hand-writes numbers."
+  },
+  {
+    "id": "copy_shop_queue",
+    "name": "Photocopy Shop Queue",
+    "line": "Everyone needs one more copy. The copy shop queue becomes a quest within the quest.",
+    "effect": "Side queue forms at the copy shop."
+  },
+  {
+    "id": "vip_road_closure",
+    "name": "Road Closure",
+    "line": "Sirens, barriers, a traffic jam of legend. Half the queue arrives fashionably late.",
+    "effect": "Street traffic stalls; horns and delays."
+  },
+  {
+    "id": "wrong_window",
+    "name": "Wrong Window",
+    "line": "You have been queuing beautifully — at the wrong window. The guard points, kindly.",
+    "effect": "Player redirected; lesson learned."
+  },
+  {
+    "id": "kind_stranger",
+    "name": "A Kind Stranger",
+    "line": "A stranger shares a pen, a tip, and the exact window number you needed.",
+    "effect": "Patience refills; helpful hint given."
+  },
+  {
+    "id": "chai_round",
+    "name": "Chai Round",
+    "line": "The chai vendor makes his rounds. Morale rises measurably.",
+    "effect": "Crowd mood improves; steam particles."
+  },
+  {
+    "id": "heat_wave",
+    "name": "Heat Wave",
+    "line": "The fan wobbles, files become fans, and the water cooler is suddenly very popular.",
+    "effect": "Fanning animations; heat shimmer."
+  },
+  {
+    "id": "pigeon_visit",
+    "name": "Filey Visits",
+    "line": "Filey lands on the display board, inspects the numbers, and approves of yours.",
+    "effect": "Pigeon animation; small patience boost."
+  }
+]

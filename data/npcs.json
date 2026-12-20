@@ -1,0 +1,183 @@
+[
+  {
+    "id": "munshi",
+    "name": "Munshi Mehboob",
+    "desc": "Your guide: kind older clerk, round glasses, pen behind ear, ink-stained thumb.",
+    "lines": [
+      "Folder ready? Then we are already winning.",
+      "Spell it like the birth record, beta.",
+      "Chai first, panic never."
+    ]
+  },
+  {
+    "id": "filey",
+    "name": "Filey the Pigeon",
+    "desc": "A pigeon with a tiny paper clip on its leg; flies ahead to mark your next stop.",
+    "lines": [
+      "Coo. (That means window three.)",
+      "Coo coo. (Token safe? Good.)"
+    ]
+  },
+  {
+    "id": "clerk_patient",
+    "name": "Patient Clerk",
+    "desc": "Calm, spectacles on a chain, explains everything twice happily.",
+    "lines": [
+      "Take your time, documents in order.",
+      "Next, please — and good morning."
+    ]
+  },
+  {
+    "id": "clerk_strict",
+    "name": "Strict Clerk",
+    "desc": "Thick mustache, tidy desk, ruler-aligned papers.",
+    "lines": [
+      "Challan?",
+      "Documents. In order."
+    ]
+  },
+  {
+    "id": "clerk_chatty",
+    "name": "Chatty Clerk",
+    "desc": "Cheerful, talks with his hands, knows everyone's cousin.",
+    "lines": [
+      "Mubarak! Complete folder, I can tell.",
+      "Window two, and tell them I sent you."
+    ]
+  },
+  {
+    "id": "clerk_sleepy",
+    "name": "Sleepy Clerk",
+    "desc": "Heavy eyelids, big mug, wakes with professional speed.",
+    "lines": [
+      "Hmm? Yes — new connection, documents please.",
+      "Survey will call. Keep the phone near."
+    ]
+  },
+  {
+    "id": "guard",
+    "name": "Security Guard",
+    "desc": "Checks tokens, directs queues, has seen everything twice.",
+    "lines": [
+      "First cards, left queue. Renewals, right.",
+      "Token ready, please."
+    ]
+  },
+  {
+    "id": "queue_uncle",
+    "name": "Queue Uncle",
+    "desc": "Woolen waistcoat, thermos, patient scowl, folder under arm.",
+    "lines": [
+      "In my day, queues had character.",
+      "Beta, copies ready?"
+    ]
+  },
+  {
+    "id": "queue_aunty",
+    "name": "Queue Aunty",
+    "desc": "Large folder, shoulder bag, assertive posture, zero nonsense.",
+    "lines": [
+      "I have copies of the copies.",
+      "Window three. I checked twice."
+    ]
+  },
+  {
+    "id": "queue_student",
+    "name": "College Student",
+    "desc": "Hoodie, headphones, phone, first ID card energy.",
+    "lines": [
+      "Bro, is this the first-card line?",
+      "My photo better not be blurry."
+    ]
+  },
+  {
+    "id": "queue_mother",
+    "name": "Young Mother",
+    "desc": "Toddler on hip, diaper bag, tired but cheerful.",
+    "lines": [
+      "Shh, almost our turn.",
+      "Hospital paper is right here, I checked."
+    ]
+  },
+  {
+    "id": "queue_laborer",
+    "name": "Working Man",
+    "desc": "Faded shirt, cloth bundle, weathered hands, quiet dignity.",
+    "lines": [
+      "Sir, which window for renewal?",
+      "I took the day off for this."
+    ]
+  },
+  {
+    "id": "queue_businessman",
+    "name": "Businessman",
+    "desc": "Crisp shirt, leather bag, phone on ear, impatient energy.",
+    "lines": [
+      "Yes, still in queue. No, cannot rush it.",
+      "Token 47? I am 52. Wonderful."
+    ]
+  },
+  {
+    "id": "queue_elder",
+    "name": "Elder with Cane",
+    "desc": "Slow, dignified, traditional cap, everyone makes way.",
+    "lines": [
+      "Take your time, child. The office will wait.",
+      "I registered my children here too."
+    ]
+  },
+  {
+    "id": "queue_teen",
+    "name": "Teenager",
+    "desc": "Recording everything, sneakers, main-character energy.",
+    "lines": [
+      "Day in my life: government office edition.",
+      "Wait, the board changed!"
+    ]
+  },
+  {
+    "id": "shortcut_guy",
+    "name": "The Shortcut Guy",
+    "desc": "Slick hair, sunglasses, offers a 'quick way'. A warning in human form — always refuse and use the proper process.",
+    "lines": [
+      "Psst. Why queue? I know a guy.",
+      "Quick way, small fee, no questions."
+    ]
+  },
+  {
+    "id": "copy_shop_owner",
+    "name": "Photocopy Shop Owner",
+    "desc": "Apron, paper dust, pen behind each ear. Hero of every queue.",
+    "lines": [
+      "Copies? Clear ones, coming up.",
+      "Two sets? Smart. Always two sets."
+    ]
+  },
+  {
+    "id": "chai_vendor",
+    "name": "Chai Vendor",
+    "desc": "Towel on shoulder, kettle in hand, morale department.",
+    "lines": [
+      "Chai! Garam chai!",
+      "Queue moves faster with chai. Science."
+    ]
+  },
+  {
+    "id": "driver_examiner",
+    "name": "Driving Examiner",
+    "desc": "Clipboard, whistle, silent judgement.",
+    "lines": [
+      "Mirrors. Seatbelt. Proceed.",
+      "Slow is fine. Sorry is not."
+    ]
+  },
+  {
+    "id": "officer",
+    "name": "Senior Officer",
+    "desc": "Formal suit, reading glasses on forehead, final approvals.",
+    "lines": [
+      "Documents in order? Approved.",
+      "Next file, please."
+    ]
+  }
+]

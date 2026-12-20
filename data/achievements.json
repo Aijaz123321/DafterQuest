@@ -1,0 +1,152 @@
+[
+  {
+    "id": "first_token",
+    "name": "First Token",
+    "desc": "Take your first queue token."
+  },
+  {
+    "id": "perfect_folder",
+    "name": "Perfect Folder",
+    "desc": "Choose all correct documents in a quest."
+  },
+  {
+    "id": "no_wrong_window",
+    "name": "No Wrong Window",
+    "desc": "Finish a quest without a wrong-window mistake."
+  },
+  {
+    "id": "rain_survivor",
+    "name": "Rain Survivor",
+    "desc": "Complete a step during the rain event."
+  },
+  {
+    "id": "photocopy_hero",
+    "name": "Photocopy Hero",
+    "desc": "Defeat the Photocopy Pile."
+  },
+  {
+    "id": "boss_slayer",
+    "name": "Boss Slayer",
+    "desc": "Defeat any boss."
+  },
+  {
+    "id": "boss_master",
+    "name": "Boss Master",
+    "desc": "Defeat all 10 bosses."
+  },
+  {
+    "id": "queue_survivor",
+    "name": "Queue Survivor",
+    "desc": "Finish any quest."
+  },
+  {
+    "id": "paperwork_pilot",
+    "name": "Paperwork Pilot",
+    "desc": "Earn 2 stars on any quest."
+  },
+  {
+    "id": "grand_munshi",
+    "name": "Grand Munshi",
+    "desc": "Earn 3 stars on any quest."
+  },
+  {
+    "id": "all_quests",
+    "name": "City Conquered",
+    "desc": "Complete all 8 quests."
+  },
+  {
+    "id": "id_holder",
+    "name": "Officially You",
+    "desc": "Complete the First ID Card quest."
+  },
+  {
+    "id": "passport_ready",
+    "name": "Ready to Fly",
+    "desc": "Complete the Passport quest."
+  },
+  {
+    "id": "licensed",
+    "name": "Licensed to Drive",
+    "desc": "Complete the Driving License quest."
+  },
+  {
+    "id": "new_parent",
+    "name": "Registered Parent",
+    "desc": "Complete the Newborn quest."
+  },
+  {
+    "id": "newlywed",
+    "name": "Officially Married",
+    "desc": "Complete the Marriage quest."
+  },
+  {
+    "id": "filer",
+    "name": "Proud Filer",
+    "desc": "Complete the Tax Return quest."
+  },
+  {
+    "id": "business_owner",
+    "name": "Open for Business",
+    "desc": "Complete the Business quest."
+  },
+  {
+    "id": "lights_on",
+    "name": "Lights On",
+    "desc": "Complete the Electricity quest."
+  },
+  {
+    "id": "early_bird",
+    "name": "Early Bird",
+    "desc": "Start a quest before the lunch break event."
+  },
+  {
+    "id": "patient_one",
+    "name": "Patience of a Saint",
+    "desc": "Finish a queue step without losing patience."
+  },
+  {
+    "id": "receipt_keeper",
+    "name": "Receipt Keeper",
+    "desc": "Keep every receipt in a quest."
+  },
+  {
+    "id": "spelling_bee",
+    "name": "Spelling Bee",
+    "desc": "Defeat the Wrong Spelling boss."
+  },
+  {
+    "id": "challan_champion",
+    "name": "Challan Champion",
+    "desc": "Defeat the Challan Serpent."
+  },
+  {
+    "id": "token_guardian",
+    "name": "Token Guardian",
+    "desc": "Defeat the Token Dragon."
+  },
+  {
+    "id": "system_whisperer",
+    "name": "System Whisperer",
+    "desc": "Survive a system-down event."
+  },
+  {
+    "id": "power_cut_pro",
+    "name": "Power Cut Pro",
+    "desc": "Survive a power-cut event."
+  },
+  {
+    "id": "chai_friend",
+    "name": "Chai Friend",
+    "desc": "Trigger the chai round event."
+  },
+  {
+    "id": "glossary_guru",
+    "name": "Glossary Guru",
+    "desc": "Read 20 glossary terms."
+  },
+  {
+    "id": "checklist_shared",
+    "name": "Pass It On",
+    "desc": "Export or share a checklist."
+  }
+]

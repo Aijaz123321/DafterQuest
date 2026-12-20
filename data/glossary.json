@@ -1,0 +1,278 @@
+[
+  {
+    "term": "attested copy",
+    "definition": "A photocopy verified and stamped by an authorised person as a true copy of the original."
+  },
+  {
+    "term": "affidavit",
+    "definition": "A written statement sworn or affirmed to be true, usually signed before an authorised officer."
+  },
+  {
+    "term": "stamp paper",
+    "definition": "Official paper with a printed stamp value, used for legal documents like agreements and deeds."
+  },
+  {
+    "term": "token",
+    "definition": "A numbered ticket that holds your place in a queue at an office."
+  },
+  {
+    "term": "challan",
+    "definition": "An official payment slip used to pay government fees through a bank or payment channel."
+  },
+  {
+    "term": "biometrics",
+    "definition": "Body-based identification such as fingerprints and facial photo, recorded digitally."
+  },
+  {
+    "term": "domicile",
+    "definition": "A certificate showing the district/area you permanently reside in, sometimes required for jobs or admissions."
+  },
+  {
+    "term": "union council",
+    "definition": "The local government office that registers births, marriages and deaths in an area."
+  },
+  {
+    "term": "national ID card",
+    "definition": "The official identity card issued to citizens, typically from age 18."
+  },
+  {
+    "term": "birth certificate",
+    "definition": "The official record of a birth, issued after registration with the local authority."
+  },
+  {
+    "term": "marriage registration certificate",
+    "definition": "The computerised certificate proving a marriage was registered with the union council."
+  },
+  {
+    "term": "nikah nama",
+    "definition": "The marriage contract document signed at the time of marriage."
+  },
+  {
+    "term": "family registration",
+    "definition": "The official record linking family members in the national database."
+  },
+  {
+    "term": "learner permit",
+    "definition": "A temporary permit allowing driving practice under conditions before the full license test."
+  },
+  {
+    "term": "endorsement",
+    "definition": "An added category or note on a license, e.g. for another vehicle type."
+  },
+  {
+    "term": "verification",
+    "definition": "The process of confirming documents or details are genuine and correct."
+  },
+  {
+    "term": "NTN",
+    "definition": "National Tax Number — your registration number with the tax authority."
+  },
+  {
+    "term": "filer",
+    "definition": "A person who files an annual tax return and appears on the official filers list."
+  },
+  {
+    "term": "tax return",
+    "definition": "The annual form declaring income, deductions and tax paid."
+  },
+  {
+    "term": "deduction certificate",
+    "definition": "Proof that tax was already deducted, e.g. by an employer or bank."
+  },
+  {
+    "term": "acknowledgment",
+    "definition": "The official receipt confirming your submission was received."
+  },
+  {
+    "term": "sole proprietor",
+    "definition": "A business owned by one person, the simplest business structure."
+  },
+  {
+    "term": "partnership deed",
+    "definition": "The written agreement between business partners, usually on stamp paper."
+  },
+  {
+    "term": "incorporation",
+    "definition": "Formally registering a company as a separate legal entity."
+  },
+  {
+    "term": "demand notice",
+    "definition": "The official bill stating charges to pay, e.g. for a new electricity connection."
+  },
+  {
+    "term": "meter",
+    "definition": "The device measuring electricity consumption at a premises."
+  },
+  {
+    "term": "load",
+    "definition": "The amount of electrical power a home or shop needs, measured in kilowatts."
+  },
+  {
+    "term": "survey",
+    "definition": "An official site visit to inspect premises before a connection or approval."
+  },
+  {
+    "term": "distribution company",
+    "definition": "The company that supplies electricity to your area and handles connections and billing."
+  },
+  {
+    "term": "photocopy",
+    "definition": "A paper copy of a document; offices often want copies alongside originals."
+  },
+  {
+    "term": "original",
+    "definition": "The genuine first document itself, not a copy."
+  },
+  {
+    "term": "counter",
+    "definition": "The desk/window where a clerk serves applicants."
+  },
+  {
+    "term": "queue",
+    "definition": "The line of people waiting their turn; token numbers usually decide the order."
+  },
+  {
+    "term": "receipt",
+    "definition": "Written proof of payment or submission — guard it until the process ends."
+  },
+  {
+    "term": "tracking number",
+    "definition": "A reference code to check the status of your application."
+  },
+  {
+    "term": "renewal",
+    "definition": "Extending a document's validity before or after it expires."
+  },
+  {
+    "term": "expiry date",
+    "definition": "The date after which a document is no longer valid."
+  },
+  {
+    "term": "correction",
+    "definition": "An official change to wrong details on a record or card."
+  },
+  {
+    "term": "replacement",
+    "definition": "A new document issued when the original is lost or damaged."
+  },
+  {
+    "term": "urgent category",
+    "definition": "A faster processing option for some documents, usually for a higher official fee."
+  },
+  {
+    "term": "processing time",
+    "definition": "How long an application typically takes; always an estimate, never a guarantee."
+  },
+  {
+    "term": "official fee",
+    "definition": "The government-set charge, payable only through official channels."
+  },
+  {
+    "term": "help desk",
+    "definition": "The counter where staff answer questions and direct you to the right window."
+  },
+  {
+    "term": "guard",
+    "definition": "Security staff who also direct queues and check tokens."
+  },
+  {
+    "term": "clerk",
+    "definition": "The office staff member who processes your documents at the counter."
+  },
+  {
+    "term": "officer",
+    "definition": "A senior official who approves or verifies applications."
+  },
+  {
+    "term": "register",
+    "definition": "The official book or database where births, marriages and similar records are entered."
+  },
+  {
+    "term": "witness",
+    "definition": "A person who attests they were present, e.g. at a marriage, often with ID copy required."
+  },
+  {
+    "term": "consent",
+    "definition": "Written permission, e.g. a landlord allowing a tenant's electricity connection."
+  },
+  {
+    "term": "rent agreement",
+    "definition": "The contract between landlord and tenant, sometimes needed as address proof."
+  },
+  {
+    "term": "proof of address",
+    "definition": "A document showing where you live, such as a utility bill or rent agreement."
+  },
+  {
+    "term": "passport-size photo",
+    "definition": "A small standard photo with plain background used on documents."
+  },
+  {
+    "term": "plain background",
+    "definition": "A simple light backdrop required for official photos so the face is clear."
+  },
+  {
+    "term": "fingerprint scanner",
+    "definition": "The device that records fingerprints for biometrics."
+  },
+  {
+    "term": "display board",
+    "definition": "The screen showing which token number is being served at each counter."
+  },
+  {
+    "term": "shutter",
+    "definition": "The rolling metal door of a counter or shop, famous for lunch breaks."
+  },
+  {
+    "term": "system down",
+    "definition": "When the computer system stops working and processing pauses."
+  },
+  {
+    "term": "power cut",
+    "definition": "A temporary loss of electricity; offices often switch to a generator."
+  },
+  {
+    "term": "generator",
+    "definition": "A machine producing backup electricity during power cuts."
+  },
+  {
+    "term": "chai",
+    "definition": "Tea — the unofficial fuel of every queue and office in the country."
+  },
+  {
+    "term": "folder",
+    "definition": "The file cover holding your documents; organised folders win counters."
+  },
+  {
+    "term": "munshi",
+    "definition": "A traditional word for a clerk or record-keeper; our guide Munshi Mehboob carries the name with pride."
+  },
+  {
+    "term": "daftar",
+    "definition": "Urdu for 'office' — the word behind 'Dafter Quest'."
+  },
+  {
+    "term": "mubarak",
+    "definition": "Congratulations — heard at weddings, registrations and successful counters."
+  },
+  {
+    "term": "inshallah",
+    "definition": "'God willing' — often heard with timelines; treat dates as estimates."
+  },
+  {
+    "term": "shortcut guy",
+    "definition": "The smooth talker offering unofficial 'quick ways'. Avoid; use the proper process."
+  },
+  {
+    "term": "certified copy",
+    "definition": "An official copy issued or verified by the issuing authority."
+  },
+  {
+    "term": "portal",
+    "definition": "The official website where applications or tax returns are filed online."
+  },
+  {
+    "term": "reference number",
+    "definition": "The code identifying your application in the system; note it down."
+  }
+]

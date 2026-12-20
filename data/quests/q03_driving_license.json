@@ -1,0 +1,218 @@
+{
+  "id": "q03_driving_license",
+  "title": "Driving License",
+  "tagline": "From learner's permit to parallel-parking hero.",
+  "district": "license_lane",
+  "icon": "car",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "Provincial traffic police / licensing authority (official website) — verify before launch"
+  ],
+  "intake": [
+    {
+      "id": "type",
+      "q": "What do you need?",
+      "options": [
+        "Learner permit",
+        "Regular license test",
+        "Renewal",
+        "International permit"
+      ]
+    },
+    {
+      "id": "age",
+      "q": "Do you meet the age requirement for this category?",
+      "options": [
+        "Yes",
+        "Not yet",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "id",
+      "q": "Do you have a valid national ID card?",
+      "options": [
+        "Yes",
+        "No, sorting that first"
+      ]
+    },
+    {
+      "id": "practice",
+      "q": "How is your driving practice going?",
+      "options": [
+        "Practised a lot",
+        "A little",
+        "I have watched many videos"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "type": "documents",
+      "where": "home",
+      "title": "Gather your documents",
+      "body": "Munshi puts on imaginary driving gloves. 'License Lane rewards the prepared and humbles the confident.'",
+      "tip": "Requirements vary by province and category — check your licensing authority's official site.",
+      "docs": [
+        {
+          "id": "national_id",
+          "label": "National ID card (original and copy)"
+        },
+        {
+          "id": "photos",
+          "label": "Recent passport-size photos"
+        },
+        {
+          "id": "learner",
+          "label": "Learner permit, if applying for the regular test"
+        },
+        {
+          "id": "medical",
+          "label": "Medical/fitness certificate if your category requires one"
+        },
+        {
+          "id": "fee",
+          "label": "Fee payment slip from the official channel"
+        }
+      ],
+      "decoys": [
+        "A photo of you sitting in a car",
+        "Your cousin's license",
+        "A video-game driving certificate"
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "queue",
+      "where": "license_lane",
+      "title": "Token at License Lane",
+      "body": "Engines tick, cones stand in judgement, and someone is reversing very, very slowly. Filey watches from a signpost.",
+      "tip": "Ask which window handles your category before queuing."
+    },
+    {
+      "id": "s3",
+      "type": "counter",
+      "where": "license_lane",
+      "title": "At the counter",
+      "body": "The chatty clerk grins. 'Learner or test today? Either way, documents first, heroics later.'",
+      "tip": "State your category clearly; each has its own queue and form.",
+      "clerk": "chatty",
+      "choices": [
+        {
+          "text": "Say your category and hand over documents in order",
+          "correct": true,
+          "feedback": "'Perfect. Window two, and good luck with the cones.'"
+        },
+        {
+          "text": "Say you drive better than everyone here",
+          "correct": false,
+          "feedback": "The cones have heard this before. The cones remain undefeated."
+        },
+        {
+          "text": "Ask to skip the learner stage",
+          "correct": false,
+          "feedback": "Stages exist for a reason, and the reason is everyone else's safety."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "form",
+      "where": "license_lane",
+      "title": "Theory: road signs",
+      "body": "Triangles warn, circles command, rectangles inform. The signs test is short, fair, and absolutely not guessable by vibes.",
+      "tip": "Learn the sign shapes first; meanings follow."
+    },
+    {
+      "id": "s5",
+      "type": "boss",
+      "where": "license_lane",
+      "title": "Boss: The Wrong Window",
+      "body": "A many-armed shutter monster points in twelve directions at once. Every arm says a different window number.",
+      "tip": "Confirm your window with the guard or help desk before you wait.",
+      "boss": "boss_wrong_window"
+    },
+    {
+      "id": "s6",
+      "type": "photo",
+      "where": "license_lane",
+      "title": "Photo and biometrics",
+      "body": "Photo, fingerprints, signature. Your license photo will witness every traffic stop of your life. Compose yourself.",
+      "tip": "Sign the way you will sign in future; consistency helps."
+    },
+    {
+      "id": "s7",
+      "type": "twist",
+      "where": "license_lane",
+      "title": "The driving test",
+      "body": "Mirrors, seatbelt, indicators, calm hands. The examiner's clipboard is silent, which is either very good or very bad.",
+      "tip": "Slow and correct beats fast and sorry, every time."
+    },
+    {
+      "id": "s8",
+      "type": "payment",
+      "where": "license_lane",
+      "title": "Fees and receipt",
+      "body": "Pay only through official channels and keep the receipt. Check the official site for the current amount for your category.",
+      "tip": "No receipt, no proof. Keep it until the license is in your wallet."
+    },
+    {
+      "id": "s9",
+      "type": "outcome",
+      "where": "license_lane",
+      "title": "License issued",
+      "body": "Your license is issued or sent for delivery, typically within days to a few weeks depending on province and category. Drive like Munshi is watching. He is.",
+      "tip": "Note your renewal date now; future you is busy."
+    }
+  ],
+  "mistakes": [
+    "Arriving without a learner permit for the regular test",
+    "Not learning road signs before the theory test",
+    "Waiting at the wrong window",
+    "Overconfidence at the cones"
+  ],
+  "glossary": [
+    "learner permit",
+    "biometrics",
+    "challan",
+    "token",
+    "endorsement"
+  ],
+  "outcome": {
+    "stars": [
+      60,
+      80,
+      95
+    ],
+    "certificate": "cert_license",
+    "rank": [
+      "Rookie Applicant",
+      "Queue Survivor",
+      "Paperwork Pilot",
+      "Grand Munshi"
+    ]
+  },
+  "checklist": {
+    "documents": [
+      "National ID card (original + copy)",
+      "Recent photos",
+      "Learner permit if testing for regular license",
+      "Medical certificate if required",
+      "Fee slip from official channel"
+    ],
+    "steps": [
+      "Check category requirements on the official site",
+      "Get learner permit and practise legally",
+      "Theory test on road signs",
+      "Driving test",
+      "Photo, biometrics, fee, receipt",
+      "Collect license; note renewal date"
+    ],
+    "tips": [
+      "Practise parking until it is boring",
+      "Check the official site for the current amount",
+      "Mirrors, seatbelt, indicators — in that order"
+    ]
+  }
+}

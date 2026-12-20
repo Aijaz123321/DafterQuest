@@ -1,0 +1,702 @@
+[
+  {
+    "id": "boss_photocopy",
+    "name": "The Photocopy Pile",
+    "lesson": "Carry clear, complete copies of every document.",
+    "intro": "Ahh, a fresh applicant! Do you have your copies? All of them? Clear? Not like the last person's, which looked like a weather map?",
+    "questions": [
+      {
+        "q": "You are told to bring copies. What do you check?",
+        "choices": [
+          {
+            "text": "Every page is readable and complete",
+            "correct": true,
+            "feedback": "The Pile shrinks. Readable copies are its weakness."
+          },
+          {
+            "text": "The paper is a nice colour",
+            "correct": false,
+            "feedback": "Pretty paper, unreadable text. The Pile grows."
+          },
+          {
+            "text": "Nothing — the clerk will fix it",
+            "correct": false,
+            "feedback": "The clerk will send you to the copy shop. The Pile knows this."
+          }
+        ]
+      },
+      {
+        "q": "Your copy cuts off the bottom line. What now?",
+        "choices": [
+          {
+            "text": "Re-copy it fully before queuing",
+            "correct": true,
+            "feedback": "One minute now saves one day later."
+          },
+          {
+            "text": "Hope nobody reads the bottom",
+            "correct": false,
+            "feedback": "They read the bottom. They always read the bottom."
+          },
+          {
+            "text": "Write the missing line by hand",
+            "correct": false,
+            "feedback": "Handwritten additions raise eyebrows and questions."
+          }
+        ]
+      },
+      {
+        "q": "How many copies is smart?",
+        "choices": [
+          {
+            "text": "The asked number, plus one spare set",
+            "correct": true,
+            "feedback": "A spare set is cheap insurance."
+          },
+          {
+            "text": "Exactly one, living dangerously",
+            "correct": false,
+            "feedback": "One coffee spill from disaster."
+          },
+          {
+            "text": "Fifty, just in case",
+            "correct": false,
+            "feedback": "The Pile respects enthusiasm but your bag does not."
+          }
+        ]
+      }
+    ],
+    "defeat": "Defeated by a tidy folder! The shame!",
+    "takeaway": "Check every copy before you queue. A blurry page can cost a whole day."
+  },
+  {
+    "id": "boss_wrong_stamp",
+    "name": "The Wrong Stamp",
+    "lesson": "Use the correct stamp paper and official stamps for each document.",
+    "intro": "I am the Stamp of Almost! Wrong value, wrong paper, wrong day — choose your doom!",
+    "questions": [
+      {
+        "q": "Before buying stamp paper, you should…",
+        "choices": [
+          {
+            "text": "Confirm the required value for your document",
+            "correct": true,
+            "feedback": "Correct value, correct paper, no drama."
+          },
+          {
+            "text": "Buy the prettiest one",
+            "correct": false,
+            "feedback": "Beauty is not a denomination."
+          },
+          {
+            "text": "Reuse an old stamped paper",
+            "correct": false,
+            "feedback": "Old stamps tell old stories. Clerks notice."
+          }
+        ]
+      },
+      {
+        "q": "A document needs attestation. That means…",
+        "choices": [
+          {
+            "text": "An authorised person verifies the copy/signature",
+            "correct": true,
+            "feedback": "Exactly — attested means officially witnessed."
+          },
+          {
+            "text": "You sign it twice, harder",
+            "correct": false,
+            "feedback": "Pressure is not authority."
+          },
+          {
+            "text": "A friend stamps it with a potato",
+            "correct": false,
+            "feedback": "Creative. Invalid. Delicious, but invalid."
+          }
+        ]
+      },
+      {
+        "q": "Your deed is on the wrong stamp value. Best move?",
+        "choices": [
+          {
+            "text": "Redo it correctly before submitting",
+            "correct": true,
+            "feedback": "Fixing early is cheaper than rejection."
+          },
+          {
+            "text": "Submit and hope",
+            "correct": false,
+            "feedback": "Hope is not a filing strategy."
+          },
+          {
+            "text": "Add a bigger signature",
+            "correct": false,
+            "feedback": "Size does not cure value."
+          }
+        ]
+      }
+    ],
+    "defeat": "Stamped out by correctness!",
+    "takeaway": "Confirm stamp requirements before you buy or sign."
+  },
+  {
+    "id": "boss_blurry_photo",
+    "name": "The Blurry Photo",
+    "lesson": "Bring clear photos with a plain background, exactly as specified.",
+    "intro": "Is that you? Is that a thumb? Is that modern art? I am every rejected photo ever taken!",
+    "questions": [
+      {
+        "q": "A good ID photo has…",
+        "choices": [
+          {
+            "text": "Plain background, face centred, good light",
+            "correct": true,
+            "feedback": "Crisp. Recognisable. Accepted."
+          },
+          {
+            "text": "Your whole family, cropped",
+            "correct": false,
+            "feedback": "Auntie's elbow is not a background."
+          },
+          {
+            "text": "Sunglasses and mystery",
+            "correct": false,
+            "feedback": "Offices require faces, not vibes."
+          }
+        ]
+      },
+      {
+        "q": "Glasses glare in the photo. You…",
+        "choices": [
+          {
+            "text": "Retake without glare or remove glasses if asked",
+            "correct": true,
+            "feedback": "Eyes visible, photo accepted."
+          },
+          {
+            "text": "Submit it; glare is fashionable",
+            "correct": false,
+            "feedback": "Fashion week is elsewhere."
+          },
+          {
+            "text": "Draw eyes on the print",
+            "correct": false,
+            "feedback": "Please do not."
+          }
+        ]
+      },
+      {
+        "q": "The photo is five years old. Risk?",
+        "choices": [
+          {
+            "text": "It may not match you now; take a fresh one",
+            "correct": true,
+            "feedback": "Fresh photo, smooth counter."
+          },
+          {
+            "text": "None, you have not aged",
+            "correct": false,
+            "feedback": "Flattering. Unconvincing."
+          },
+          {
+            "text": "Only if the clerk is observant",
+            "correct": false,
+            "feedback": "Clerks are paid to observe."
+          }
+        ]
+      }
+    ],
+    "defeat": "In focus at last! I dissolve!",
+    "takeaway": "Plain background, recent, clear — every time."
+  },
+  {
+    "id": "boss_wrong_spelling",
+    "name": "The Wrong Spelling",
+    "lesson": "Spell names identically on every document.",
+    "intro": "Ahmed, Ahmad, Ahmd! I feast on mismatched letters and inconsistent dates!",
+    "questions": [
+      {
+        "q": "Your name is spelled differently on two documents. You…",
+        "choices": [
+          {
+            "text": "Get it corrected so all documents match",
+            "correct": true,
+            "feedback": "One spelling to rule the folder."
+          },
+          {
+            "text": "Use whichever looks nicer",
+            "correct": false,
+            "feedback": "Nice is not consistent."
+          },
+          {
+            "text": "Add a third spelling for balance",
+            "correct": false,
+            "feedback": "The monster grows a new head."
+          }
+        ]
+      },
+      {
+        "q": "On the form, you write your name…",
+        "choices": [
+          {
+            "text": "Exactly as on your birth record/ID",
+            "correct": true,
+            "feedback": "Letter for letter. Perfect."
+          },
+          {
+            "text": "The way friends spell it",
+            "correct": false,
+            "feedback": "Friends do not issue passports."
+          },
+          {
+            "text": "With extra silent letters",
+            "correct": false,
+            "feedback": "Silent letters make loud problems."
+          }
+        ]
+      },
+      {
+        "q": "You spot a typo in the register entry. You…",
+        "choices": [
+          {
+            "text": "Point it out immediately, before it is finalised",
+            "correct": true,
+            "feedback": "Caught in time. The letters retreat."
+          },
+          {
+            "text": "Say nothing; typos build character",
+            "correct": false,
+            "feedback": "They build correction queues."
+          },
+          {
+            "text": "Fix it yourself with a pen",
+            "correct": false,
+            "feedback": "Never alter official registers yourself."
+          }
+        ]
+      }
+    ],
+    "defeat": "Spelled correctly... my only weakness!",
+    "takeaway": "One spelling everywhere, checked before anything is final."
+  },
+  {
+    "id": "boss_challan",
+    "name": "The Challan Serpent",
+    "lesson": "Pay fees via the correct challan/channel with exact details.",
+    "intro": "Sssslip through my coils! Wrong bank, wrong amount, wrong ID number — I accept them all!",
+    "questions": [
+      {
+        "q": "A challan is…",
+        "choices": [
+          {
+            "text": "An official payment slip with your details",
+            "correct": true,
+            "feedback": "Yes — details on it must be exact."
+          },
+          {
+            "text": "A type of office snack",
+            "correct": false,
+            "feedback": "Sadly not edible, legally important."
+          },
+          {
+            "text": "Optional if you smile",
+            "correct": false,
+            "feedback": "Smiles are not currency here."
+          }
+        ]
+      },
+      {
+        "q": "Before queuing, check the challan for…",
+        "choices": [
+          {
+            "text": "Name, ID number, amount and category",
+            "correct": true,
+            "feedback": "Four checks, zero serpent bites."
+          },
+          {
+            "text": "Only that it is stamped",
+            "correct": false,
+            "feedback": "A stamp on wrong details is still wrong."
+          },
+          {
+            "text": "Nothing; banks never err",
+            "correct": false,
+            "feedback": "Banks are human too. Check."
+          }
+        ]
+      },
+      {
+        "q": "The fee amount changed this year. You…",
+        "choices": [
+          {
+            "text": "Check the official site for the current amount",
+            "correct": true,
+            "feedback": "Current amount, correct challan."
+          },
+          {
+            "text": "Pay last year's amount confidently",
+            "correct": false,
+            "feedback": "Confidence does not cover the difference."
+          },
+          {
+            "text": "Pay double to be safe",
+            "correct": false,
+            "feedback": "Overpaying creates its own paperwork."
+          }
+        ]
+      }
+    ],
+    "defeat": "My coils... untangled by accuracy!",
+    "takeaway": "Verify every challan detail before you queue."
+  },
+  {
+    "id": "boss_lunch_break",
+    "name": "The Lunch Break Shutter",
+    "lesson": "Plan around office hours and breaks; arrive early.",
+    "intro": "CLANG! I am the shutter of 1 p.m.! Behind me: lunch. Before me: your hopes!",
+    "questions": [
+      {
+        "q": "The shutter drops for lunch. Best response?",
+        "choices": [
+          {
+            "text": "Note the return time, keep your token, wait nearby",
+            "correct": true,
+            "feedback": "Calm, fed, first back in line."
+          },
+          {
+            "text": "Bang on the shutter rhythmically",
+            "correct": false,
+            "feedback": "The shutter is immune to percussion."
+          },
+          {
+            "text": "Leave and restart tomorrow",
+            "correct": false,
+            "feedback": "Your token weeps."
+          }
+        ]
+      },
+      {
+        "q": "To avoid the lunch trap, you…",
+        "choices": [
+          {
+            "text": "Arrive early in the morning",
+            "correct": true,
+            "feedback": "Morning queues beat lunch shutters."
+          },
+          {
+            "text": "Arrive at 12:55 sharp",
+            "correct": false,
+            "feedback": "Bold. Very bold. Very hungry."
+          },
+          {
+            "text": "Skip breakfast in solidarity",
+            "correct": false,
+            "feedback": "Solidarity noted, queue unchanged."
+          }
+        ]
+      },
+      {
+        "q": "The sign says 'Back in 30 minutes'. You…",
+        "choices": [
+          {
+            "text": "Use the time: photocopies, chai, recheck folder",
+            "correct": true,
+            "feedback": "Productive waiting is a superpower."
+          },
+          {
+            "text": "Stare at the shutter for 30 minutes",
+            "correct": false,
+            "feedback": "It will not blink first."
+          },
+          {
+            "text": "Give your token to a stranger",
+            "correct": false,
+            "feedback": "Your place in line, gone."
+          }
+        ]
+      }
+    ],
+    "defeat": "Defeated by an early riser!",
+    "takeaway": "Arrive early; if lunch hits, keep your token and use the wait."
+  },
+  {
+    "id": "boss_system_down",
+    "name": "The System Down Monitor",
+    "lesson": "File/apply early; keep receipts and patience for outages.",
+    "intro": "BZZZT. My wheel spins forever. Your deadline approaches. Shall we panic together?",
+    "questions": [
+      {
+        "q": "The portal is down near the deadline. Lesson?",
+        "choices": [
+          {
+            "text": "File well before deadlines",
+            "correct": true,
+            "feedback": "Early filers watch this boss from a distance."
+          },
+          {
+            "text": "Deadlines are suggestions",
+            "correct": false,
+            "feedback": "They are not. Penalties exist."
+          },
+          {
+            "text": "Refresh 400 times angrily",
+            "correct": false,
+            "feedback": "The wheel spins on, unbothered."
+          }
+        ]
+      },
+      {
+        "q": "During an outage at the office, you…",
+        "choices": [
+          {
+            "text": "Keep your token/receipt and wait for updates",
+            "correct": true,
+            "feedback": "Your place and proof are safe."
+          },
+          {
+            "text": "Throw away your token",
+            "correct": false,
+            "feedback": "That token was your place in line."
+          },
+          {
+            "text": "Demand the clerk fix the internet",
+            "correct": false,
+            "feedback": "The clerk also wishes the internet worked."
+          }
+        ]
+      },
+      {
+        "q": "Your documents are only on the portal. Smart backup?",
+        "choices": [
+          {
+            "text": "Keep local copies of everything submitted",
+            "correct": true,
+            "feedback": "Backups defeat downtime."
+          },
+          {
+            "text": "Trust the cloud with your life",
+            "correct": false,
+            "feedback": "Clouds rain. Keep copies."
+          },
+          {
+            "text": "Memorise your application",
+            "correct": false,
+            "feedback": "Impressive, unreliable."
+          }
+        ]
+      }
+    ],
+    "defeat": "Rebooting... in defeat...",
+    "takeaway": "Early submission plus local copies beats any outage."
+  },
+  {
+    "id": "boss_late_fee",
+    "name": "The Late Fee Dragon",
+    "lesson": "Register and renew on time; late means extra steps and fees.",
+    "intro": "I grow with every month you delay! My ticker tape burns with penalties!",
+    "questions": [
+      {
+        "q": "A birth should be registered…",
+        "choices": [
+          {
+            "text": "Promptly, within the local timeframe",
+            "correct": true,
+            "feedback": "Early registration, tiny dragon."
+          },
+          {
+            "text": "Whenever the child starts school",
+            "correct": false,
+            "feedback": "The dragon is now enormous."
+          },
+          {
+            "text": "Only if someone asks",
+            "correct": false,
+            "feedback": "Someone will ask. At the worst moment."
+          }
+        ]
+      },
+      {
+        "q": "Your document expired last year. You…",
+        "choices": [
+          {
+            "text": "Renew now and check late requirements officially",
+            "correct": true,
+            "feedback": "Facing the dragon shrinks it."
+          },
+          {
+            "text": "Hide it and hope",
+            "correct": false,
+            "feedback": "Expired documents surface at counters."
+          },
+          {
+            "text": "Change the date with a pen",
+            "correct": false,
+            "feedback": "That is forgery territory. Never."
+          }
+        ]
+      },
+      {
+        "q": "To never feed this dragon, you…",
+        "choices": [
+          {
+            "text": "Diary renewal dates with reminders",
+            "correct": true,
+            "feedback": "Reminders are dragon repellent."
+          },
+          {
+            "text": "Trust your memory",
+            "correct": false,
+            "feedback": "Memory is where dragons nest."
+          },
+          {
+            "text": "Renew everything daily",
+            "correct": false,
+            "feedback": "Excessive, but the dragon starves."
+          }
+        ]
+      }
+    ],
+    "defeat": "Too... punctual...!",
+    "takeaway": "Register early, renew on time, diary every date."
+  },
+  {
+    "id": "boss_token_dragon",
+    "name": "The Token Dragon",
+    "lesson": "Guard your token; it is your place in line.",
+    "intro": "Number 47... number 48... I hoard tokens and the hopes attached to them!",
+    "questions": [
+      {
+        "q": "Your token is called while you are at the copy shop. Prevention?",
+        "choices": [
+          {
+            "text": "Stay nearby and watch the board",
+            "correct": true,
+            "feedback": "Present and correct when called."
+          },
+          {
+            "text": "Leave for a long lunch",
+            "correct": false,
+            "feedback": "Your number came and went."
+          },
+          {
+            "text": "Send a pigeon in your place",
+            "correct": false,
+            "feedback": "Filey is flattered but not accepted."
+          }
+        ]
+      },
+      {
+        "q": "You lose your token paper. You…",
+        "choices": [
+          {
+            "text": "Tell the guard/counter immediately with your number",
+            "correct": true,
+            "feedback": "Honesty plus the number often saves the day."
+          },
+          {
+            "text": "Take someone else's token",
+            "correct": false,
+            "feedback": "The dragon approves; the guard does not."
+          },
+          {
+            "text": "Pretend you never had one",
+            "correct": false,
+            "feedback": "Back of the queue for you."
+          }
+        ]
+      },
+      {
+        "q": "Smart token habit?",
+        "choices": [
+          {
+            "text": "Photograph the token as soon as you get it",
+            "correct": true,
+            "feedback": "A photo backup, dragon-proof."
+          },
+          {
+            "text": "Fold it into a tiny crane",
+            "correct": false,
+            "feedback": "Beautiful. Unreadable."
+          },
+          {
+            "text": "Keep it in the pocket with the hole",
+            "correct": false,
+            "feedback": "The dragon thanks you."
+          }
+        ]
+      }
+    ],
+    "defeat": "My hoard... photographed and guarded!",
+    "takeaway": "Photograph your token and stay within earshot."
+  },
+  {
+    "id": "boss_wrong_window",
+    "name": "The Wrong Window",
+    "lesson": "Confirm the right queue/window before you wait.",
+    "intro": "Twelve arms, twelve windows! Queue for an hour, then learn it was window three all along!",
+    "questions": [
+      {
+        "q": "Arriving at a new office, first you…",
+        "choices": [
+          {
+            "text": "Ask the guard/help desk which window you need",
+            "correct": true,
+            "feedback": "One question saves one hour."
+          },
+          {
+            "text": "Join the longest queue; it must be right",
+            "correct": false,
+            "feedback": "Longest queue, wrongest window."
+          },
+          {
+            "text": "Follow someone confident-looking",
+            "correct": false,
+            "feedback": "Confidence is not directions."
+          }
+        ]
+      },
+      {
+        "q": "Signs are unclear. You…",
+        "choices": [
+          {
+            "text": "Ask staff and confirm your category",
+            "correct": true,
+            "feedback": "Categories have separate windows for a reason."
+          },
+          {
+            "text": "Guess and commit fully",
+            "correct": false,
+            "feedback": "Commitment to the wrong line is still wrong."
+          },
+          {
+            "text": "Queue at two windows at once",
+            "correct": false,
+            "feedback": "Physics and guards object."
+          }
+        ]
+      },
+      {
+        "q": "You waited wrongly for 40 minutes. Lesson?",
+        "choices": [
+          {
+            "text": "Confirm first, queue second — every time",
+            "correct": true,
+            "feedback": "The monster loses an arm. Then eleven more."
+          },
+          {
+            "text": "Queues build character",
+            "correct": false,
+            "feedback": "They do, but so does asking."
+          },
+          {
+            "text": "Blame the pigeon",
+            "correct": false,
+            "feedback": "Filey was pointing at window three."
+          }
+        ]
+      }
+    ],
+    "defeat": "All twelve arms... pointing at defeat!",
+    "takeaway": "Ask first, queue second."
+  }
+]

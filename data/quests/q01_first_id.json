@@ -1,0 +1,221 @@
+{
+  "id": "q01_first_id",
+  "title": "First National ID Card",
+  "tagline": "Turning 18? Time to become officially you.",
+  "district": "id_center",
+  "icon": "id_card",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "National identity registration authority (official website) — verify before launch"
+  ],
+  "intake": [
+    {
+      "id": "type",
+      "q": "Is this your first ID card, or something else?",
+      "options": [
+        "First card (turning 18)",
+        "Lost card replacement",
+        "Correction to my details",
+        "Name change after marriage"
+      ]
+    },
+    {
+      "id": "parents",
+      "q": "Do you have a parent's ID details handy?",
+      "options": [
+        "Yes, copies ready",
+        "One parent only",
+        "Not sure — need to check"
+      ]
+    },
+    {
+      "id": "photo",
+      "q": "Do you have a recent, clear photo of yourself?",
+      "options": [
+        "Yes",
+        "No, will take one there",
+        "Only an old school photo"
+      ]
+    },
+    {
+      "id": "province",
+      "q": "Which province or region are you applying in?",
+      "options": [
+        "Punjab",
+        "Sindh",
+        "Khyber Pakhtunkhwa",
+        "Balochistan",
+        "Islamabad / other"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "type": "documents",
+      "where": "home",
+      "title": "Gather your documents",
+      "body": "Munshi Mehboob taps your folder. 'First card, first folder. Originals in one side, photocopies in the other. Future you says thank you.' Pick the documents that belong in the folder.",
+      "tip": "Bring originals plus clear photocopies; requirements vary, so check the official site before you go.",
+      "docs": [
+        {
+          "id": "birth_record",
+          "label": "Birth certificate or school record showing your date of birth"
+        },
+        {
+          "id": "parent_id",
+          "label": "Parent's national ID card (original and copy)"
+        },
+        {
+          "id": "proof_address",
+          "label": "Proof of home address, if asked for in your area"
+        },
+        {
+          "id": "photo",
+          "label": "Recent passport-size photos, plain background"
+        },
+        {
+          "id": "form",
+          "label": "Application form, if your centre asks you to bring one"
+        }
+      ],
+      "decoys": [
+        "Expired school card from 2019",
+        "A blurry photo of a document on someone else's phone",
+        "Your cousin's ID card copy"
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "queue",
+      "where": "id_center",
+      "title": "Take a token, join the queue",
+      "body": "The token machine thinks, whirs, and prints your number like it is doing you a favour. Filey the pigeon perches above the right queue. Probably.",
+      "tip": "Ask the guard which queue is for first cards before you settle in — the wrong line is a classic."
+    },
+    {
+      "id": "s3",
+      "type": "counter",
+      "where": "id_center",
+      "title": "At the counter",
+      "body": "The clerk looks up. 'First card?' She slides your folder back an inch. 'Show me your documents, in order.'",
+      "tip": "Hand documents over in the order asked; it speeds everything up.",
+      "clerk": "patient",
+      "choices": [
+        {
+          "text": "Hand over originals with copies, neatly in order",
+          "correct": true,
+          "feedback": "'Mashallah, organised.' The clerk almost smiles. Almost."
+        },
+        {
+          "text": "Dump the whole bag of papers on the counter",
+          "correct": false,
+          "feedback": "Somewhere in that pile is your birth certificate. Somewhere."
+        },
+        {
+          "text": "Say your uncle knows someone here",
+          "correct": false,
+          "feedback": "The clerk has heard this 4,000 times. It has never worked."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "boss",
+      "where": "id_center",
+      "title": "Boss: The Photocopy Pile",
+      "body": "A rustling mountain rises from the copy shop next door. It has seen your folder. It knows what is missing.",
+      "tip": "Check every copy is readable and complete before you queue.",
+      "boss": "boss_photocopy"
+    },
+    {
+      "id": "s5",
+      "type": "form",
+      "where": "id_center",
+      "title": "Fill the form carefully",
+      "body": "Name, father's name, date of birth. Munshi whispers: 'Spell it the way it is on your birth record, not the way your friends spell it.'",
+      "tip": "One spelling everywhere — form, birth record, and future card must match."
+    },
+    {
+      "id": "s6",
+      "type": "photo",
+      "where": "id_center",
+      "title": "Photo and fingerprints",
+      "body": "Sit straight, plain background, no glasses glare. The fingerprint scanner beeps like it approves of you personally.",
+      "tip": "Clean, dry hands help fingerprints scan first time."
+    },
+    {
+      "id": "s7",
+      "type": "twist",
+      "where": "id_center",
+      "title": "Twist: the system naps",
+      "body": "The display board freezes. A groan rolls through the hall like weather. Munshi produces chai from nowhere.",
+      "tip": "Keep your token safe during delays; your place in line is that little paper."
+    },
+    {
+      "id": "s8",
+      "type": "payment",
+      "where": "id_center",
+      "title": "Pay the fee, keep the receipt",
+      "body": "If a fee applies for your category, pay only at the official counter or channel and keep the receipt — it is your proof and your tracking slip.",
+      "tip": "Fees change: check the official site for the current amount before you go."
+    },
+    {
+      "id": "s9",
+      "type": "outcome",
+      "where": "id_center",
+      "title": "Receipt in hand",
+      "body": "You leave with a receipt and a tracking number. The card itself typically arrives later — often days to a few weeks, depending on category and city.",
+      "tip": "Photograph your receipt now; paper fades, phones remember."
+    }
+  ],
+  "mistakes": [
+    "Bringing blurry or incomplete photocopies",
+    "Spelling your name differently on the form and birth record",
+    "Joining the wrong queue without asking",
+    "Losing the receipt before collecting the card"
+  ],
+  "glossary": [
+    "token",
+    "biometrics",
+    "attested copy",
+    "domicile",
+    "photocopy"
+  ],
+  "outcome": {
+    "stars": [
+      60,
+      80,
+      95
+    ],
+    "certificate": "cert_first_id",
+    "rank": [
+      "Rookie Applicant",
+      "Queue Survivor",
+      "Paperwork Pilot",
+      "Grand Munshi"
+    ]
+  },
+  "checklist": {
+    "documents": [
+      "Birth certificate or school record (original + copy)",
+      "Parent's ID card (original + copy)",
+      "Proof of address if your centre asks",
+      "Recent photos, plain background",
+      "A folder, a pen, and patience"
+    ],
+    "steps": [
+      "Check current requirements on the official site",
+      "Gather originals and clear copies",
+      "Visit the centre, take a token, join the first-card queue",
+      "Counter check, form, photo and fingerprints",
+      "Pay any official fee and keep the receipt",
+      "Track and collect your card when notified"
+    ],
+    "tips": [
+      "Go early; mornings are usually kinder",
+      "Spell your name exactly as on your birth record",
+      "Photograph every receipt"
+    ]
+  }
+}

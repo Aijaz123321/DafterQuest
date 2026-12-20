@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dafter Quest: The Paperwork Pilot — Paperwork, conquered.</title>
+<meta name="description" content="An animated city that turns Pakistan's paperwork errands into quests, with a personal checklist at the end. Educational guide, not an official service.">
+<link rel="icon" href="assets/brand/favicon.png" onerror="this.remove()">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Courier+Prime:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --concrete:#bdb5a8;--sandstone:#d8c3a0;--green:#7a9a82;--cream:#efe6d2;--ink:#1f3a5f;
+  --red:#c1272d;--yellow:#f2b632;--orange:#ee7b30;--approve:#2e8b57;--paper:#fbf6e9;
+  --shadow:0 10px 30px rgba(31,58,95,.18);--radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:#26303a;line-height:1.55}
+h1,h2,h3,.slab{font-family:"Zilla Slab",Georgia,serif;color:var(--ink)}
+a{color:var(--ink)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:0}
+header.topbar{position:sticky;top:0;z-index:60;background:rgba(251,246,233,.94);backdrop-filter:blur(6px);border-bottom:3px solid var(--sandstone);display:flex;align-items:center;gap:1rem;padding:.5rem 1rem}
+header.topbar .brand{display:flex;align-items:center;gap:.6rem;font-family:"Zilla Slab",serif;font-weight:700;color:var(--ink);font-size:1.15rem;text-decoration:none}
+header.topbar .brand img{height:38px;width:auto}
+header.topbar nav{margin-left:auto;display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
+header.topbar nav a{text-decoration:none;font-weight:500;font-size:.95rem}
+.iconbtn{background:var(--paper);border:2px solid var(--sandstone);border-radius:10px;padding:.35rem .6rem;font-size:.9rem}
+.iconbtn[aria-pressed="true"]{background:var(--yellow);border-color:var(--orange)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#cfe3ff,#efe6d2 70%)}
+#cityCanvas{display:block;width:100%;height:min(78vh,640px);min-height:420px}
+.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:2.2rem 1rem 0;pointer-events:none}
+.hero-copy>*{pointer-events:auto}
+.stamp-title{font-family:"Courier Prime","Courier New",monospace;font-weight:700;font-size:clamp(2.4rem,7vw,4.6rem);color:var(--ink);margin:0;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.stamp-title .w{display:inline-block;opacity:0;transform:scale(2.2) rotate(-6deg)}
+body.loaded .stamp-title .w{animation:slam .45s cubic-bezier(.2,1.6,.4,1) forwards}
+body.loaded .stamp-title .w:nth-child(2){animation-delay:.35s;color:var(--red)}
+@keyframes slam{0%{opacity:0;transform:scale(2.2) rotate(-6deg)}60%{opacity:1;transform:scale(.94) rotate(-1deg)}100%{opacity:1;transform:scale(1) rotate(-1deg)}}
+.hero-sub{max-width:620px;font-size:clamp(1rem,2.4vw,1.25rem);background:rgba(251,246,233,.85);border-radius:12px;padding:.5rem 1rem;margin:.8rem 0 1rem}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.btn{border:none;border-radius:12px;padding:.85rem 1.5rem;font-size:1.05rem;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s;text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn-token{background:repeating-linear-gradient(90deg,var(--yellow) 0 14px,#f7c65c 14px 28px);color:#4a3200;border:2px dashed #b57f10}
+.btn-ghost{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-approve{background:var(--approve);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.token-board{position:absolute;right:14px;bottom:14px;background:#14181d;color:#ffb347;font-family:"Courier Prime",monospace;border:4px solid #333a42;border-radius:10px;padding:.45rem .8rem;font-size:clamp(.85rem,2vw,1.05rem);box-shadow:var(--shadow);z-index:5}
+.token-board b{color:#ffd27a}
+.hero-controls{position:absolute;left:14px;bottom:14px;display:flex;gap:.4rem;z-index:5;flex-wrap:wrap}
+section.block{max-width:1120px;margin:0 auto;padding:2.6rem 1rem}
+section.block>h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:.2rem 0 .4rem}
+.lede{max-width:720px;color:#4c5866}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:1.2rem}
+.stepcard{background:var(--paper);border:2px solid var(--sandstone);border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow)}
+.stepcard .num{display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;align-items:center;justify-content:center;font-size:1.15rem}
+.quest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1.2rem}
+.quest-card{background:linear-gradient(180deg,var(--paper),#f3e9d2);border:2px solid var(--sandstone);border-top:10px solid var(--green);border-radius:var(--radius);padding:1rem;text-align:left;box-shadow:var(--shadow);transition:transform .15s;width:100%}
+.quest-card:hover{transform:translateY(-4px) rotate(-.4deg)}
+.quest-card .icon{font-size:2.2rem;line-height:1}
+.quest-card h3{margin:.4rem 0 .2rem;font-size:1.2rem}
+.quest-card p{margin:.2rem 0;color:#4c5866;font-size:.94rem}
+.quest-card .mistake{display:none;margin-top:.5rem;background:#fdecec;border-left:4px solid var(--red);padding:.4rem .6rem;border-radius:6px;font-size:.88rem}
+.quest-card:hover .mistake,.quest-card:focus .mistake{display:block}
+.quest-card .done-badge{background:var(--approve);color:#fff;border-radius:20px;padding:.1rem .6rem;font-size:.8rem;font-weight:700}
+.meet{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;align-items:stretch}
+.meet .card{background:var(--paper);border:2px solid var(--sandstone);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow);display:flex;gap:1rem}
+.meet img,.meet canvas{width:110px;height:140px;object-fit:contain;align-self:center}
+.speech{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:.7rem .9rem;position:relative}
+.speech:before{content:"";position:absolute;left:-12px;top:34px;border:6px solid transparent;border-right-color:var(--ink)}
+.hand{font-family:"Caveat",cursive;font-size:1.25rem;color:#6b4e12}
+.boss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem;margin-top:1.2rem}
+.boss-card{background:#2b3440;color:#f3e9d2;border-radius:var(--radius);padding:1rem;text-align:center;box-shadow:var(--shadow)}
+.boss-card img,.boss-card canvas{width:110px;height:110px;object-fit:contain}
+.boss-card h3{color:var(--yellow);margin:.4rem 0 .2rem;font-size:1.05rem}
+.boss-card p{font-size:.88rem;margin:.2rem 0;color:#d8d2c2}
+.wallet-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin-top:1rem}
+.wallet-item{background:var(--paper);border:2px dashed var(--green);border-radius:var(--radius);padding:1rem}
+details.faq{background:var(--paper);border:2px solid var(--sandstone);border-radius:12px;padding:.8rem 1rem;margin:.6rem 0}
+details.faq summary{font-weight:700;color:var(--ink);cursor:pointer}
+footer{background:var(--ink);color:#e8e2d2;padding:2rem 1rem;text-align:center}
+footer a{color:var(--yellow)}
+.disclaimer{background:#fff3d6;border:2px solid var(--yellow);border-radius:12px;padding:.8rem 1rem;max-width:860px;margin:1rem auto;color:#5a4300}
+#gameScreen{display:none;max-width:1120px;margin:0 auto;padding:1rem}
+#gameScreen.open{display:block}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:.6rem 0}
+.meter{background:var(--paper);border:2px solid var(--sandstone);border-radius:12px;padding:.45rem .7rem;font-size:.9rem}
+.meter .bar{height:10px;background:#e3d9c2;border-radius:6px;overflow:hidden;margin-top:.25rem}
+.meter .fill{height:100%;transition:width .5s}
+.game-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;align-items:start}
+@media(max-width:820px){.game-grid{grid-template-columns:1fr}#cityCanvas{height:62vh}}
+.scene-wrap{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:3px solid var(--sandstone);background:#dfe9e2}
+#sceneCanvas{display:block;width:100%;height:min(56vh,480px);min-height:320px}
+.route-dots{display:flex;gap:.35rem;flex-wrap:wrap;margin:.6rem 0}
+.route-dots .dot{width:30px;height:30px;border-radius:50%;background:#e3d9c2;border:2px solid var(--concrete);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.route-dots .dot.now{background:var(--orange);color:#fff;border-color:var(--orange);transform:scale(1.15)}
+.route-dots .dot.done{background:var(--approve);color:#fff;border-color:var(--approve)}
+.panel{background:var(--paper);border:2px solid var(--sandstone);border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow);min-height:320px}
+.panel h2{margin:.1rem 0 .4rem;font-size:1.45rem}
+.munshi-row{display:flex;gap:.7rem;align-items:flex-start;margin:.7rem 0}
+.munshi-row img,.munshi-row canvas{width:64px;height:80px;object-fit:contain;flex:none}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--concrete);border-radius:12px;padding:.75rem .9rem;margin:.5rem 0;font-size:1rem;transition:border-color .1s,background .1s}
+.choice:hover{border-color:var(--orange)}
+.choice.correct{background:#e2f3e8;border-color:var(--approve)}
+.choice.wrong{background:#fdecec;border-color:var(--red)}
+.choice .key{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:0 .4rem;margin-right:.5rem;font-size:.82rem}
+.feedback{border-radius:10px;padding:.6rem .8rem;margin:.6rem 0;display:none}
+.feedback.good{display:block;background:#e2f3e8;border-left:5px solid var(--approve)}
+.feedback.bad{display:block;background:#fdecec;border-left:5px solid var(--red)}
+.tip{background:#fff3d6;border-left:5px solid var(--yellow);border-radius:8px;padding:.55rem .8rem;margin:.7rem 0;font-size:.95rem}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin:.8rem 0}
+.doc-card{background:#fff;border:2px solid var(--concrete);border-radius:10px;padding:.7rem;cursor:pointer;position:relative;min-height:92px;text-align:left;font-size:.95rem}
+.doc-card .sample{position:absolute;top:6px;right:-4px;transform:rotate(18deg);color:var(--red);border:2px solid var(--red);border-radius:4px;padding:0 .3rem;font-size:.65rem;font-weight:700;opacity:.75}
+.doc-card[aria-pressed="true"]{border-color:var(--approve);background:#eef7f1;box-shadow:inset 0 0 0 2px var(--approve)}
+.doc-card .doc-icon{font-size:1.6rem}
+input[type=text],select,textarea{width:100%;padding:.65rem .8rem;border:2px solid var(--concrete);border-radius:10px;font-size:1rem;margin:.25rem 0 .7rem;background:#fff}
+input[type=range]{width:100%}
+label{font-weight:600;color:var(--ink)}
+.field-help{font-size:.85rem;color:#5a6a7a;margin-top:-.5rem;margin-bottom:.6rem}
+.hpbar{height:16px;background:#e3d9c2;border-radius:8px;overflow:hidden}
+.hpbar .fill{height:100%;background:linear-gradient(90deg,var(--red),var(--orange));transition:width .5s}
+.receipt{background:#fff;font-family:"Courier Prime",monospace;border:1px solid #ccc;border-top:6px dashed #bbb;padding:1rem;white-space:pre-line;min-height:120px}
+.cert{background:linear-gradient(180deg,#fffdf4,#f7edd3);border:6px double var(--sandstone);border-radius:10px;padding:1.4rem;text-align:center;position:relative;overflow:hidden}
+.cert .big-stamp{position:absolute;right:14px;bottom:14px;border:4px solid var(--approve);color:var(--approve);font-family:"Courier Prime",monospace;font-weight:700;padding:.3rem .7rem;border-radius:8px;transform:rotate(-12deg) scale(2.4);opacity:0}
+.cert.stamped .big-stamp{animation:slam .4s .3s cubic-bezier(.2,1.6,.4,1) forwards}
+.stars{font-size:2rem;letter-spacing:.3rem;color:var(--yellow);text-shadow:0 1px 0 #b57f10}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;padding:.8rem 1.2rem;border-radius:12px;box-shadow:var(--shadow);z-index:120;transition:transform .35s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+#debugPanel{position:fixed;top:60px;left:10px;background:rgba(10,14,20,.88);color:#9fe8a9;font-family:monospace;font-size:.8rem;padding:.7rem;border-radius:10px;z-index:130;display:none;white-space:pre-line}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stamp-title .w{animation:none!important;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#quests">Skip to quests</a>
+<header class="topbar">
+  <a class="brand" href="#top"><img src="assets/brand/logo_dafter.png" alt="" onerror="this.style.display='none'">🗂️ Dafter Quest</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a><a href="#quests">Quests</a><a href="#bosses">Bosses</a><a href="#wallet">Wallet</a><a href="#faq">FAQ</a>
+    <button class="iconbtn" id="soundBtn" aria-pressed="true" title="Toggle sound">🔊 Sound</button>
+    <button class="iconbtn" id="rainBtn" aria-pressed="false" title="Toggle rain">🌧️ Rain</button>
+    <button class="iconbtn" id="liteBtn" aria-pressed="false" title="Lite mode: fewer people and particles">🐢 Lite</button>
+  </nav>
+</header>
+<main id="top">
+  <div class="hero">
+    <canvas id="cityCanvas" aria-label="Animated isometric Paperwork City: people queue outside offices, a rickshaw passes, pigeons fly, chai steam rises."></canvas>
+    <div class="hero-copy">
+      <h1 class="stamp-title"><span class="w">Paperwork,</span> <span class="w">conquered.</span></h1>
+      <p class="hero-sub">Pick a life event. Get your personal route, your checklist, and the funniest boss fights of your life. <span class="hand">— daftar = office, in Urdu!</span></p>
+      <div class="hero-cta">
+        <a class="btn btn-token" href="#quests" id="startBtn">🎟️ Start Your Quest</a>
+        <a class="btn btn-ghost" href="#how">See How It Works</a>
+      </div>
+    </div>
+    <div class="hero-controls">
+      <button class="iconbtn" id="powerBtn" title="Trigger a power cut">💡 Power cut</button>
+      <button class="iconbtn" id="ffBtn" title="Fast-forward the city">⏩ Time-lapse</button>
+    </div>
+    <div class="token-board">NOW SERVING<br><b id="tokenNow">Token 47</b> → Counter 3</div>
+  </div>
+  <section class="block" id="how">
+    <h2>How it works</h2>
+    <p class="lede">Real errands, turned into a guided game. Useful first, delightful second — you finish with a checklist you can actually take to the office.</p>
+    <div class="steps3">
+      <div class="stepcard"><span class="num">1</span><h3>Pick</h3><p>Choose a life event — first ID card, passport, driving license, a newborn — and answer 3–5 quick questions.</p></div>
+      <div class="stepcard"><span class="num">2</span><h3>Route</h3><p>The city draws your personal route: which offices, in which order, with which documents. Walk it stop by stop.</p></div>
+      <div class="stepcard"><span class="num">3</span><h3>Conquer</h3><p>Beat the bosses that teach the common mistakes, earn your stamped certificate, and print your checklist.</p></div>
+    </div>
+  </section>
+  <section class="block" id="quests">
+    <h2>Pick a quest</h2>
+    <p class="lede">Eight life events. Hover a card to see the mistake that catches almost everyone.</p>
+    <div class="quest-grid" id="questGrid"></div>
+  </section>
+  <section id="gameScreen" aria-label="Quest game">
+    <button class="btn btn-ghost" id="exitGameBtn">← Back to city</button>
+    <h2 id="gameTitle" class="slab" style="margin:.6rem 0 0"></h2>
+    <div class="route-dots" id="routeDots" aria-label="Route progress"></div>
+    <div class="meters" id="meters"></div>
+    <div class="game-grid">
+      <div class="scene-wrap"><canvas id="sceneCanvas" aria-label="Animated quest scene"></canvas></div>
+      <div class="panel" id="stepPanel" tabindex="-1"></div>
+    </div>
+    <p class="disclaimer">🎓 Educational guide only — <strong>not an official service</strong>. Fees, documents and timings change; always confirm with the official source before you go. All documents shown are fictional and marked SAMPLE.</p>
+  </section>
+  <section class="block" id="meet">
+    <h2>Meet your guides</h2>
+    <div class="meet">
+      <div class="card">
+        <img src="assets/characters/guide/munshi.png" alt="Munshi Mehboob, your guide" onerror="this.outerHTML='&lt;canvas width=&quot;110&quot; height=&quot;140&quot; data-draw=&quot;munshi&quot; aria-label=&quot;Munshi Mehboob&quot;&gt;&lt;/canvas&gt;';drawFallbackPortraits()">
+        <div><h3>Munshi Mehboob</h3><div class="speech">“Assalam-o-Alaikum! Thirty years behind these counters. I know every window, every shortcut that isn't, and exactly which photocopy you'll forget. Walk with me.”</div></div>
+      </div>
+      <div class="card">
+        <img src="assets/characters/guide/filey.png" alt="Filey the pigeon" onerror="this.outerHTML='&lt;canvas width=&quot;110&quot; height=&quot;140&quot; data-draw=&quot;filey&quot; aria-label=&quot;Filey the pigeon&quot;&gt;&lt;/canvas&gt;';drawFallbackPortraits()">
+        <div><h3>Filey the Pigeon</h3><div class="speech">“Coo.” <span class="hand">(Filey flies ahead and perches at your next stop. Follow the paper clip on his leg.)</span></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="bosses">
+    <h2>The Boss Gallery</h2>
+    <p class="lede">Every boss is a real mistake in monster form. Defeat them here, avoid them out there.</p>
+    <div class="boss-grid" id="bossGrid"></div>
+  </section>
+  <section class="block" id="wallet">
+    <h2>📁 Document Wallet</h2>
+    <p class="lede">Your completed quests and checklists live here, saved on this device. Use a passport code to carry your progress to another device.</p>
+    <div class="wallet-list" id="walletList"></div>
+    <p style="margin-top:1rem">
+      <button class="btn btn-primary" id="copyCodeBtn">Copy my passport code</button>
+      <button class="btn btn-ghost" id="importCodeBtn">Import a code</button>
+    </p>
+    <div id="achievementsBox"></div>
+  </section>
+  <section class="block" id="faq">
+    <h2>Questions</h2>
+    <details class="faq"><summary>Is this official?</summary><p>No. Dafter Quest is an educational game. It teaches the order of steps and the common mistakes, but requirements change — always verify with the official source (the agency's own website or office) before you go.</p></details>
+    <details class="faq"><summary>Is it free?</summary><p>Yes. No account, no card. Your progress is stored only on your device.</p></details>
+    <details class="faq"><summary>Does it save my data?</summary><p>Only quest progress and checklist ticks, in your browser and in your passport code. The game never asks for real ID numbers, addresses or phone numbers.</p></details>
+    <details class="faq"><summary>Can I print the checklist?</summary><p>Yes — finish a quest and download the checklist as a tall PNG you can print or keep on your phone.</p></details>
+    <details class="faq"><summary>How accurate is it?</summary><p>Every quest shows when its guidance was last verified and names its sources. Fees are shown as “check the official site for the current amount”, never as a promise.</p></details>
+    <p style="text-align:center;margin-top:1.6rem"><a class="btn btn-token" href="#quests">🎟️ Start Your Quest</a></p>
+  </section>
+</main>
+<footer>
+  <p class="slab" style="color:#fff;font-size:1.3rem;margin:.2rem">Dafter Quest: The Paperwork Pilot</p>
+  <p>Paperwork should not be a mystery. Built by <strong>Aijaz Shaikh</strong> with VibeFlow for the SkyCastle “For My People” hackathon.</p>
+  <p>Educational guide — not an official service. Always confirm requirements with the official source. All characters, offices and documents are fictional.</p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<div id="debugPanel"></div>
+<div class="sr-only" aria-live="polite" id="ariaLive"></div>
+<script>
+"use strict";
+/* DAFTER QUEST — single-file game. Data from data/*.json, embedded fallbacks.
+   Assets enhance procedural canvas art; all loads fail gracefully. */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const rand=(a,b)=>a+Math.random()*(b-a), randi=(a,b)=>Math.floor(rand(a,b+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DEBUG=new URLSearchParams(location.search).has("debug");
+let LITE=REDUCED||innerWidth<640;
+
+/* ---------- Embedded fallback data (used if data/*.json unavailable) ---------- */
+function mkSteps(o){return [
+ {id:"s_docs",type:"documents",where:"home",title:"Gather your documents",body:o.docsBody,tip:o.docsTip,docs:o.docs,decoys:o.decoys},
+ {id:"s_queue",type:"queue",where:"hall",title:"Take a token & join the queue",body:"The hall is already humming. Take a token, pick a line, and watch the board. Pro tip: ask which window before you commit to a queue.",tip:"Arrive early; carry a pen, water, and originals and copies in separate folders."},
+ {id:"s_counter",type:"counter",where:"counter",title:"At the counter",clerk:o.clerk||"patient",body:o.counterBody,tip:o.counterTip,choices:o.counterChoices},
+ {id:"s_boss",type:"boss",where:"hall",title:"Boss encounter!",boss:o.boss,body:"Something rustles in the file stack…",tip:"Every boss teaches one real mistake."},
+ {id:"s_mid",type:o.midType||"form",where:o.midWhere||"desk",title:o.midTitle,body:o.midBody,tip:o.midTip,choices:o.midChoices,fields:o.fields},
+ {id:"s_pay",type:"payment",where:"bank",title:"Fees & payment",body:"Fees change over time and by category — this game never promises an amount. What matters is paying the right way and keeping the receipt.",tip:"Always keep the payment receipt/challan copy; it is often asked for again.",choices:o.payChoices},
+ {id:"s_final",type:"counter",where:"counter",title:o.finalTitle,clerk:"chatty",body:o.finalBody,tip:o.finalTip,choices:o.finalChoices},
+ {id:"s_out",type:"outcome",where:"hall",title:"Stamped & sorted",body:o.outBody,tip:"Keep your receipt safe until the very end of the process."}
+]}
+const D=(id,label)=>({id,label});
+const RANK=["Rookie Applicant","Queue Survivor","Paperwork Pilot","Grand Munshi"];
+const PAY_OK={text:"Pay the official fee via the official channel and keep the receipt",correct:true,feedback:"Receipt printed and tucked safely in your folder."};
+const PAY_AGENT={text:"Hand cash to a helpful stranger outside who promises speed",correct:false,feedback:"That's the Shortcut Guy. Never pay unofficial 'helpers'."};
+const FALLBACK_QUESTS=[
+{id:"q01_first_id",title:"First National ID Card",tagline:"You just turned 18. Time for your first ID card.",district:"id_center",icon:"🪪",verifiedOn:"2026-12-01",sources:["Official ID authority website (verify before you go)"],mistake:"Turning up without clear copies of your parents' ID cards.",
+ intake:[{id:"kind",q:"What do you need?",options:["First card (just turned 18)","Replacement for a lost card","Correction to my details"]},{id:"parents",q:"Do you have your parents' ID details handy?",options:["Yes, copies ready","One parent's only","Not yet"]},{id:"photo",q:"Recent photo with a plain background?",options:["Yes","No, I'll get one there"]}],
+ steps:mkSteps({boss:"photocopy",clerk:"strict",
+  docsBody:"For a first card you typically need proof of who you are and who your family is. Pick the sensible set — decoys are lurking.",
+  docsTip:"Names must match across documents, letter for letter. Spelling mismatches are the number-one delay.",
+  docs:[D("birth","Birth registration certificate (copy)"),D("parent_id","Parent's ID card (copy)"),D("photo","Recent photo, plain background"),D("form","Application form, filled neatly")],
+  decoys:["School report card","Expired library card","A blurry phone photo of a document"],
+  counterBody:"The strict clerk looks up. “Documents?” What do you hand over first?",
+  counterTip:"Hand over a tidy folder, originals separate from copies.",
+  counterChoices:[{text:"The folder: copies on top, originals ready behind them",correct:true,feedback:"A small nod. “Good. This will be quick.”"},{text:"A loose pile of everything, including decoys",correct:false,feedback:"The clerk sighs and starts sorting. Patience drains…"},{text:"Just your phone with photos of documents",correct:false,feedback:"“Originals and copies, please.” Back to the folder."}],
+  midType:"photo",midWhere:"booth",midTitle:"Photo & fingerprints",midBody:"Biometrics time: photo against a plain background, then fingerprints on the scanner.",midTip:"Glasses off for the photo, face the camera straight, fingers flat on the scanner.",
+  payChoices:[PAY_OK,PAY_AGENT,{text:"Skip payment — surely it's free for students",correct:false,feedback:"The counter shakes its head. Fees apply; check the official amount."}],
+  finalTitle:"Receipt & collection",finalBody:"You get a receipt with a tracking reference. The card comes later — how do you handle the wait?",finalTip:"Photograph your receipt so the reference survives even if the paper doesn't.",
+  finalChoices:[{text:"Note the reference, track status, collect with the receipt",correct:true,feedback:"Exactly right. The receipt is your golden ticket."},{text:"Throw the receipt away; they'll know my face",correct:false,feedback:"They will not. Keep every receipt until the card is in your hand."}],
+  outBody:"Your first ID card is on its way. Welcome to official adulthood!"}),
+ mistakes:["Blurry or incomplete photocopies","Name spelling differs between documents","Photo with glasses or a busy background"],
+ glossary:["attested copy","biometrics","token"],outcome:{stars:[50,75,92],certificate:"cert_id",rank:RANK},
+ checklist:{documents:["Birth registration certificate (copy)","Parent's ID card (copy)","Recent photo, plain background","Filled application form"],steps:["Gather documents; check name spellings match","Visit the ID center early; take a token","Counter: submit folder (originals + copies)","Photo and fingerprints","Pay the official fee; keep the receipt","Track with your reference; collect the card"],tips:["Separate folders for originals and copies","Carry a pen and water","Verify current requirements on the official site"]}},
+{id:"q02_passport",title:"Get a Passport",tagline:"New, renewal, or lost — the booklet that opens the world.",district:"passport_plaza",icon:"🛂",verifiedOn:"2026-12-01",sources:["Official passport authority website (verify)"],mistake:"Paying the fee on the wrong challan/bank slip.",
+ intake:[{id:"type",q:"New passport or renewal?",options:["New","Renewal","Lost passport","Urgent"]},{id:"minor",q:"Is the applicant under 18?",options:["Yes","No"]},{id:"id",q:"Is your national ID card valid and in hand?",options:["Yes","Expired","Lost"]}],
+ steps:mkSteps({boss:"challan",clerk:"patient",
+  docsBody:"Passport applications live or die on identity documents. Choose the set that makes sense.",
+  docsTip:"Your ID card details and passport application must match exactly.",
+  docs:[D("nid","National ID card (original + copy)"),D("photo","Recent photos, plain background"),D("old","Old passport (for renewal)"),D("challan","Fee payment slip/challan, correctly filled")],
+  decoys:["Expired ID card","A photo with sunglasses","Someone else's bank slip"],
+  counterBody:"“Application and ID, please.” The clerk compares names letter by letter. Your move?",
+  counterTip:"Check name spelling and date of birth before submitting — corrections later are painful.",
+  counterChoices:[{text:"Submit, having double-checked every spelling",correct:true,feedback:"Clean match. The file moves forward."},{text:"Submit quickly; spellings are probably fine",correct:false,feedback:"One letter differs from your ID. The file bounces back."}],
+  midType:"photo",midWhere:"booth",midTitle:"Biometrics & verification",midBody:"Photo, fingerprints, and a short verification of your details.",midTip:"Answer exactly as your documents say, even if you spell your name differently day-to-day.",
+  payChoices:[{text:"Pay the correct fee category via the official channel; keep the challan copy",correct:true,feedback:"Correct category, receipt safe. The Challan Boss grumbles."},{text:"Pay the cheapest category; surely nobody checks",correct:false,feedback:"They check. Wrong category = start again."},PAY_AGENT],
+  finalTitle:"Delivery or collection",finalBody:"Your passport will be ready after processing. What's the smart finish?",finalTip:"Keep the receipt/token until the passport is physically in your hand.",
+  finalChoices:[{text:"Keep the receipt, check status, collect with ID",correct:true,feedback:"Smooth. Passport secured."},{text:"Lose the receipt and hope for the best",correct:false,feedback:"Hope is not a tracking system. Guard that receipt."}],
+  outBody:"Passport sorted. The world just got bigger."}),
+ mistakes:["Wrong fee category/challan","Name spelling mismatch with ID card","Photo background not plain"],
+ glossary:["challan","biometrics","attested copy"],outcome:{stars:[50,75,92],certificate:"cert_passport",rank:RANK},
+ checklist:{documents:["National ID card (original + copy)","Recent photos, plain background","Old passport (renewal)","Correctly filled fee challan"],steps:["Check ID validity and spellings","Pay correct fee category via official channel","Submit application at passport office","Biometrics and verification","Keep receipt; collect passport with ID"],tips:["Match every spelling to your ID card","Never pay unofficial agents","Verify fees on the official site"]}},
+{id:"q03_driving_license",title:"Driving License",tagline:"Learner permit to full license, without the wrong-window waltz.",district:"license_lane",icon:"🚗",verifiedOn:"2026-12-01",sources:["Official licensing authority (verify)"],mistake:"Showing up for the test without practicing the road signs.",
+ intake:[{id:"kind",q:"What do you need?",options:["Learner permit","Full license test","Renewal","International permit"]},{id:"age",q:"Do you meet the minimum age for your vehicle type?",options:["Yes","Not yet"]}],
+ steps:mkSteps({boss:"wrong_window",clerk:"chatty",
+  docsBody:"Licensing needs identity, photos, and proof you're eligible. Pick wisely.",
+  docsTip:"Eligibility (age, medical where required) is checked — confirm current rules officially.",
+  docs:[D("nid","National ID card (copy)"),D("photo","Recent photos"),D("form","Application form"),D("learner","Learner permit (for the full test)")],
+  decoys:["A friend's license","Video-game driving trophy","Expired learner permit from years ago"],
+  counterBody:"The chatty clerk grins. “First time? Which test are you booked for?”",
+  counterTip:"Know your vehicle category — car and motorbike are different tests.",
+  counterChoices:[{text:"State your category and show your learner permit",correct:true,feedback:"“Perfect, lane two. Good luck!”"},{text:"Say 'the driving one' and shrug",correct:false,feedback:"A gentle laugh, then a long explanation. Time slips away."}],
+  midType:"counter",midWhere:"track",midTitle:"Signs & driving test",midBody:"Road-sign questions first, then the driving test. A red octagon appears ahead…",midTip:"Practice signs and slow-speed control (especially reversing/parking) before test day.",
+  midChoices:[{text:"Stop fully, look both ways, proceed when clear",correct:true,feedback:"Textbook. The examiner ticks a box approvingly."},{text:"Slow down a bit and roll through",correct:false,feedback:"Rolling stops fail tests — and worse, cause accidents."},{text:"Honk and go; confidence is key",correct:false,feedback:"Confidence noted. Marks deducted."}],
+  payChoices:[PAY_OK,{text:"Offer the examiner a 'gift' for easier marking",correct:false,feedback:"Absolutely not. Bribery is illegal — pass on skill."}],
+  finalTitle:"Photo & issuance",finalBody:"You passed! Photo, biometrics, and the license is issued. Final move?",finalTip:"Check every detail printed on the license before you leave.",
+  finalChoices:[{text:"Verify name, category and dates on the card",correct:true,feedback:"All correct. Drive safe!"},{text:"Pocket it without looking",correct:false,feedback:"A wrong category printed now means another visit later."}],
+  outBody:"Licensed! Seatbelt on, mirrors checked, ego parked."}),
+ mistakes:["Not learning road signs","Wrong vehicle category","Letting the learner permit lapse"],
+ glossary:["token","biometrics"],outcome:{stars:[50,75,92],certificate:"cert_license",rank:RANK},
+ checklist:{documents:["National ID card (copy)","Recent photos","Application form","Learner permit (for full test)"],steps:["Get learner permit; practice legally","Learn road signs","Book and take theory + driving test","Photo/biometrics","Pay official fee; verify printed details"],tips:["Practice reversing and parking slowly","Never offer bribes","Confirm eligibility rules officially"]}},
+{id:"q04_newborn",title:"Newborn Registration",tagline:"A new human! Register the birth, get the certificate.",district:"registry_row",icon:"👶",verifiedOn:"2026-12-01",sources:["Local union council / registration authority (verify)"],mistake:"Waiting months and turning a simple registration into a late one.",
+ intake:[{id:"when",q:"When was the baby born?",options:["Recently","A while ago (late registration)","Abroad"]},{id:"hospital",q:"Do you have the hospital birth record?",options:["Yes","No"]}],
+ steps:mkSteps({boss:"late_fee",clerk:"patient",
+  docsBody:"Registering a birth needs the hospital record and parents' identity. Choose the set.",
+  docsTip:"Decide the baby's name spelling now — it follows them everywhere.",
+  docs:[D("hosp","Hospital birth record/slip"),D("parents","Parents' ID cards (copies)"),D("marriage","Marriage certificate (copy, if asked)"),D("form","Registration form")],
+  decoys:["A cute baby photo","Grandmother's recipe book","An unnamed form"],
+  counterBody:"The clerk smiles at the sleeping baby. “Name decided? Spelling?”",
+  counterTip:"Write the name exactly as you want it on every future document.",
+  counterChoices:[{text:"Yes — written clearly, checked twice",correct:true,feedback:"“Beautiful name.” Stamp, stamp."},{text:"We keep changing our minds; write something",correct:false,feedback:"Corrections later are a whole new quest. Decide first."}],
+  midType:"form",midWhere:"desk",midTitle:"The registration form",midBody:"Fill the birth registration form carefully.",midTip:"No overwriting — ask for a fresh form if you slip.",
+  fields:[{id:"baby",label:"Baby's full name",help:"Exactly as it should appear on the certificate.",placeholder:"e.g. Noor Fatima"},{id:"dob",label:"Date of birth",help:"As on the hospital record.",placeholder:"DD-MM-YYYY"}],
+  payChoices:[{text:"Pay any official fee and keep the receipt",correct:true,feedback:"Receipt filed with the baby's first documents."},{text:"Skip it; babies are free, right?",correct:false,feedback:"Small official fees may apply — check locally and pay officially."}],
+  finalTitle:"Certificate & child record",finalBody:"Certificate issued; the child's record is created. What next?",finalTip:"Make copies of the birth certificate — schools will ask for years.",
+  finalChoices:[{text:"Collect certificate, make copies, store originals safely",correct:true,feedback:"Future-you says thanks."},{text:"Fold it into a pocket and forget it",correct:false,feedback:"That paper matters for school, ID, everything. File it."}],
+  outBody:"Registered! The newest citizen is officially on the books."}),
+ mistakes:["Registering very late","Name spelling decided in a hurry","Losing the hospital slip"],
+ glossary:["union council","attested copy"],outcome:{stars:[50,75,92],certificate:"cert_birth",rank:RANK},
+ checklist:{documents:["Hospital birth record","Parents' ID cards (copies)","Marriage certificate copy (if asked)","Registration form"],steps:["Get hospital birth record","Visit union council/registry promptly","Submit form with exact name spelling","Pay official fee if any; keep receipt","Collect certificate; make copies"],tips:["Register early to avoid late complications","Decide name spelling once, carefully"]}},
+{id:"q05_marriage",title:"Marriage Registration",tagline:"The contract, the witnesses, the certificate.",district:"registry_row",icon:"💍",verifiedOn:"2026-12-01",sources:["Local union council (verify)"],mistake:"Witness details or signatures missing on the contract.",
+ intake:[{id:"where",q:"Where was/is the marriage?",options:["Local","Overseas","Name change after marriage too"]},{id:"contract",q:"Is the marriage contract (nikah nama) complete and signed?",options:["Yes","Not yet"]}],
+ steps:mkSteps({boss:"wrong_spelling",clerk:"strict",
+  docsBody:"Registration needs the signed contract and identities of both spouses. Pick the set.",
+  docsTip:"Every signature and witness detail must be present before registration.",
+  docs:[D("contract","Signed marriage contract (nikah nama)"),D("ids","Both spouses' ID cards (copies)"),D("witness","Witness ID copies"),D("form","Registration form")],
+  decoys:["Wedding invitation card","A photo of the cake","Unsigned contract draft"],
+  counterBody:"The strict clerk flips pages. “Witness signatures… here, here. And the officiant's?”",
+  counterTip:"Check every signature box before you leave the ceremony venue.",
+  counterChoices:[{text:"All present — checked page by page at the venue",correct:true,feedback:"A rare, satisfied nod."},{text:"One witness forgot; he can sign next month",correct:false,feedback:"Incomplete contract, incomplete registration. Chase that signature."}],
+  midType:"form",midWhere:"desk",midTitle:"Registration details",midBody:"Names, dates and details go into the register.",midTip:"Match spellings to ID cards exactly.",
+  fields:[{id:"spouse1",label:"Spouse 1 full name (as on ID)",help:"Letter-for-letter match with the ID card.",placeholder:"Full name"},{id:"spouse2",label:"Spouse 2 full name (as on ID)",help:"Letter-for-letter match with the ID card.",placeholder:"Full name"}],
+  payChoices:[{text:"Pay the official registration fee; keep receipt",correct:true,feedback:"Receipt with the contract copies."},{text:"Pay extra to skip the witness checks",correct:false,feedback:"No shortcuts on legal records. Ever."}],
+  finalTitle:"Marriage certificate",finalBody:"The computerized marriage certificate is issued. Final step?",finalTip:"Get a few attested copies; banks and embassies ask for them.",
+  finalChoices:[{text:"Verify details, collect certificate + attested copies",correct:true,feedback:"Mubarak! Paperwork worthy of the occasion."},{text:"Grab it and run to the walima",correct:false,feedback:"Check spellings first — the biryani can wait two minutes."}],
+  outBody:"Registered and certified. Mubarak ho!"}),
+ mistakes:["Missing witness signatures","Name spellings not matching IDs","Not getting attested copies"],
+ glossary:["attested copy","union council","affidavit"],outcome:{stars:[50,75,92],certificate:"cert_marriage",rank:RANK},
+ checklist:{documents:["Signed marriage contract","Both spouses' ID copies","Witness ID copies"],steps:["Ensure contract fully signed","Register at union council","Verify spellings against IDs","Pay official fee; keep receipt","Collect certificate + attested copies"],tips:["Check signatures at the venue","Attested copies save future trips"]}},
+{id:"q06_tax",title:"First Tax Return",tagline:"Freelancer or salaried — file it, fear it no more.",district:"tax_tower",icon:"🧾",verifiedOn:"2026-12-01",sources:["Official tax authority portal (verify)"],mistake:"Filing with guessed numbers instead of records.",
+ intake:[{id:"kind",q:"Your income type?",options:["Salaried","Freelancer","Small business"]},{id:"ntn",q:"Do you have a tax number (NTN)?",options:["Yes","Not yet"]}],
+ steps:mkSteps({boss:"system_down",clerk:"patient",
+  docsBody:"Filing needs identity plus income records. Choose the honest set.",
+  docsTip:"Keep bank statements and invoices organized all year — future you is begging.",
+  docs:[D("nid","National ID card"),D("income","Income records / salary certificate / invoices"),D("bank","Bank statement for the year"),D("ntn","Tax number (NTN) details")],
+  decoys:["A guess written on a napkin","Last year's return of a cousin","Screenshots with no dates"],
+  counterBody:"Most filing is online, but the help-desk clerk asks: “Records ready, or guessing?”",
+  counterTip:"Declare honestly from records; get professional advice for anything complex.",
+  counterChoices:[{text:"Records ready and totaled",correct:true,feedback:"“Then the portal will love you.”"},{text:"Roughly guessing; it's probably fine",correct:false,feedback:"Guessing on a tax return is how notices are born."}],
+  midType:"form",midWhere:"desk",midTitle:"The online form",midBody:"Log in on the official portal and fill the return.",midTip:"Use only the official portal; beware look-alike sites asking for payment.",
+  fields:[{id:"income",label:"Total income for the year (from records)",help:"Sum from your documents, not memory.",placeholder:"e.g. 1200000"},{id:"source",label:"Main income source",help:"Salary, freelance, business…",placeholder:"e.g. Freelance design"}],
+  payChoices:[{text:"Pay any tax due via official channels; save the acknowledgment",correct:true,feedback:"Acknowledgment saved. Filer status: unlocked."},{text:"Pay a random website promising 'instant filing'",correct:false,feedback:"Scam alert. Official portal only."}],
+  finalTitle:"Acknowledgment",finalBody:"Return submitted; acknowledgment received. What do you do with it?",finalTip:"The acknowledgment is proof of filing — banks and embassies may ask.",
+  finalChoices:[{text:"Save the PDF and print a copy with my records",correct:true,feedback:"Filed and filed away. Perfect."},{text:"Close the tab; vibes only",correct:false,feedback:"Download that acknowledgment before the session dies."}],
+  outBody:"Tax return filed. Adulting level: rising."}),
+ mistakes:["Guessing income figures","Using unofficial look-alike websites","Not saving the acknowledgment"],
+ glossary:["challan","affidavit"],outcome:{stars:[50,75,92],certificate:"cert_tax",rank:RANK},
+ checklist:{documents:["National ID card","Income records/invoices","Bank statement","NTN details"],steps:["Register for tax number if needed","Gather income records","File on official portal before deadline","Pay any tax via official channels","Save acknowledgment"],tips:["Never guess figures","Official portal only","Ask a professional for complex cases"]}},
+{id:"q07_business",title:"Register a Business",tagline:"Name it, register it, bank it.",district:"business_bazaar",icon:"🏪",verifiedOn:"2026-12-01",sources:["Official business registration portal (verify)"],mistake:"Printing signboards before checking the name is available.",
+ intake:[{id:"kind",q:"Business structure?",options:["Sole proprietor","Partnership","Company"]},{id:"name",q:"Have you checked your business name is available?",options:["Yes","Not yet"]}],
+ steps:mkSteps({boss:"wrong_stamp",clerk:"chatty",
+  docsBody:"Registration needs identity and your chosen structure's paperwork. Pick the set.",
+  docsTip:"Structure choice affects tax and liability — get advice before committing.",
+  docs:[D("nid","Owner's ID card (copy)"),D("name","Proposed business name (checked available)"),D("address","Business address proof"),D("form","Registration application")],
+  decoys:["A logo drawn on a napkin","Someone else's registration","500 printed signboards (name unchecked)"],
+  counterBody:"“Name?” asks the clerk. “And did you check it isn't taken?”",
+  counterTip:"Check name availability first; rebranding later costs real money.",
+  counterChoices:[{text:"Checked and available — here's the printout",correct:true,feedback:"“Smart. Most people learn this the expensive way.”"},{text:"It's definitely unique, probably",correct:false,feedback:"It was taken. Twice. Check first, print later."}],
+  midType:"form",midWhere:"desk",midTitle:"Registration form",midBody:"Business name, activity, address, owners.",midTip:"Describe your business activity accurately; it affects licenses and tax.",
+  fields:[{id:"biz",label:"Business name",help:"As checked for availability.",placeholder:"e.g. Noor General Store"},{id:"activity",label:"Main business activity",help:"What you actually sell/do.",placeholder:"e.g. Retail grocery"}],
+  payChoices:[PAY_OK,{text:"Pay an agent to 'manage' everything with no paperwork",correct:false,feedback:"No paper trail, no protection. Official route."}],
+  finalTitle:"Bank & tax registration",finalBody:"Registered! A business bank account and tax registration complete the set.",finalTip:"Keep business and personal money separate from day one.",
+  finalChoices:[{text:"Open business account; register for tax",correct:true,feedback:"A real business, properly born."},{text:"Use personal account for everything forever",correct:false,feedback:"Messy books, messy taxes. Separate them."}],
+  outBody:"Business registered. May your ledger always balance."}),
+ mistakes:["Name not checked for availability","Wrong structure for the business","Mixing personal and business money"],
+ glossary:["stamp paper","affidavit","challan"],outcome:{stars:[50,75,92],certificate:"cert_business",rank:RANK},
+ checklist:{documents:["Owner ID copy","Checked business name","Address proof","Registration application"],steps:["Choose structure (get advice)","Check name availability","Register business","Tax registration","Open business bank account"],tips:["Separate business/personal money","Keep every receipt"]}},
+{id:"q08_electricity",title:"Electricity Connection",tagline:"Application to meter, without the mystery.",district:"utility_hub",icon:"💡",verifiedOn:"2026-12-01",sources:["Local electricity distribution company (verify)"],mistake:"Missing the site inspection because nobody was home.",
+ intake:[{id:"kind",q:"Connection for?",options:["Home","Shop","Shifting address"]},{id:"docs",q:"Do you have property/tenancy documents?",options:["Yes","Not yet"]}],
+ steps:mkSteps({boss:"token_dragon",clerk:"patient",
+  docsBody:"A new connection needs identity and proof you may use the premises. Choose the set.",
+  docsTip:"Tenants usually need owner consent — confirm current requirements locally.",
+  docs:[D("nid","ID card (copy)"),D("property","Property/tenancy documents"),D("form","Connection application form"),D("neighbor","Nearby meter/reference details (if asked)")],
+  decoys:["A photo of a light bulb","Last tenant's unpaid bill (unexamined)","A verbal promise from the landlord"],
+  counterBody:"“Application complete? Someone must be home for the site inspection.”",
+  counterTip:"Give a phone number you actually answer; inspections are scheduled by call.",
+  counterChoices:[{text:"Complete, and my phone is always on",correct:true,feedback:"“Then this will move quickly.”"},{text:"Complete-ish; call my cousin's number maybe",correct:false,feedback:"Missed calls = missed inspection = back of the queue."}],
+  midType:"counter",midWhere:"site",midTitle:"Site inspection",midBody:"The inspector visits to check wiring and meter location.",midTip:"Ensure safe, legal wiring by a qualified electrician before inspection.",
+  midChoices:[{text:"Be home, wiring ready, meter spot clear",correct:true,feedback:"Inspection passed first try."},{text:"Nobody home; they'll figure it out",correct:false,feedback:"They will not. Reschedule and wait again."}],
+  payChoices:[{text:"Pay the demand notice via official channel; keep receipt",correct:true,feedback:"Paid officially, receipt safe."},{text:"Pay cash to a man with a ladder outside",correct:false,feedback:"Illegal connections are dangerous and punishable. Official only."}],
+  finalTitle:"Meter installation",finalBody:"Meter installed; first bill will follow. Final check?",finalTip:"Note the initial meter reading with a dated photo.",
+  finalChoices:[{text:"Photograph initial reading; keep documents filed",correct:true,feedback:"Lights on, records straight."},{text:"Celebrate, forget all paperwork",correct:false,feedback:"First-bill disputes love people with no records."}],
+  outBody:"Connected! Let there be light — legally metered light."}),
+ mistakes:["Missing the inspection visit","Incomplete property documents","Ignoring the demand notice deadline"],
+ glossary:["challan","token"],outcome:{stars:[50,75,92],certificate:"cert_electricity",rank:RANK},
+ checklist:{documents:["ID card copy","Property/tenancy documents","Application form"],steps:["Submit application","Site inspection (be home!)","Pay demand notice officially","Meter installation","Photograph initial reading"],tips:["Answer inspection calls","Keep demand-notice receipt"]}}
+];
+const BQ=(q,a,b,c)=>({q,choices:[{text:a,correct:true,feedback:"Correct! The boss wobbles."},{text:b,correct:false,feedback:"Nope — the boss grows stronger."},{text:c,correct:false,feedback:"Wrong. Munshi winces."}]});
+const FALLBACK_BOSSES=[
+{id:"photocopy",name:"The Photocopy Pile",lesson:"Carry clear, complete copies of every document.",intro:"Ahh, a fresh applicant! Copies? All of them? Clear? Not like the last person's, which looked like a weather map?",questions:[BQ("You are told to bring copies. What do you check?","Every page readable and complete","That the paper is a nice color","Nothing, the clerk will fix it"),BQ("Originals and copies — how to carry them?","Separate folders, copies ready to hand over","One shuffled pile of destiny","Only photos on your phone"),BQ("One copy is blurry. You…","Re-copy it before queuing","Submit and hope","Hide it under a good copy")],defeat:"My pages… all readable… impossible!",takeaway:"Check every copy before you queue. A blurry page can cost a whole day."},
+{id:"wrong_stamp",name:"Sir Stamps-A-Lot",lesson:"The right stamp, on the right paper, from the right office.",intro:"I stamp first and read never! Which of your papers shall I ruin today?",questions:[BQ("A document needs attestation. Who can attest it?","An authorized person/office, as officially specified","Anyone with a stamp and confidence","Your cousin with nice handwriting"),BQ("Before accepting a stamped paper you check…","Stamp, signature, date and your details are correct","Only that the ink is a pretty color","Nothing, stamps are magic")],defeat:"Out-stamped… by carefulness!",takeaway:"Verify stamp, signature and details before leaving the counter."},
+{id:"blurry_photo",name:"The Blurry Photo",lesson:"Plain background, no glasses, face straight.",intro:"Squint… is that you? Or a thumb? I am your photo, and I am unusable!",questions:[BQ("Passport/ID photo rules usually require…","Plain background, face clear, no glasses","Sunglasses for style","A group photo, cropped"),BQ("Your photo is rejected. Best move?","Retake it properly at a photo booth nearby","Argue that blur is artistic","Use a 10-year-old photo")],defeat:"So… in focus… farewell!",takeaway:"Get photos done to spec the first time; retakes cost queues."},
+{id:"wrong_spelling",name:"The Spelling Jumble",lesson:"Names must match across every document.",intro:"Ahmed? Ahmad? Ahmd? I am every spelling at once!",questions:[BQ("Your name is spelled differently on two documents. You…","Get it corrected so all documents match","Hope nobody notices","Use both spellings forever"),BQ("When filling a form, copy your name from…","Your ID card, letter for letter","Memory, roughly","How friends spell it")],defeat:"One spelling to rule them all… defeated!",takeaway:"Match every spelling to your ID card, letter for letter."},
+{id:"challan",name:"The Wrong Challan",lesson:"Right fee, right category, right slip.",intro:"Pay me! Wrong amount, wrong category — pay me anyway!",questions:[BQ("Before paying a fee you verify…","The correct category and amount from the official source","Whatever the person ahead paid","The cheapest option always"),BQ("After paying, the receipt/challan copy goes…","Safely in your folder until the process ends","In the nearest bin","To the Shortcut Guy")],defeat:"Correctly categorized… my one weakness!",takeaway:"Verify fee category officially and guard the receipt."},
+{id:"lunch_break",name:"The Lunch Shutter",lesson:"Time your visit around office breaks.",intro:"CLANG. Back in thirty minutes. Or sixty. Who can say?",questions:[BQ("The counter closes for lunch. Smart move?","Note reopening time, keep your place politely, get chai","Bang on the shutter","Abandon the quest forever"),BQ("Best arrival strategy for busy offices?","Early, before the rush and breaks","Five minutes before closing","During lunch, for the drama")],defeat:"You… waited… patiently?!",takeaway:"Arrive early; plan around lunch and prayer breaks."},
+{id:"system_down",name:"The System-Down Monitor",lesson:"When systems fail, patience and paper backups win.",intro:"*spinning wheel* I have been loading since 2009…",questions:[BQ("The system goes down mid-process. You…","Keep your token/receipt and wait for updates","Throw your documents away","Pay someone to 'fix' the computer"),BQ("To survive system outages, always keep…","Paper copies and receipts of everything","Only screenshots","Nothing, trust the cloud")],defeat:"Rebooting… into defeat…",takeaway:"Paper backups beat frozen screens every time."},
+{id:"late_fee",name:"The Late-Fee Dragon",lesson:"Register and file on time; late means fees and forms.",intro:"Every month you delay, I grow another coin!",questions:[BQ("A registration has a deadline. You…","Do it early, well before the deadline","Wait until it becomes urgent and expensive","Assume deadlines are decorative"),BQ("You are already late. Best step?","Go now; ask the official late process and fees","Wait longer, it might get cheaper","Hide from the office")],defeat:"Punctuality… burns!",takeaway:"Early is a superpower in paperwork."},
+{id:"token_dragon",name:"The Token Dragon",lesson:"Take a token, watch the board, know your window.",intro:"Token 47? Token 12? I have eaten the sequence!",questions:[BQ("You enter a busy hall. First move?","Take a token and check which counter serves it","Join the longest line blindly","Shout your name hopefully"),BQ("You realize you're in the wrong queue. You…","Ask staff politely and switch early","Stay forever out of pride","Cut into the right line at the front")],defeat:"Order… restored…",takeaway:"Token first, window confirmed, then queue."},
+{id:"wrong_window",name:"The Wrong Window",lesson:"Ask which window before you queue.",intro:"Forty minutes in my line… for the wrong service!",questions:[BQ("Unsure which window you need. You…","Ask the guard/help desk before queuing","Pick the shortest line and pray","Queue everywhere at once"),BQ("Signboards are unclear. Best source of truth?","Staff/help desk and official notices","The loudest person in the hall","A stranger selling shortcuts")],defeat:"Asked… first… cursed politeness!",takeaway:"Two minutes asking saves forty minutes queuing."}
+];
+const FALLBACK_GLOSSARY=[["attested copy","A photocopy verified and stamped by an authorized person as a true copy of the original."],["affidavit","A written statement confirmed by oath, usually on stamp paper before an authorized officer."],["stamp paper","Official pre-stamped paper used for legal agreements and affidavits."],["token","Your numbered queue ticket; the display board calls tokens in order."],["challan","A payment slip used to deposit government fees at a bank or official channel."],["biometrics","Fingerprints and photo captured to verify identity."],["domicile","A certificate showing your permanent home district/province."],["union council","The local council office handling births, marriages and similar registrations."]].map(([term,definition])=>({term,definition}));
+const FALLBACK_EVENTS=[
+{id:"power_cut",name:"Power Cut!",line:"The lights flicker and die. Fans slow… then the generator coughs awake.",effect:"power"},
+{id:"system_down",name:"System Down",line:"The board freezes. The clerk taps the monitor. Everyone groans in harmony.",effect:"system"},
+{id:"lunch",name:"Lunch Break",line:"CLANG — the shutter drops. “Back in 30 minutes.” The queue sits on the floor.",effect:"lunch"},
+{id:"rain",name:"Monsoon Shower",line:"Rain hammers the awning. Umbrellas bloom; puddles form; chai sales soar.",effect:"rain"},
+{id:"kind_stranger",name:"A Kind Stranger",line:"“Beta, that window is faster — and here, borrow my pen.”",effect:"kind"},
+{id:"wrong_window",name:"Wrong Window!",line:"You have been queuing at the wrong window. A guard points you right — gently.",effect:"wrong"}];
+const FALLBACK_ACH=[{id:"first_token",name:"First Token",desc:"Start your first quest"},{id:"perfect_folder",name:"Perfect Folder",desc:"Pick documents with no mistakes"},{id:"boss_slayer",name:"Boss Slayer",desc:"Defeat a boss without a wrong answer"},{id:"rain_survivor",name:"Rain Survivor",desc:"Weather a monsoon twist"},{id:"paperwork_pilot",name:"Paperwork Pilot",desc:"Complete any quest"},{id:"grand_munshi",name:"Grand Munshi",desc:"Complete all 8 quests"}];
+let QUESTS=FALLBACK_QUESTS, BOSSES=FALLBACK_BOSSES, GLOSSARY=FALLBACK_GLOSSARY, EVENTS=FALLBACK_EVENTS, ACHIEVEMENTS=FALLBACK_ACH;
+const QUEST_FILES=["q01_first_id","q02_passport","q03_driving_license","q04_newborn","q05_marriage","q06_tax","q07_business","q08_electricity"];
+async function loadJSON(path){try{const r=await fetch(path);if(!r.ok)throw 0;return await r.json()}catch(e){return null}}
+async function loadData(){
+  const [qs,gl,bo,ev,ac]=await Promise.all([
+    Promise.all(QUEST_FILES.map(f=>loadJSON("data/quests/"+f+".json"))),
+    loadJSON("data/glossary.json"),loadJSON("data/bosses.json"),loadJSON("data/events.json"),loadJSON("data/achievements.json")]);
+  const good=qs.filter(q=>q&&q.id&&Array.isArray(q.steps)&&q.steps.length);
+  if(good.length>=8)QUESTS=good;else if(good.length)QUESTS=QUESTS.map(fb=>good.find(g=>g.id===fb.id)||fb);
+  if(Array.isArray(gl)&&gl.length)GLOSSARY=gl;
+  if(Array.isArray(bo)&&bo.length)BOSSES=bo.map(b=>({...b,id:String(b.id).replace(/^boss_/,"")}));
+  if(Array.isArray(ev)&&ev.length)EVENTS=ev;
+  if(Array.isArray(ac)&&ac.length)ACHIEVEMENTS=ac;
+  loadJSON("data/npcs.json");loadJSON("data/manifest.json"); /* optional, non-blocking */
+}
+
+/* ---------- Save / passport code ---------- */
+let SAVE={completed:{},achievements:[],wallet:{}};
+try{const s=localStorage.getItem("dafterQuestSave");if(s)SAVE=Object.assign(SAVE,JSON.parse(s))}catch(e){}
+function persist(){try{localStorage.setItem("dafterQuestSave",JSON.stringify(SAVE))}catch(e){}}
+function passportCode(){try{return btoa(unescape(encodeURIComponent(JSON.stringify(SAVE))))}catch(e){return ""}}
+function importCode(code){try{const d=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(d&&typeof d==="object"){SAVE=Object.assign({completed:{},achievements:[],wallet:{}},d);persist();renderQuests();renderWallet();return true}}catch(e){}return false}
+let toastTimer=null;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");$("#ariaLive").textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3600)}
+function unlock(id){if(SAVE.achievements.includes(id))return;SAVE.achievements.push(id);persist();
+  const a=ACHIEVEMENTS.find(x=>x.id===id);if(a)toast("🏆 Achievement: "+a.name+" — "+a.desc);renderWallet()}
+
+/* ---------- Audio: synthesized SFX + optional mp3 music ---------- */
+const AudioSys={ctx:null,muted:false,music:null,
+ init(){if(this.ctx)return;try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();
+   const m=new Audio("assets/audio/music/music_title.mp3");m.loop=true;m.volume=.16;
+   m.play().then(()=>{this.music=m}).catch(()=>{});}catch(e){}},
+ tone(f,dur,type,vol,slide){if(!this.ctx||this.muted)return;const t=this.ctx.currentTime,o=this.ctx.createOscillator(),g=this.ctx.createGain();
+   o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+   g.gain.setValueAtTime(vol||.15,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+   o.connect(g).connect(this.ctx.destination);o.start(t);o.stop(t+dur+.02)},
+ noise(dur,vol,fc){if(!this.ctx||this.muted)return;const t=this.ctx.currentTime,len=this.ctx.sampleRate*dur,
+   buf=this.ctx.createBuffer(1,len,this.ctx.sampleRate),d=buf.getChannelData(0);
+   for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+   const src=this.ctx.createBufferSource();src.buffer=buf;const f=this.ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=fc||1200;
+   const g=this.ctx.createGain();g.gain.value=vol||.2;src.connect(f).connect(g).connect(this.ctx.destination);src.start(t)},
+ click(){this.tone(660,.07,"triangle",.08)},
+ paper(){this.noise(.22,.12,2600)},
+ stamp(){this.noise(.16,.5,500);this.tone(82,.28,"sine",.5,48)},
+ chime(){this.tone(880,.35,"sine",.12);setTimeout(()=>this.tone(1174,.45,"sine",.12),140)},
+ success(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>this.tone(f,.35,"triangle",.14),i*110))},
+ fail(){this.tone(220,.3,"sawtooth",.07,150)},
+ bossHit(){this.noise(.2,.3,800);this.tone(140,.25,"square",.12,70)},
+ thunder(){this.noise(1.4,.25,220)}
+};
+addEventListener("pointerdown",()=>AudioSys.init(),{once:true});
+
+/* ---------- Canvas motion engine ---------- */
+const SKIN=["#8d5a3b","#a06a42","#7a4a2e","#b57e52","#6e4028"];
+const CLOTH=["#7a9a82","#1f3a5f","#c1272d","#f2b632","#ee7b30","#efe6d2","#5b7fa6","#8a6fa8","#2e8b57","#d8c3a0"];
+let agentSeq=0;
+function makeAgent(x,y,opts){opts=opts||{};return{id:agentSeq++,x,y,vx:0,vy:0,tx:x,ty:y,
+ speed:opts.speed||rand(26,44),scale:opts.scale||rand(.85,1.08),skin:pick(SKIN),cloth:pick(CLOTH),
+ pants:pick(CLOTH),hair:pick(["#1c1c1c","#2e2118","#555","#888"]),style:pick(["cap","scarf","plain","plain","bun"]),
+ phase:rand(0,6.28),blink:rand(2,5),impatience:rand(0,.4),state:opts.state||"walk",
+ fan:Math.random()<.3,phone:Math.random()<.3,folder:Math.random()<.65,elder:Math.random()<.12,
+ wait:0,dir:1,queueIdx:opts.queueIdx??-1}}
+function steerAgent(a,dt,neighbors){
+  const dx=a.tx-a.x,dy=a.ty-a.y,dist=Math.hypot(dx,dy);
+  let ax=0,ay=0;
+  if(dist>3){const sp=a.speed*clamp(dist/46,.25,1);ax=(dx/dist*sp-a.vx)*2.2;ay=(dy/dist*sp-a.vy)*2.2}
+  else{ax=-a.vx*3;ay=-a.vy*3}
+  for(const n of neighbors){if(n===a)continue;const ox=a.x-n.x,oy=a.y-n.y,d2=ox*ox+oy*oy;
+    if(d2>0&&d2<900){const d=Math.sqrt(d2),f=(30-d)/30*90;ax+=ox/d*f;ay+=oy/d*f}}
+  const am=Math.hypot(ax,ay),maxA=140;if(am>maxA){ax*=maxA/am;ay*=maxA/am}
+  a.vx+=ax*dt;a.vy+=ay*dt;
+  const vm=Math.hypot(a.vx,a.vy);if(vm>a.speed*1.25){a.vx*=a.speed*1.25/vm;a.vy*=a.speed*1.25/vm}
+  a.x+=a.vx*dt;a.y+=a.vy*dt;
+  if(Math.abs(a.vx)>4)a.dir=a.vx>0?1:-1;
+  a.phase+=dt*(2+vm*.14);a.blink-=dt;if(a.blink<-.15)a.blink=rand(2.4,5);
+  a.impatience=clamp(a.impatience+dt*(vm<6?.008:-.02),0,1);
+  return vm;
+}
+function drawPerson(ctx,a,t){
+  const s=a.scale,vm=Math.hypot(a.vx,a.vy),walking=vm>7;
+  const bob=walking?Math.abs(Math.sin(a.phase))*3.2*s:Math.sin(t*1.7+a.id)*.8*s; /* breathing */
+  const shift=walking?0:Math.sin(t*.55+a.id*2.1)*1.6*s; /* weight shift */
+  ctx.save();ctx.translate(a.x,a.y);
+  ctx.fillStyle="rgba(40,35,25,.32)";ctx.beginPath();ctx.ellipse(4*s,2,15*s,5*s,0,0,6.29);ctx.fill(); /* contact shadow */
+  ctx.translate(shift,-bob);ctx.scale(a.dir*s,s);
+  const legSwing=walking?Math.sin(a.phase)*9:2.5;
+  ctx.strokeStyle=a.pants;ctx.lineWidth=6;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(0,-30);ctx.lineTo(legSwing,-2);ctx.moveTo(0,-30);ctx.lineTo(-legSwing,-2);ctx.stroke();
+  ctx.fillStyle="#3a2c20";ctx.fillRect(legSwing-4,-4,9,4);ctx.fillRect(-legSwing-4,-4,9,4);
+  /* torso */
+  ctx.fillStyle=a.cloth;ctx.beginPath();
+  ctx.moveTo(-9,-58);ctx.lineTo(9,-58);ctx.lineTo(7,-28);ctx.lineTo(-7,-28);ctx.closePath();ctx.fill();
+  /* arms */
+  const armSwing=walking?Math.sin(a.phase)*7:Math.sin(t*1.7+a.id)*1.5;
+  ctx.strokeStyle=a.cloth;ctx.lineWidth=5;
+  ctx.beginPath();ctx.moveTo(-8,-54);ctx.lineTo(-12-armSwing*.5,-36);ctx.stroke();
+  if(a.fan&&vm<8){const fa=Math.sin(t*18+a.id)*.5;ctx.beginPath();ctx.moveTo(8,-54);ctx.lineTo(16,-44);ctx.stroke();
+    ctx.save();ctx.translate(16,-44);ctx.rotate(-.6+fa);ctx.fillStyle="#fbf6e9";ctx.fillRect(0,-16,13,17);
+    ctx.strokeStyle="#bdb5a8";ctx.lineWidth=1;ctx.strokeRect(0,-16,13,17);ctx.restore()}
+  else if(a.phone&&vm<8){ctx.beginPath();ctx.moveTo(8,-54);ctx.lineTo(13,-42);ctx.stroke();
+    ctx.fillStyle="#222";ctx.fillRect(10,-50,7,11);ctx.fillStyle="#9fd4ff";ctx.fillRect(11,-49,5,8)}
+  else{ctx.beginPath();ctx.moveTo(8,-54);ctx.lineTo(12+armSwing*.5,-36);ctx.stroke()}
+  if(a.folder){ctx.fillStyle="#f2b632";ctx.save();ctx.translate(-13,-38);ctx.rotate(.18);ctx.fillRect(-3,-4,15,19);
+    ctx.fillStyle="#fff";ctx.fillRect(-1,-7,11,5);ctx.restore()}
+  if(a.elder){ctx.strokeStyle="#6b4e12";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(14,-40);ctx.lineTo(16,-2);ctx.stroke()}
+  /* head */
+  const headTilt=(a.phone&&vm<8)?.28:Math.sin(t*.8+a.id)*.05;
+  ctx.save();ctx.translate(0,-66);ctx.rotate(headTilt);
+  ctx.fillStyle=a.skin;ctx.beginPath();ctx.arc(0,0,9.5,0,6.29);ctx.fill();
+  if(a.style==="scarf"){ctx.fillStyle=pick(["#c1272d","#7a9a82","#f2b632"]);ctx.beginPath();ctx.arc(0,-2,10.5,Math.PI*.95,Math.PI*2.05);ctx.fill();
+    ctx.fillRect(-10,-3,5,17);ctx.fillRect(6,-3,5,13)}
+  else if(a.style==="cap"){ctx.fillStyle="#1f3a5f";ctx.beginPath();ctx.arc(0,-2.5,9.8,Math.PI,0);ctx.fill();ctx.fillRect(2,-4,13,3.4)}
+  else if(a.style==="bun"){ctx.fillStyle=a.hair;ctx.beginPath();ctx.arc(0,-4,9.6,Math.PI,0);ctx.fill();
+    ctx.beginPath();ctx.arc(-8,-9,4.4,0,6.29);ctx.fill()}
+  else{ctx.fillStyle=a.hair;ctx.beginPath();ctx.arc(0,-3.5,9.6,Math.PI*1.02,Math.PI*1.98);ctx.fill()}
+  ctx.fillStyle="#222";const bl=a.blink<0?.4:1.5;
+  ctx.beginPath();ctx.ellipse(3.6,0,1.4,bl,0,0,6.29);ctx.fill();
+  ctx.strokeStyle="rgba(60,30,20,.7)";ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(4.5,3.6,2.6,.2,2.4);ctx.stroke();
+  ctx.restore();ctx.restore();
+}
+function drawMunshiFigure(ctx,x,y,s,t,pointing){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  ctx.fillStyle="rgba(40,35,25,.3)";ctx.beginPath();ctx.ellipse(3,2,16,5.5,0,0,6.29);ctx.fill();
+  ctx.strokeStyle="#5a4632";ctx.lineWidth=6.5;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(0,-30);ctx.lineTo(5,-2);ctx.moveTo(0,-30);ctx.lineTo(-5,-2);ctx.stroke();
+  ctx.fillStyle="#3a2c20";ctx.fillRect(1,-4,10,4);ctx.fillRect(-9,-4,10,4);
+  ctx.fillStyle="#8a8f7a";ctx.beginPath();ctx.moveTo(-10,-60);ctx.lineTo(10,-60);ctx.lineTo(8,-28);ctx.lineTo(-8,-28);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#efe6d2";ctx.beginPath();ctx.moveTo(-4,-60);ctx.lineTo(4,-60);ctx.lineTo(3,-34);ctx.lineTo(-3,-34);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="#8a8f7a";ctx.lineWidth=5.5;
+  ctx.beginPath();ctx.moveTo(-9,-55);ctx.lineTo(-14,-36);ctx.stroke();
+  if(pointing){const w=Math.sin(t*3)*3;ctx.beginPath();ctx.moveTo(9,-55);ctx.lineTo(24,-50+w);ctx.stroke();
+    ctx.fillStyle="#a06a42";ctx.beginPath();ctx.arc(25,-50+w,3.4,0,6.29);ctx.fill();
+    ctx.fillStyle="#2b3a8f";ctx.beginPath();ctx.arc(25,-50+w,1.8,0,6.29);ctx.fill()} /* ink-stained thumb */
+  else{ctx.beginPath();ctx.moveTo(9,-55);ctx.lineTo(14,-36);ctx.stroke()}
+  ctx.fillStyle="#6b4e12";ctx.fillRect(-20,-40,10,15); /* satchel */
+  const bob=Math.sin(t*1.6)*.9;ctx.translate(0,bob);
+  ctx.fillStyle="#a06a42";ctx.beginPath();ctx.arc(1,-69,10,0,6.29);ctx.fill();
+  ctx.fillStyle="#d9d9d9";ctx.beginPath();ctx.arc(0,-74,9.6,Math.PI*1.05,Math.PI*1.95);ctx.fill();
+  ctx.strokeStyle="#444";ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.arc(5,-69,4.6,0,6.29);ctx.stroke();ctx.beginPath();ctx.arc(-4,-69,4.6,0,6.29);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(.4,-69);ctx.lineTo(.6,-69);ctx.stroke();
+  ctx.fillStyle="#222";ctx.beginPath();ctx.arc(5,-69,1.3,0,6.29);ctx.fill();
+  ctx.strokeStyle="#7a4a2e";ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(3,-63,3.4,.3,2.5);ctx.stroke();
+  ctx.strokeStyle="#c1272d";ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(-9,-76);ctx.lineTo(-13,-84);ctx.stroke(); /* pen behind ear */
+  ctx.restore();
+}
+function drawFiley(ctx,x,y,s,t,flying){
+  ctx.save();ctx.translate(x,y+Math.sin(t*2.4)*2);ctx.scale(s,s);
+  const flap=flying?Math.sin(t*26)*.9:.12;
+  ctx.fillStyle="#8d97a3";ctx.beginPath();ctx.ellipse(0,0,13,8,-.25,0,6.29);ctx.fill();
+  ctx.save();ctx.translate(-2,-4);ctx.rotate(-.5-flap);ctx.fillStyle="#aeb8c2";
+  ctx.beginPath();ctx.ellipse(-8,0,13,5,-.4,0,6.29);ctx.fill();ctx.restore();
+  ctx.fillStyle="#5f7f8a";ctx.beginPath();ctx.arc(11,-6,6,0,6.29);ctx.fill();
+  ctx.fillStyle="#3f9e8a";ctx.beginPath();ctx.arc(8,-3,4.6,0,6.29);ctx.fill();
+  ctx.fillStyle="#ee7b30";ctx.beginPath();ctx.moveTo(16,-6);ctx.lineTo(22,-4.6);ctx.lineTo(16,-3.4);ctx.fill();
+  ctx.fillStyle="#111";ctx.beginPath();ctx.arc(12.5,-7,1.5,0,6.29);ctx.fill();
+  ctx.strokeStyle="#c0c8d2";ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(2,9,3.4,.4,5.6);ctx.stroke(); /* paper clip */
+  ctx.restore();
+}
+function isoBox(ctx,x,y,w,d,h,colors){
+  const dx=w*.5,dy=w*.25,ex=d*.5,ey=d*.25;
+  const P=[[x,y],[x+dx,y+dy],[x+dx-ex,y+dy+ey],[x-ex,y+ey]];
+  const T=P.map(p=>[p[0],p[1]-h]);
+  ctx.fillStyle=colors[2];ctx.beginPath();ctx.moveTo(...P[3]);ctx.lineTo(...P[2]);ctx.lineTo(...T[2]);ctx.lineTo(...T[3]);ctx.closePath();ctx.fill();
+  ctx.fillStyle=colors[1];ctx.beginPath();ctx.moveTo(...P[1]);ctx.lineTo(...P[2]);ctx.lineTo(...T[2]);ctx.lineTo(...T[1]);ctx.closePath();ctx.fill();
+  ctx.fillStyle=colors[0];ctx.beginPath();ctx.moveTo(...T[0]);ctx.lineTo(...T[1]);ctx.lineTo(...T[2]);ctx.lineTo(...T[3]);ctx.closePath();ctx.fill();
+  return{P,T};
+}
+function drawBuilding(ctx,b,t,power){
+  const{P,T}=isoBox(ctx,b.x,b.y,b.w,b.d,b.h,b.colors);
+  /* windows on front-right face */
+  const rows=Math.max(1,Math.floor(b.h/34)),cols=Math.max(2,Math.floor(b.w/30));
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    const u=(c+.5)/cols,v=(r+.55)/(rows+.35);
+    const bx=lerp(P[1][0],P[2][0],u),by=lerp(P[1][1],P[2][1],u)-b.h*v;
+    ctx.fillStyle=power<.5?"rgba(255,205,120,.95)":((b.seed+r*7+c*13)%5===0?"#ffe9b0":"#b9d2e2");
+    ctx.save();ctx.translate(bx,by);ctx.transform(1,.5,0,1,0,0);ctx.fillRect(-6,-8,12,15);ctx.restore();
+  }
+  if(b.awning){ctx.fillStyle=b.awning;ctx.beginPath();
+    ctx.moveTo(P[3][0],P[3][1]-26);ctx.lineTo(P[2][0],P[2][1]-26);
+    ctx.lineTo(P[2][0]-16,P[2][1]-12);ctx.lineTo(P[3][0]-16,P[3][1]-12);ctx.closePath();ctx.fill()}
+  if(b.fan){const fx=lerp(P[1][0],P[2][0],.5),fy=lerp(P[1][1],P[2][1],.5)-b.h*.62;
+    ctx.save();ctx.translate(fx,fy);ctx.fillStyle="rgba(30,40,50,.75)";ctx.beginPath();ctx.arc(0,0,13,0,6.29);ctx.fill();
+    ctx.rotate(t*(2+power*16));ctx.fillStyle="rgba(230,230,220,.8)";
+    for(let i=0;i<3;i++){ctx.rotate(2.09);ctx.beginPath();ctx.ellipse(7,0,8,3.2,0,0,6.29);ctx.fill()}
+    ctx.restore()}
+  if(b.sign){ctx.fillStyle="#fbf6e9";const sx=lerp(P[3][0],P[2][0],.5),sy=lerp(P[3][1],P[2][1],.5)-b.h*.82;
+    ctx.fillRect(sx-34,sy-11,68,20);ctx.strokeStyle="#1f3a5f";ctx.lineWidth=2;ctx.strokeRect(sx-34,sy-11,68,20);
+    ctx.fillStyle="#1f3a5f";ctx.font="700 10px 'Courier Prime',monospace";ctx.textAlign="center";ctx.fillText(b.sign,sx,sy+3)}
+}
+function drawTree(ctx,x,y,s,t){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  ctx.fillStyle="rgba(40,35,25,.28)";ctx.beginPath();ctx.ellipse(6,2,26,7,0,0,6.29);ctx.fill();
+  ctx.strokeStyle="#5a4632";ctx.lineWidth=7;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(3,-26,-4,-46);ctx.stroke();
+  const sway=Math.sin(t*1.1+x)*2;
+  for(const[ox,oy,r,c]of[[-20,-56,24,"#5f8266"],[16,-62,27,"#6d9474"],[0,-82,30,"#7a9a82"],[-6,-48,20,"#86a98d"]]){
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(ox+sway,oy,r,0,6.29);ctx.fill()}
+  ctx.restore();
+}
+const CityFX={rain:false,power:1,powerCutUntil:0,speed:1,token:47,tokenTimer:0};
+function triggerPowerCut(){CityFX.powerCutUntil=performance.now()+6500;AudioSys.noise(.5,.2,300)}
+function updatePower(now){
+  if(now<CityFX.powerCutUntil){const left=(CityFX.powerCutUntil-now)/1000;
+    CityFX.power=left>5.6?(Math.random()<.5?.25:.9):left>1.6?.06:clamp(1-(left/1.6),.1,.92)}
+  else CityFX.power=lerp(CityFX.power,1,.04);
+}
+
+/* ---------- Hero city scene ---------- */
+class CityScene{
+ constructor(canvas){this.cv=canvas;this.ctx=canvas.getContext("2d");this.t=0;this.agents=[];
+   this.pigeons=[];this.steam=[];this.rainDrops=[];this.rickshaw={x:-140,lane:0};this.resize();this.populate()}
+ resize(){const r=this.cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+   this.W=r.width;this.H=r.height;this.cv.width=r.width*dpr;this.cv.height=r.height*dpr;
+   this.ctx.setTransform(dpr,0,0,dpr,0,0)}
+ populate(){const W=this.W||1000,H=this.H||560;this.agents=[];
+   const n=LITE?12:26;
+   for(let i=0;i<n;i++){const q=i<10;
+     const a=makeAgent(rand(60,W-60),rand(H*.52,H*.92),{queueIdx:q?i:-1});
+     if(q){a.tx=W*.30+i*34;a.ty=H*.80-i*7;a.x=a.tx+rand(-30,30);a.y=a.ty+rand(-14,14)}
+     this.agents.push(a)}
+   this.pigeons=Array.from({length:LITE?3:6},()=>({x:rand(0,W),y:rand(40,150),vx:rand(18,38)*(Math.random()<.5?-1:1),ph:rand(0,6)}));
+ }
+ buildings(W,H){return[
+  {x:W*.10,y:H*.50,w:170,d:120,h:120,colors:["#e8dcc0","#efe6d2","#d8c3a0"],seed:3,sign:"DAFTER OFFICE",awning:"#7a9a82",fan:true},
+  {x:W*.42,y:H*.44,w:140,d:105,h:170,colors:["#cfd8cf","#e2ead9","#aebfa9"],seed:7,sign:"ID CENTER"},
+  {x:W*.68,y:H*.50,w:155,d:115,h:105,colors:["#e4d2ae","#f0e2c4","#cbb287"],seed:11,sign:"PASSPORT",awning:"#1f3a5f"},
+  {x:W*.86,y:H*.58,w:105,d:85,h:80,colors:["#d9c8b4","#ead9c2","#bfae94"],seed:5,sign:"PHOTOCOPY",fan:true},
+  {x:W*.24,y:H*.40,w:95,d:75,h:210,colors:["#c3cdd4","#dbe4ea","#9fb0bc"],seed:13,sign:"TAX TOWER"}
+ ]}
+ update(dt){this.t+=dt;const W=this.W,H=this.H;
+   for(const a of this.agents){
+     if(a.queueIdx>=0){a.tx=W*.30+a.queueIdx*34;a.ty=H*.80-a.queueIdx*7}
+     else if(Math.hypot(a.tx-a.x,a.ty-a.y)<14||Math.random()<dt*.05){
+       a.tx=rand(50,W-50);a.ty=rand(H*.55,H*.94)}
+     steerAgent(a,dt,this.agents)}
+   for(const p of this.pigeons){p.x+=p.vx*dt;p.y+=Math.sin(this.t*2+p.ph)*14*dt;
+     if(p.x<-40)p.x=W+40;if(p.x>W+40)p.x=-40}
+   this.rickshaw.x+=dt*95*CityFX.speed;if(this.rickshaw.x>W+180)this.rickshaw.x=-180;
+   if(Math.random()<dt*7&&this.steam.length<(LITE?14:34))
+     this.steam.push({x:W*.90+rand(-6,6),y:H*.86,r:rand(3,7),life:0});
+   this.steam=this.steam.filter(s=>(s.life+=dt)<2.6);
+   CityFX.tokenTimer+=dt*CityFX.speed;
+   if(CityFX.tokenTimer>4.5){CityFX.tokenTimer=0;CityFX.token++;
+     const el=$("#tokenNow");if(el)el.textContent="Token "+CityFX.token;AudioSys.chime()}
+ }
+ draw(){const{ctx,W,H}=this,t=this.t;
+   const day=(Math.sin(t*.02)+1)/2; /* slow time-of-day drift */
+   const sky=ctx.createLinearGradient(0,0,0,H);
+   sky.addColorStop(0,CityFX.rain?"#93a5b5":"#bcd7f2");sky.addColorStop(.55,"#e9e4cf");sky.addColorStop(1,"#d8c3a0");
+   ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+   const master=loadImg("assets/brand/city_master_ref.webp");
+   if(master.complete&&master.naturalWidth&&!master.failed){ctx.save();ctx.globalAlpha=.34;
+     const sc=Math.max(W/master.naturalWidth,H/master.naturalHeight);
+     ctx.drawImage(master,(W-master.naturalWidth*sc)/2,(H-master.naturalHeight*sc)/2,master.naturalWidth*sc,master.naturalHeight*sc);
+     ctx.restore()}
+   /* distant skyline + mosque dome */
+   ctx.fillStyle="rgba(122,154,130,.35)";
+   for(let i=0;i<9;i++){const bx=i*W/8.4,bh=40+((i*53)%70);ctx.fillRect(bx,H*.46-bh,54,bh)}
+   ctx.beginPath();ctx.arc(W*.60,H*.40,30,Math.PI,0);ctx.fill();ctx.fillRect(W*.60-4,H*.40-58,8,58);
+   /* ground tiles */
+   ctx.fillStyle="#cbbfa5";ctx.fillRect(0,H*.46,W,H*.54);
+   ctx.strokeStyle="rgba(120,105,80,.25)";ctx.lineWidth=1;
+   for(let i=-8;i<26;i++){ctx.beginPath();ctx.moveTo(i*64,H);ctx.lineTo(i*64+W*.28,H*.46);ctx.stroke();
+     ctx.beginPath();ctx.moveTo(i*64,H*.46);ctx.lineTo(i*64-W*.28,H);ctx.stroke()}
+   /* road */
+   ctx.fillStyle="#8f8a80";ctx.beginPath();ctx.moveTo(0,H*.97);ctx.lineTo(W,H*.86);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+   ctx.strokeStyle="#f2e6b0";ctx.setLineDash([26,22]);ctx.lineWidth=4;
+   ctx.beginPath();ctx.moveTo(0,H*.965);ctx.lineTo(W,H*.915);ctx.stroke();ctx.setLineDash([]);
+   const bs=this.buildings(W,H);
+   const drawables=[...bs.map(b=>({y:b.y+b.w*.25+b.d*.25,f:()=>drawBuilding(ctx,b,t,CityFX.power)})),
+     {y:H*.62,f:()=>drawTree(ctx,W*.055,H*.66,1.05,t)},
+     {y:H*.70,f:()=>drawTree(ctx,W*.60,H*.72,.9,t)},
+     {y:H*.88,f:()=>this.drawChai(ctx,W*.90,H*.90,t)},
+     ...this.agents.map(a=>({y:a.y,f:()=>drawPerson(ctx,a,t)})),
+     {y:H*.93,f:()=>this.drawRickshaw(ctx,this.rickshaw.x,H*.945,t)}];
+   drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.f());
+   for(const s of this.steam){const p=s.life/2.6;ctx.fillStyle=`rgba(255,255,255,${.5*(1-p)})`;
+     ctx.beginPath();ctx.arc(s.x+Math.sin(s.life*3+s.r)*5,s.y-s.life*26,s.r+p*11,0,6.29);ctx.fill()}
+   for(const p of this.pigeons)drawFiley(ctx,p.x,p.y,.62,t,true);
+   drawFiley(ctx,W*.335,H*.615,.8,t,false); /* Filey perched by the queue */
+   if(CityFX.rain)this.drawRain(dtFrame);
+   /* time-of-day grade + power */
+   ctx.fillStyle=`rgba(255,${170+day*60|0},110,${.05+day*.07})`;ctx.fillRect(0,0,W,H);
+   if(CityFX.power<.98){ctx.fillStyle=`rgba(12,16,34,${(1-CityFX.power)*.55})`;ctx.fillRect(0,0,W,H)}
+ }
+ drawChai(ctx,x,y,t){ctx.save();ctx.translate(x,y);
+   ctx.fillStyle="rgba(40,35,25,.3)";ctx.beginPath();ctx.ellipse(0,2,44,8,0,0,6.29);ctx.fill();
+   ctx.fillStyle="#8a6a45";ctx.fillRect(-38,-34,76,34);
+   ctx.fillStyle="#c1272d";ctx.beginPath();ctx.moveTo(-46,-34);ctx.lineTo(46,-34);ctx.lineTo(34,-52);ctx.lineTo(-34,-52);ctx.closePath();ctx.fill();
+   ctx.fillStyle="#d9d9d9";ctx.beginPath();ctx.ellipse(-14,-40,13,9,0,0,6.29);ctx.fill();
+   ctx.fillStyle="#6b4e12";ctx.beginPath();ctx.ellipse(-14,-46,11,4,0,0,6.29);ctx.fill();
+   for(let i=0;i<4;i++){ctx.fillStyle="#fbf6e9";ctx.fillRect(4+i*9,-42,6,8)}
+   ctx.fillStyle="#1f3a5f";ctx.font="700 10px 'Courier Prime',monospace";ctx.textAlign="center";ctx.fillText("CHAI",0,-16);
+   ctx.restore()}
+ drawRickshaw(ctx,x,y,t){ctx.save();ctx.translate(x,y+Math.sin(t*22)*1.1);
+   ctx.fillStyle="rgba(0,0,0,.3)";ctx.beginPath();ctx.ellipse(0,2,46,7,0,0,6.29);ctx.fill();
+   ctx.fillStyle="#2e8b57";ctx.beginPath();ctx.roundRect(-40,-46,72,36,9);ctx.fill();
+   ctx.fillStyle="#f2b632";ctx.beginPath();ctx.roundRect(-40,-46,72,12,6);ctx.fill();
+   ctx.fillStyle="#b9d2e2";ctx.fillRect(18,-42,13,20);
+   ctx.fillStyle="#17301f";ctx.fillRect(-34,-40,44,22);
+   ctx.fillStyle="#a06a42";ctx.beginPath();ctx.arc(8,-34,6.5,0,6.29);ctx.fill();
+   ctx.fillStyle="#222";for(const wx of[-28,28]){ctx.beginPath();ctx.arc(wx,-6,9,0,6.29);ctx.fill();
+     ctx.fillStyle="#ccc";ctx.beginPath();ctx.arc(wx,-6,3.6,0,6.29);ctx.fill();ctx.fillStyle="#222"}
+   ctx.restore()}
+ drawRain(dt){const{ctx,W,H}=this;
+   if(this.rainDrops.length<(LITE?90:220))for(let i=0;i<14;i++)
+     this.rainDrops.push({x:rand(0,W),y:rand(-30,0),v:rand(520,760)});
+   ctx.strokeStyle="rgba(190,215,240,.65)";ctx.lineWidth=1.4;ctx.beginPath();
+   this.rainDrops=this.rainDrops.filter(d=>{d.y+=d.v*dt;d.x+=d.v*dt*.16;
+     ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-3,d.y+13);return d.y<H});
+   ctx.stroke();
+   ctx.fillStyle="rgba(90,110,140,.18)";ctx.fillRect(0,0,W,H)}
+}
+/* ---------- Game scene (district / hall / route / boss) ---------- */
+const imgCache={};
+function loadImg(src){if(imgCache[src])return imgCache[src];const im=new Image();im.src=src;
+  im.onerror=()=>{im.failed=true};imgCache[src]=im;return im}
+class GameScene{
+ constructor(canvas){this.cv=canvas;this.ctx=canvas.getContext("2d");this.t=0;this.mode="hall";
+   this.district="city_hub";this.agents=[];this.routeStops=5;this.routeT=0;this.bossId=null;
+   this.bossHP=1;this.shake=0;this.rainDrops=[];this.resize();this.populate()}
+ resize(){const r=this.cv.getBoundingClientRect();if(!r.width)return;
+   const dpr=Math.min(devicePixelRatio||1,2);this.W=r.width;this.H=r.height;
+   this.cv.width=r.width*dpr;this.cv.height=r.height*dpr;this.ctx.setTransform(dpr,0,0,dpr,0,0)}
+ populate(){const W=this.W||760,H=this.H||440;this.agents=[];
+   const n=LITE?8:15;
+   for(let i=0;i<n;i++){const a=makeAgent(rand(60,W-60),rand(H*.5,H*.92),{queueIdx:i<7?i:-1});
+     this.agents.push(a)}}
+ update(dt){this.t+=dt;const W=this.W,H=this.H;
+   if(this.mode==="route")this.routeT=Math.min(1,this.routeT+dt/3.4);
+   for(const a of this.agents){
+     if(this.mode==="hall"&&a.queueIdx>=0){a.tx=W*.18+a.queueIdx*46;a.ty=H*.84-a.queueIdx*10}
+     else if(Math.hypot(a.tx-a.x,a.ty-a.y)<14||Math.random()<dt*.04){a.tx=rand(50,W-50);a.ty=rand(H*.56,H*.94)}
+     steerAgent(a,dt,this.agents)}
+   this.shake=Math.max(0,this.shake-dt*3)}
+ draw(){const{ctx,W,H}=this,t=this.t;if(!W)return;
+   ctx.save();if(this.shake>0&&!REDUCED)ctx.translate(rand(-1,1)*this.shake*5,rand(-1,1)*this.shake*5);
+   const bg=loadImg("assets/city/"+this.district+".png");const bg2=loadImg("assets/city/"+this.district+"_base.webp");
+   const bgUse=(bg.complete&&bg.naturalWidth&&!bg.failed)?bg:bg2;
+   if(bgUse.complete&&bgUse.naturalWidth&&!bgUse.failed){const bg=bgUse;
+     const sc=Math.max(W/bg.naturalWidth,H/bg.naturalHeight);
+     ctx.drawImage(bg,(W-bg.naturalWidth*sc)/2,(H-bg.naturalHeight*sc)/2,bg.naturalWidth*sc,bg.naturalHeight*sc);
+     ctx.fillStyle="rgba(239,230,210,.18)";ctx.fillRect(0,0,W,H);
+   }else if(this.mode==="route")this.drawRouteBase();
+   else this.drawHallBase();
+   if(this.mode==="route")this.drawRoutePath();
+   if(this.mode==="boss")this.drawBoss();
+   const sorted=[...this.agents].sort((a,b)=>a.y-b.y);
+   for(const a of sorted)drawPerson(ctx,a,t);
+   drawMunshiFigure(ctx,W*.90,H*.90,1.02,t,true);
+   drawFiley(ctx,W*.90-34,H*.90-118+Math.sin(t*2)*3,.85,t,true);
+   if(CityFX.rain||this.mode==="rain")this.drawRain();
+   if(CityFX.power<.98){ctx.fillStyle=`rgba(12,16,34,${(1-CityFX.power)*.6})`;ctx.fillRect(0,0,W,H)}
+   ctx.restore()}
+ drawHallBase(){const{ctx,W,H}=this,t=this.t;
+   ctx.fillStyle="#e7dcc2";ctx.fillRect(0,0,W,H*.52);
+   ctx.fillStyle="#c9b995";ctx.fillRect(0,H*.52,W,H*.48);
+   ctx.strokeStyle="rgba(120,105,80,.3)";
+   for(let i=0;i<14;i++){ctx.beginPath();ctx.moveTo(i*W/12,H);ctx.lineTo(i*W/12+60,H*.52);ctx.stroke()}
+   /* windows with light shafts */
+   for(let i=0;i<3;i++){const x=W*(.12+i*.3);
+     ctx.fillStyle=CityFX.power>.5?"#cfe3ff":"#5a6a7a";ctx.fillRect(x,H*.08,W*.17,H*.30);
+     ctx.strokeStyle="#8a7a5c";ctx.lineWidth=5;ctx.strokeRect(x,H*.08,W*.17,H*.30);
+     ctx.beginPath();ctx.moveTo(x+W*.085,H*.08);ctx.lineTo(x+W*.085,H*.38);ctx.stroke();
+     ctx.fillStyle="rgba(255,240,190,.20)";ctx.beginPath();
+     ctx.moveTo(x,H*.38);ctx.lineTo(x+W*.17,H*.38);ctx.lineTo(x+W*.26,H*.78);ctx.lineTo(x+W*.05,H*.78);ctx.closePath();ctx.fill();
+     for(let d=0;d<(LITE?3:7);d++){ctx.fillStyle="rgba(255,255,255,.7)";
+       ctx.beginPath();ctx.arc(x+((d*47+t*9)%(W*.2)),H*.42+((d*61+t*13)%(H*.3)),1.6,0,6.29);ctx.fill()}}
+   /* counters */
+   for(let i=0;i<3;i++){const x=W*(.08+i*.3),y=H*.50;
+     ctx.fillStyle="#7a9a82";ctx.fillRect(x,y,W*.24,H*.13);
+     ctx.fillStyle="#5f8266";ctx.fillRect(x,y,W*.24,10);
+     ctx.fillStyle="rgba(185,210,226,.55)";ctx.fillRect(x+6,y-H*.17,W*.24-12,H*.17);
+     ctx.strokeStyle="#6b7a72";ctx.lineWidth=3;ctx.strokeRect(x+6,y-H*.17,W*.24-12,H*.17);
+     ctx.fillStyle="#1f3a5f";ctx.font="700 15px 'Courier Prime',monospace";ctx.textAlign="center";
+     ctx.fillText("COUNTER "+(i+1),x+W*.12,y+H*.085);
+     /* clerk behind glass */
+     const cx=x+W*.12,cy=y-H*.015,bob=Math.sin(t*2+i)*1.4;
+     ctx.fillStyle=SKIN[i%SKIN.length];ctx.beginPath();ctx.arc(cx,cy-26+bob,11,0,6.29);ctx.fill();
+     ctx.fillStyle=CLOTH[(i*3)%CLOTH.length];ctx.fillRect(cx-13,cy-16+bob,26,18);
+     ctx.fillStyle="#fbf6e9";ctx.fillRect(cx-20,cy-4,16,11);ctx.fillRect(cx+6,cy-4,15,11)}
+   /* display board */
+   ctx.fillStyle="#14181d";ctx.fillRect(W*.36,H*.015,W*.28,44);
+   ctx.strokeStyle="#333a42";ctx.lineWidth=4;ctx.strokeRect(W*.36,H*.015,W*.28,44);
+   ctx.fillStyle="#ffb347";ctx.font="700 21px 'Courier Prime',monospace";ctx.textAlign="center";
+   ctx.fillText(CityFX.power>.4?("TOKEN "+CityFX.token):"— — —",W*.5,H*.015+30);
+   /* ceiling fans */
+   for(const fx of[W*.22,W*.78]){ctx.save();ctx.translate(fx,H*.07);
+     ctx.strokeStyle="#555";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-H*.07);ctx.lineTo(0,0);ctx.stroke();
+     ctx.rotate(t*(1.5+CityFX.power*15));ctx.fillStyle="rgba(120,120,115,.75)";
+     for(let i=0;i<3;i++){ctx.rotate(2.09);ctx.beginPath();ctx.ellipse(30,0,32,7,0,0,6.29);ctx.fill()}
+     ctx.restore()}
+   /* plastic chairs */
+   for(let i=0;i<6;i++){const x=W*.06+i*W*.075,y=H*.70+((i%2)*8);
+     ctx.fillStyle=CLOTH[i%CLOTH.length];ctx.fillRect(x,y,26,7);ctx.fillRect(x,y-20,26,7);
+     ctx.fillRect(x+2,y+7,4,16);ctx.fillRect(x+20,y+7,4,16)}
+ }
+ drawRouteBase(){const{ctx,W,H}=this;
+   ctx.fillStyle="#bcd7f2";ctx.fillRect(0,0,W,H*.4);
+   ctx.fillStyle="#cbbfa5";ctx.fillRect(0,H*.4,W,H*.6);
+   const bs=[[.06,.52,120,90,90,"HOME"],[".30",.46,130,95,130,"OFFICE 1"],[.55,.52,120,90,100,"OFFICE 2"],[.78,.46,125,95,145,"COUNTER"]];
+   const cols=[["#e8dcc0","#efe6d2","#d8c3a0"],["#cfd8cf","#e2ead9","#aebfa9"],["#e4d2ae","#f0e2c4","#cbb287"],["#d9c8b4","#ead9c2","#bfae94"]];
+   bs.forEach((b,i)=>drawBuilding(ctx,{x:W*parseFloat(b[0]),y:H*b[1],w:b[2],d:b[3],h:b[4],colors:cols[i],seed:i*3+2,sign:b[5]},this.t,CityFX.power));
+   drawTree(ctx,W*.16,H*.78,1,this.t);drawTree(ctx,W*.66,H*.82,.9,this.t)}
+ routePoints(){const W=this.W,H=this.H,n=this.routeStops,pts=[];
+   for(let i=0;i<n;i++){const u=n===1?.5:i/(n-1);
+     pts.push([W*(.10+u*.78),H*(.86-Math.sin(u*Math.PI)*.30)])}return pts}
+ drawRoutePath(){const{ctx}=this,pts=this.routePoints();
+   ctx.save();ctx.strokeStyle="#ee7b30";ctx.lineWidth=6;ctx.lineCap="round";
+   ctx.setLineDash([2,16]);ctx.lineDashOffset=-this.t*46;
+   ctx.shadowColor="#f2b632";ctx.shadowBlur=13;
+   ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
+   ctx.setLineDash([]);ctx.shadowBlur=0;
+   pts.forEach((p,i)=>{const on=this.routeT>=i/Math.max(1,pts.length-1);
+     ctx.fillStyle=on?"#c1272d":"#efe6d2";ctx.beginPath();ctx.arc(p[0],p[1]-16,15,0,6.29);ctx.fill();
+     ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.stroke();
+     ctx.beginPath();ctx.moveTo(p[0]-7,p[1]-6);ctx.lineTo(p[0]+7,p[1]-6);ctx.lineTo(p[0],p[1]+4);ctx.closePath();
+     ctx.fillStyle=on?"#c1272d":"#efe6d2";ctx.fill();
+     ctx.fillStyle=on?"#fff":"#1f3a5f";ctx.font="700 15px 'DM Sans',sans-serif";ctx.textAlign="center";
+     ctx.fillText(String(i+1),p[0],p[1]-10)});
+   const u=this.routeT,seg=Math.min(pts.length-2,Math.floor(u*(pts.length-1))),
+     lu=u*(pts.length-1)-seg,a=pts[seg],b=pts[seg+1]||a;
+   drawFiley(ctx,lerp(a[0],b[0],lu),lerp(a[1],b[1],lu)-52,1,this.t,true);
+   ctx.restore()}
+ drawBoss(){const{ctx,W,H}=this,t=this.t;
+   ctx.fillStyle="rgba(43,52,64,.30)";ctx.fillRect(0,0,W,H);
+   const im=loadImg("assets/characters/bosses/boss_"+this.bossId+".png");
+   const x=W*.5,y=H*.52+Math.sin(t*2.2)*7,s=Math.min(W,H)/300;
+   if(im.complete&&im.naturalWidth&&!im.failed){
+     const h=H*.62,w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,x-w/2,y-h/2,w,h);
+   }else drawBossMonster(ctx,x,y,s*1.5,t,this.bossId);
+   /* HP bar */
+   ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(W*.24,H*.06,W*.52,20);
+   ctx.fillStyle="#c1272d";ctx.fillRect(W*.24+3,H*.06+3,(W*.52-6)*clamp(this.bossHP,0,1),14);
+   ctx.fillStyle="#fff";ctx.font="700 13px 'DM Sans',sans-serif";ctx.textAlign="center";
+   ctx.fillText("BOSS",W*.5,H*.06+15)}
+ drawRain(){const{ctx,W,H}=this;
+   if(this.rainDrops.length<(LITE?70:170))for(let i=0;i<12;i++)
+     this.rainDrops.push({x:rand(0,W),y:rand(-30,0),v:rand(520,760)});
+   ctx.strokeStyle="rgba(190,215,240,.65)";ctx.lineWidth=1.4;ctx.beginPath();
+   this.rainDrops=this.rainDrops.filter(d=>{d.y+=d.v*dtFrame;d.x+=d.v*dtFrame*.16;
+     ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-3,d.y+13);return d.y<H});
+   ctx.stroke();ctx.fillStyle="rgba(90,110,140,.16)";ctx.fillRect(0,0,W,H)}
+}
+function drawBossMonster(ctx,x,y,s,t,id){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  ctx.fillStyle="rgba(0,0,0,.3)";ctx.beginPath();ctx.ellipse(0,86,72,13,0,0,6.29);ctx.fill();
+  const wob=Math.sin(t*3)*3;
+  if(id==="system_down"){ctx.fillStyle="#4a4a42";ctx.fillRect(-62,-66+wob,124,96);
+    ctx.fillStyle="#17301f";ctx.fillRect(-50,-54+wob,100,72);
+    ctx.strokeStyle="#7fe8a9";ctx.lineWidth=6;ctx.beginPath();
+    ctx.arc(0,-18+wob,20,t*4,t*4+4.4);ctx.stroke();
+    ctx.strokeStyle="#333";ctx.lineWidth=7;ctx.lineCap="round";
+    for(const sx of[-1,1]){ctx.beginPath();ctx.moveTo(sx*60,10);ctx.quadraticCurveTo(sx*96,26+Math.sin(t*5+sx)*9,sx*88,58);ctx.stroke()}}
+  else if(id==="wrong_stamp"){ctx.fillStyle="#8a6a45";ctx.beginPath();ctx.arc(0,-58+wob,30,0,6.29);ctx.fill();
+    ctx.fillRect(-15,-58+wob,30,52);ctx.fillStyle="#5a4632";ctx.fillRect(-66,-8+wob,132,34);
+    ctx.fillStyle="#c1272d";ctx.fillRect(-66,26+wob,132,13);
+    ctx.fillStyle="#fff";ctx.font="700 17px 'Courier Prime',monospace";ctx.textAlign="center";ctx.fillText("REJECTED?",0,18+wob)}
+  else if(id==="token_dragon"||id==="late_fee"){
+    ctx.strokeStyle=id==="late_fee"?"#c9a227":"#f2b632";ctx.lineWidth=30;ctx.lineCap="round";
+    ctx.beginPath();for(let i=0;i<=40;i++){const u=i/40,px=-95+u*190,py=44-Math.sin(u*9+t*2)*30-u*66;
+      i?ctx.lineTo(px,py+wob):ctx.moveTo(px,py+wob)}ctx.stroke();
+    ctx.fillStyle="#fbf6e9";ctx.beginPath();ctx.arc(96,-30+wob,27,0,6.29);ctx.fill();
+    ctx.fillStyle="#c1272d";ctx.font="700 21px 'Courier Prime',monospace";ctx.textAlign="center";
+    ctx.fillText(id==="late_fee"?"Rs":"47",96,-23+wob)}
+  else{ /* paper-stack monster (default) */
+    for(let i=0;i<6;i++){ctx.save();ctx.translate(Math.sin(t*2+i)*4,-64+i*23+wob*.4);
+      ctx.rotate(Math.sin(i*2.3)*.07);ctx.fillStyle=i%2?"#fbf6e9":"#efe6d2";
+      ctx.fillRect(-58,-13,116,25);ctx.strokeStyle="#bdb5a8";ctx.strokeRect(-58,-13,116,25);
+      ctx.strokeStyle="#9fb0bc";for(let l=0;l<3;l++){ctx.beginPath();ctx.moveTo(-46,-6+l*7);ctx.lineTo(44,-6+l*7);ctx.stroke()}
+      ctx.restore()}
+    ctx.strokeStyle="#d8c3a0";ctx.lineWidth=13;ctx.lineCap="round";
+    for(const sx of[-1,1]){ctx.beginPath();ctx.moveTo(sx*54,-6);
+      ctx.quadraticCurveTo(sx*92,-26+Math.sin(t*4+sx*2)*13,sx*96,-58);ctx.stroke()}}
+  /* eyes + mouth */
+  const ey=id==="wrong_stamp"?-64:-44;
+  for(const sx of[-1,1]){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(sx*23,ey+wob,14,0,6.29);ctx.fill();
+    ctx.fillStyle="#1c1c1c";ctx.beginPath();ctx.arc(sx*23+Math.sin(t*1.4)*3,ey+2+wob,6,0,6.29);ctx.fill();
+    ctx.strokeStyle="#1c1c1c";ctx.lineWidth=4;ctx.beginPath();
+    ctx.moveTo(sx*10,ey-17+wob);ctx.lineTo(sx*34,ey-11+wob);ctx.stroke()}
+  ctx.strokeStyle="#5a2c20";ctx.lineWidth=4.5;ctx.beginPath();
+  ctx.arc(0,ey+30+wob,17,Math.PI*1.12,Math.PI*1.88);ctx.stroke();
+  ctx.restore();
+}
+function drawFallbackPortraits(){
+  $$("canvas[data-draw]").forEach(cv=>{const ctx=cv.getContext("2d");
+    if(cv.dataset.draw==="munshi")drawMunshiFigure(ctx,55,132,1.55,1.2,true);
+    else drawFiley(ctx,55,66,2.5,1,false)});
+}
+
+/* ---------- Rendering: quests, bosses, wallet ---------- */
+function renderQuests(){
+  $("#questGrid").innerHTML=QUESTS.map(q=>`
+   <button class="quest-card" data-quest="${esc(q.id)}" style="border-top-color:${pick(["#7a9a82","#ee7b30","#1f3a5f","#c1272d","#f2b632"])}">
+     <div class="icon">${esc(q.icon||"🗂️")}</div>
+     <h3>${esc(q.title)} ${SAVE.completed[q.id]?'<span class="done-badge">✓ Done · '+"★".repeat(SAVE.completed[q.id].stars||1)+"</span>":""}</h3>
+     <p>${esc(q.tagline||"")}</p>
+     <p class="mistake">⚠️ Most common mistake: ${esc(q.mistake||(q.mistakes||[])[0]||"Missing photocopies.")}</p>
+     <p style="font-size:.82rem">Verified ${esc(q.verifiedOn||"—")} · ${esc((q.sources||[])[0]||"Official source")}</p>
+   </button>`).join("");
+  $$("#questGrid .quest-card").forEach(c=>c.onclick=()=>{AudioSys.init();AudioSys.paper();startQuest(c.dataset.quest)});
+}
+function renderBosses(){
+  $("#bossGrid").innerHTML=BOSSES.map(b=>`
+   <div class="boss-card">
+     <img src="assets/characters/bosses/boss_${esc(b.id)}.png" alt="${esc(b.name)}"
+       onerror="this.outerHTML='&lt;canvas width=&quot;220&quot; height=&quot;220&quot; data-boss=&quot;${esc(b.id)}&quot;&gt;&lt;/canvas&gt;';drawBossCards()">
+     <h3>${esc(b.name)}</h3><p>${esc(b.lesson)}</p>
+   </div>`).join("");
+}
+function drawBossCards(){$$("canvas[data-boss]").forEach(cv=>{
+  drawBossMonster(cv.getContext("2d"),110,118,1.05,1.3,cv.dataset.boss)})}
+function renderWallet(){
+  const done=Object.keys(SAVE.completed);
+  $("#walletList").innerHTML=done.length?done.map(id=>{
+    const q=QUESTS.find(x=>x.id===id),c=SAVE.completed[id];if(!q)return"";
+    return `<div class="wallet-item"><h3 style="margin:.2rem 0">${esc(q.icon||"")} ${esc(q.title)}</h3>
+      <p>${"★".repeat(c.stars||1)}${"☆".repeat(3-(c.stars||1))} · ${esc(c.rank||"")} · ${esc(c.date||"")}</p>
+      <button class="btn btn-ghost" data-checklist="${esc(id)}">⬇ Checklist PNG</button>
+      <button class="btn btn-ghost" data-cert="${esc(id)}">⬇ Certificate</button></div>`}).join("")
+    :`<div class="wallet-item"><p>Nothing here yet — finish a quest and your stamped checklist lands in the wallet. 📭</p></div>`;
+  $$("#walletList [data-checklist]").forEach(b=>b.onclick=()=>exportChecklist(b.dataset.checklist));
+  $$("#walletList [data-cert]").forEach(b=>b.onclick=()=>exportCertificate(b.dataset.cert));
+  $("#achievementsBox").innerHTML="<h3>Achievements</h3><p>"+
+    ACHIEVEMENTS.map(a=>`<span title="${esc(a.desc)}" style="display:inline-block;margin:.2rem;padding:.35rem .7rem;border-radius:20px;${SAVE.achievements.includes(a.id)?"background:#f2b632;color:#4a3200;font-weight:700":"background:#e3d9c2;color:#8a7a5c"}">${SAVE.achievements.includes(a.id)?"🏆":"🔒"} ${esc(a.name)}</span>`).join("")+"</p>";
+}
+
+/* ---------- Quest flow ---------- */
+let G=null; /* game state */
+let heroScene=null,gameScene=null,dtFrame=.016;
+function munshiHTML(line){return `<div class="munshi-row">
+  <img src="assets/characters/guide/munshi.png" alt="" onerror="this.outerHTML='&lt;canvas width=&quot;64&quot; height=&quot;80&quot; data-draw=&quot;munshi&quot;&gt;&lt;/canvas&gt;';drawFallbackPortraits()">
+  <div class="speech">${line}</div></div>`}
+function renderMeters(){
+  if(!G)return;const m=G.meters;
+  const defs=[["🧘 Patience",m.patience,"#2e8b57"],["🕐 Time",m.time,"#1f3a5f"],
+              ["💵 Cash",m.cash,"#ee7b30"],["⭐ Paperwork Points",m.points,"#f2b632"]];
+  $("#meters").innerHTML=defs.map(([label,v,c])=>`<div class="meter"><strong>${label}</strong> ${Math.round(v)}
+    <div class="bar"><div class="fill" style="width:${clamp(v,0,100)}%;background:${c}"></div></div></div>`).join("");
+  $("#routeDots").innerHTML=G.quest.steps.map((s,i)=>
+    `<span class="dot ${i<G.stepIdx?"done":i===G.stepIdx?"now":""}" title="${esc(s.title)}">${i<G.stepIdx?"✓":i+1}</span>`).join("");
+}
+function addMeters(p){if(!G)return;for(const k in p)G.meters[k]=clamp(G.meters[k]+p[k],0,100);renderMeters()}
+function panel(html){$("#stepPanel").innerHTML=html;$("#ariaLive").textContent=
+  ($("#stepPanel h2")||{}).textContent||""}
+function startQuest(id){
+  const q=QUESTS.find(x=>x.id===id);if(!q)return;
+  G={quest:q,stepIdx:-1,answers:{},intakeIdx:0,meters:{patience:80,time:90,cash:80,points:0},
+     mistakes:0,twistDone:false,token:randi(48,72),serving:0};
+  G.serving=G.token-randi(4,7);
+  $("#gameScreen").classList.add("open");
+  $("#gameTitle").textContent=(q.icon||"")+" "+q.title;
+  if(!gameScene)gameScene=new GameScene($("#sceneCanvas"));
+  gameScene.district=q.district||"city_hub";gameScene.mode="hall";gameScene.resize();gameScene.populate();
+  renderMeters();unlock("first_token");
+  $("#gameScreen").scrollIntoView({behavior:REDUCED?"auto":"smooth"});
+  showIntake();
+}
+function showIntake(){
+  const q=G.quest;
+  if(G.intakeIdx>=(q.intake||[]).length)return showRoute();
+  const item=q.intake[G.intakeIdx];
+  panel(`<h2>Before we set off…</h2>${munshiHTML("“Two minutes of questions saves two hours of queues. <strong>"+esc(item.q)+"</strong>”")}
+   ${item.options.map((o,i)=>`<button class="choice" data-i="${i}"><span class="key">${i+1}</span>${esc(o)}</button>`).join("")}
+   <p style="color:#5a6a7a;font-size:.9rem">Question ${G.intakeIdx+1} of ${q.intake.length} · ${esc(q.title)} · Verified ${esc(q.verifiedOn||"—")}</p>`);
+  $$("#stepPanel .choice").forEach(b=>b.onclick=()=>{AudioSys.click();
+    G.answers[item.id]=item.options[+b.dataset.i];G.intakeIdx++;showIntake()});
+}
+function showRoute(){
+  const q=G.quest;
+  gameScene.mode="route";gameScene.routeT=0;gameScene.routeStops=q.steps.length;
+  AudioSys.chime();
+  panel(`<h2>🗺️ Your route</h2>${munshiHTML("“Here is your route, stop by stop. Filey will fly ahead — follow the paper clip!”")}
+   <ol>${q.steps.map(s=>`<li><strong>${esc(s.title)}</strong></li>`).join("")}</ol>
+   <div class="tip">⏱️ Typical time: often a morning, sometimes more — flagged as typical, never guaranteed. Verified ${esc(q.verifiedOn||"—")} · ${esc((q.sources||[]).join("; "))}</div>
+   <button class="btn btn-token" id="beginBtn">🚶 Walk the route</button>`);
+  $("#beginBtn").onclick=()=>{AudioSys.paper();G.stepIdx=0;showStep()};
+}
+function nextStep(){
+  G.stepIdx++;
+  if(G.stepIdx>=G.quest.steps.length)return finishQuest();
+  /* one random twist per quest, mid-route */
+  if(!G.twistDone&&!G.quest.steps.some(s=>s.type==="twist")&&G.stepIdx===Math.floor(G.quest.steps.length/2)&&Math.random()<.85){
+    G.twistDone=true;return showTwist()}
+  showStep();
+}
+function continueBtn(label){return `<button class="btn btn-primary" id="contBtn">${label||"Continue →"}</button>`}
+function wireContinue(){const b=$("#contBtn");if(b)b.onclick=()=>{AudioSys.click();nextStep()}}
+function choicesHTML(choices){return choices.map((c,i)=>
+  `<button class="choice" data-i="${i}"><span class="key">${i+1}</span>${esc(c.text)}</button>`).join("")}
+function wireChoices(choices,onDone){
+  let answered=false;
+  $$("#stepPanel .choice").forEach(b=>b.onclick=()=>{
+    if(answered)return;answered=true;
+    const c=choices[+b.dataset.i];
+    b.classList.add(c.correct?"correct":"wrong");
+    const fb=$("#feedback");fb.className="feedback "+(c.correct?"good":"bad");
+    fb.innerHTML=(c.correct?"✅ ":"❌ ")+esc(c.feedback||"");
+    if(c.correct){AudioSys.success();addMeters({points:12,patience:3})}
+    else{AudioSys.fail();G.mistakes++;addMeters({patience:-9,time:-4})}
+    if(onDone)onDone(c);
+    const cb=$("#contBtn");if(cb)cb.disabled=false;
+  });
+}
+function showStep(){
+  const q=G.quest,s=q.steps[G.stepIdx];
+  renderMeters();
+  gameScene.mode=s.type==="boss"?"boss":"hall";
+  gameScene.district=q.district||"city_hub";
+  const head=`<p style="margin:0;color:#8a7a5c;font-weight:700">STOP ${G.stepIdx+1} OF ${q.steps.length}</p>
+    <h2>${esc(s.title)}</h2><p>${esc(s.body||"")}</p>`;
+  const tip=s.tip?`<div class="tip">💡 ${esc(s.tip)}</div>`:"";
+  if(s.type==="documents"){
+    const cards=shuffle([...(s.docs||[]).map(d=>({label:d.label,good:true})),
+                           ...(s.decoys||[]).map(d=>({label:typeof d==="string"?d:d.label,good:false}))]);
+    panel(head+munshiHTML("“Pick exactly what belongs in the folder. Decoys are the enemy of a short queue.”")+
+     `<div class="doc-grid">${cards.map((c,i)=>`<button class="doc-card" data-i="${i}" aria-pressed="false">
+        <span class="sample">SAMPLE</span><div class="doc-icon">📄</div>${esc(c.label)}</button>`).join("")}</div>
+      <div class="feedback" id="feedback"></div>${tip}
+      <button class="btn btn-approve" id="submitDocs">📁 Submit folder</button>`);
+    const sel=new Set();
+    $$("#stepPanel .doc-card").forEach(b=>b.onclick=()=>{AudioSys.paper();const i=+b.dataset.i;
+      sel.has(i)?sel.delete(i):sel.add(i);b.setAttribute("aria-pressed",sel.has(i))});
+    $("#submitDocs").onclick=()=>{
+      const missed=cards.filter((c,i)=>c.good&&!sel.has(i)),extra=cards.filter((c,i)=>!c.good&&sel.has(i));
+      const fb=$("#feedback");
+      if(!missed.length&&!extra.length){fb.className="feedback good";
+        fb.innerHTML="✅ Perfect folder! Munshi actually smiles.";AudioSys.success();
+        addMeters({points:16,patience:4});unlock("perfect_folder")}
+      else{fb.className="feedback bad";G.mistakes++;AudioSys.fail();addMeters({patience:-8,points:5});
+        fb.innerHTML="❌ "+[missed.length?"Missing: "+missed.map(c=>esc(c.label)).join("; "):"",
+          extra.length?"Decoys included: "+extra.map(c=>esc(c.label)).join("; "):""].filter(Boolean).join("<br>")+
+          "<br>Munshi quietly fixes the folder. Lesson learned."}
+      $("#submitDocs").outerHTML=continueBtn();wireContinue()};
+  }
+  else if(s.type==="queue"){
+    panel(head+munshiHTML(`“Your token is <strong>${G.token}</strong>. Board says <strong id="servingNow">${G.serving}</strong>. Watch the queue — see how everyone fans, checks phones, shifts weight? Real people, real waiting.”`)+
+     `<p>🎟️ Your token: <strong style="font-size:1.4rem">${G.token}</strong> · Now serving: <strong id="servingNow2">${G.serving}</strong></p>
+      <div class="hpbar"><div class="fill" id="queueBar" style="width:0%;background:linear-gradient(90deg,#ee7b30,#f2b632)"></div></div>
+      <p id="queueMsg">The hall hums. Someone's baby fusses. The fan wobbles bravely.</p>${tip}
+      <button class="btn btn-token" id="ffQueue">⏩ Fast-forward the wait</button> `+continueBtn("My number! →"));
+    $("#contBtn").disabled=true;
+    let speed=1;const start=G.serving;
+    const iv=setInterval(()=>{if(!document.body.contains($("#queueBar"))){clearInterval(iv);return}
+      G.serving+=speed;CityFX.token=G.serving;
+      if(G.serving>=G.token){G.serving=G.token;clearInterval(iv);AudioSys.chime();
+        $("#queueMsg").textContent="🔔 “Token "+G.token+", counter three!” That's you!";
+        $("#contBtn").disabled=false;addMeters({points:8})}
+      const pct=clamp((G.serving-start)/Math.max(1,G.token-start)*100,0,100);
+      $("#queueBar").style.width=pct+"%";
+      $("#servingNow").textContent=G.serving;$("#servingNow2").textContent=G.serving;
+    },REDUCED?160:520);
+    $("#ffQueue").onclick=()=>{speed=3;CityFX.speed=4;AudioSys.click();
+      $("#queueMsg").textContent="⏩ Time-lapse: the board spins, light slides across the floor…";
+      setTimeout(()=>CityFX.speed=1,2600);addMeters({time:-3})};
+    wireContinue();
+  }
+  else if(s.type==="boss")showBoss(s);
+  else if(s.type==="twist")showTwist(s);
+  else if(s.type==="form"){
+    const fields=s.fields&&s.fields.length?s.fields:[
+      {id:"name",label:"Your full name (as on ID)",help:"Letter-for-letter match with your ID card.",placeholder:"Full name"},
+      {id:"purpose",label:"Purpose of visit",help:"One clear line helps the clerk help you.",placeholder:"e.g. New application"}];
+    panel(head+munshiHTML("“Blue or black pen, block letters, no overwriting. A neat form is a fast form.”")+
+     fields.map(f=>`<label for="f_${esc(f.id)}">${esc(f.label)}</label>
+       <input type="text" id="f_${esc(f.id)}" placeholder="${esc(f.placeholder||"")}" autocomplete="off">
+       <div class="field-help">${esc(f.help||"")}</div>`).join("")+
+     `<div class="feedback" id="feedback"></div>${tip}
+      <button class="btn btn-approve" id="submitForm">🖊️ Submit form</button>`);
+    $("#submitForm").onclick=()=>{
+      const empty=fields.filter(f=>!$("#f_"+f.id).value.trim());
+      const fb=$("#feedback");
+      if(empty.length){fb.className="feedback bad";AudioSys.fail();
+        fb.innerHTML="❌ Blank fields bounce back: "+empty.map(f=>esc(f.label)).join(", ")+". Fill every box — write N/A if truly not applicable.";return}
+      fb.className="feedback good";fb.innerHTML="✅ Clean form, no red marks. The clerk approves.";
+      AudioSys.paper();addMeters({points:12});
+      $("#submitForm").outerHTML=continueBtn();wireContinue()};
+  }
+  else if(s.type==="photo"){
+    panel(head+munshiHTML("“Plain background, glasses off, face the camera. And fingers flat on the scanner — no, flatter.”")+
+     `<label for="alignRange">Center your face in the frame</label>
+      <input type="range" id="alignRange" min="0" max="100" value="18">
+      <p><button class="choice" id="glassesBtn" aria-pressed="true">🕶️ Glasses: ON (tap to remove)</button>
+      <button class="choice" id="bgBtn" aria-pressed="false">🖼️ Background: busy office (tap for plain)</button></p>
+      <div class="feedback" id="feedback"></div>${tip}
+      <button class="btn btn-primary" id="snapBtn">📸 Take photo & scan fingerprints</button>`);
+    let glasses=true,plain=false;
+    $("#glassesBtn").onclick=e=>{glasses=!glasses;AudioSys.click();
+      e.currentTarget.textContent=glasses?"🕶️ Glasses: ON (tap to remove)":"👓 Glasses: OFF ✓";
+      e.currentTarget.setAttribute("aria-pressed",glasses)};
+    $("#bgBtn").onclick=e=>{plain=!plain;AudioSys.click();
+      e.currentTarget.textContent=plain?"⬜ Background: plain ✓":"🖼️ Background: busy office (tap for plain)";
+      e.currentTarget.setAttribute("aria-pressed",plain)};
+    $("#snapBtn").onclick=()=>{
+      const align=+$("#alignRange").value,centered=align>38&&align<62,fb=$("#feedback");
+      AudioSys.tone(1400,.08,"square",.1);
+      if(centered&&!glasses&&plain){fb.className="feedback good";
+        fb.innerHTML="✅ 📸 Perfect photo. Fingerprint scanner: beep… green tick!";
+        AudioSys.success();addMeters({points:14});
+        $("#snapBtn").outerHTML=continueBtn();wireContinue()}
+      else{fb.className="feedback bad";AudioSys.fail();G.mistakes++;addMeters({patience:-6});
+        fb.innerHTML="❌ Rejected: "+[!centered?"face not centered":null,glasses?"glasses on":null,!plain?"background not plain":null].filter(Boolean).join(", ")+". Fix and retake — better here than at the real booth."}};
+  }
+  else if(s.type==="payment"){
+    const choices=s.choices&&s.choices.length?s.choices:[PAY_OK,PAY_AGENT];
+    panel(head+munshiHTML("“Fees change; the rule doesn't: official channel, correct category, keep the receipt.”")+
+     choicesHTML(choices)+`<div class="feedback" id="feedback"></div>
+      <div class="receipt" id="receipt" aria-label="Receipt">— receipt will print here —</div>${tip}`+
+     continueBtn());
+    $("#contBtn").disabled=true;
+    wireChoices(choices,c=>{addMeters({cash:c.correct?-12:-20});
+      const lines=["DAFTER QUEST — SAMPLE RECEIPT","Quest: "+q.title,"Fee: check official amount",
+        "Channel: "+(c.correct?"OFFICIAL ✓":"UNOFFICIAL ✗"),"Token: "+G.token,
+        "Keep this receipt until the end!","— fictional document —"];
+      const r=$("#receipt");r.textContent="";let i=0;
+      const iv=setInterval(()=>{r.textContent+=lines[i++]+"\n";AudioSys.tone(900,.05,"square",.04);
+        if(i>=lines.length)clearInterval(iv)},REDUCED?30:230)});
+    wireContinue();
+  }
+  else if(s.type==="outcome")finishQuest();
+  else{ /* counter / walk / generic choice step */
+    const choices=s.choices&&s.choices.length?s.choices:[
+      {text:"Proceed politely with documents ready",correct:true,feedback:"Smooth and courteous — the queue approves."},
+      {text:"Push ahead and demand speed",correct:false,feedback:"The guard materializes. Patience, always patience."}];
+    const clerkLine={strict:"“Next. Documents. All of them.”",patient:"“Take your time, beta. Show me what you have.”",
+      chatty:"“Ah, a new face! Sit, sit — chai? No? Business first, then.”",
+      sleepy:"“Hmm? Oh. Yes. Papers… *yawn* …please.”"}[s.clerk]||"“Next, please.”";
+    panel(head+munshiHTML("Clerk: "+clerkLine)+choicesHTML(choices)+
+     `<div class="feedback" id="feedback"></div>${tip}`+continueBtn());
+    $("#contBtn").disabled=true;wireChoices(choices);wireContinue();
+  }
+  $("#stepPanel").focus({preventScroll:true});
+}
+function showBoss(s){
+  const boss=BOSSES.find(b=>b.id===String(s.boss||"").replace(/^boss_/,""))||BOSSES[0];
+  gameScene.mode="boss";gameScene.bossId=boss.id;gameScene.bossHP=1;gameScene.shake=.6;
+  AudioSys.bossHit();
+  let qi=0,wrong=0;
+  const renderQ=()=>{
+    if(qi>=boss.questions.length){
+      gameScene.bossHP=0;AudioSys.success();
+      if(!wrong)unlock("boss_slayer");
+      panel(`<h2>🏆 ${esc(boss.name)} defeated!</h2>
+       ${munshiHTML("“"+esc(boss.defeat)+"”")}
+       <div class="tip">🎓 <strong>Lesson:</strong> ${esc(boss.takeaway||boss.lesson)}</div>`+continueBtn());
+      wireContinue();return}
+    const item=boss.questions[qi],choices=shuffle(item.choices);
+    panel(`<h2>👹 ${esc(boss.name)}</h2><p><em>“${esc(qi===0?boss.intro:"The boss is weakening…")}”</em></p>
+     <p><strong>${esc(item.q)}</strong></p>${choicesHTML(choices)}
+     <div class="feedback" id="feedback"></div>
+     <p style="color:#5a6a7a">Question ${qi+1} of ${boss.questions.length} · Lesson: ${esc(boss.lesson)}</p>`+
+     continueBtn(qi===boss.questions.length-1?"Finish it! →":"Next question →"));
+    $("#contBtn").disabled=true;
+    wireChoices(choices,c=>{
+      if(c.correct){gameScene.bossHP=1-(qi+1)/boss.questions.length;gameScene.shake=1;AudioSys.bossHit()}
+      else wrong++;
+    });
+    $("#contBtn").onclick=()=>{qi++;renderQ()};
+  };
+  renderQ();
+}
+function showTwist(step){
+  const ev=pick(EVENTS.length?EVENTS:FALLBACK_EVENTS);
+  ev.effect={power_cut:"power",rain:"rain",kind_stranger:"kind",chai_round:"kind",pigeon_visit:"kind",wrong_window:"wrong",lunch_break:"lunch",system_down:"system",token_machine_empty:"system",copy_shop_queue:"wrong",vip_road_closure:"wrong",heat_wave:"wrong"}[ev.id]||ev.effect;
+  if(ev.effect==="power")triggerPowerCut();
+  if(ev.effect==="rain"){CityFX.rain=true;$("#rainBtn").setAttribute("aria-pressed","true");unlock("rain_survivor");AudioSys.thunder()}
+  if(ev.effect==="kind")addMeters({patience:14});
+  if(ev.effect==="wrong"||ev.effect==="lunch"||ev.effect==="system")addMeters({patience:-8,time:-6});
+  gameScene.mode=ev.effect==="rain"?"rain":"hall";
+  panel(`<h2>🎲 ${esc(step?step.title:"Twist: "+ev.name)}</h2>${step&&step.body?"<p>"+esc(step.body)+"</p>":""}${munshiHTML("“"+esc(ev.line)+"”")}
+   <p>Real offices have real surprises. Breathe. This is the part everyone at home will laugh about later.</p>
+   <button class="btn btn-token" id="twistBtn">Carry on →</button>`);
+  $("#twistBtn").onclick=()=>{AudioSys.click();step?nextStep():showStep()};
+}
+function finishQuest(){
+  const q=G.quest,m=G.meters;
+  const score=clamp(Math.round(m.points*.8+m.patience*.15+m.time*.1-G.mistakes*3),5,100);
+  const th=(q.outcome&&q.outcome.stars)||[50,75,92];
+  const stars=score>=th[2]?3:score>=th[1]?2:1;
+  const ranks=(q.outcome&&q.outcome.rank)||RANK;
+  const rank=ranks[clamp(stars,0,ranks.length-1)]||ranks[ranks.length-1];
+  G.result={stars,rank,score,date:new Date().toISOString().slice(0,10)};
+  SAVE.completed[q.id]=G.result;SAVE.wallet[q.id]={checklist:q.checklist};
+  persist();unlock("paperwork_pilot");
+  if(Object.keys(SAVE.completed).length>=8){unlock("grand_munshi");unlock("all_quests")}
+  const questAch={q01_first_id:"id_holder",q02_passport:"passport_ready",q03_driving_license:"licensed",q04_newborn:"new_parent",q05_marriage:"newlywed",q06_tax:"filer",q07_business:"business_owner",q08_electricity:"lights_on"};
+  if(questAch[q.id])unlock(questAch[q.id]);
+  gameScene.mode="hall";AudioSys.stamp();setTimeout(()=>AudioSys.success(),350);
+  const glossary=(q.glossary||[]).map(term=>{const g=GLOSSARY.find(x=>x.term===term);
+    return g?`<li><strong>${esc(g.term)}</strong> — ${esc(g.definition)}</li>`:""}).join("");
+  panel(`<div class="cert" id="certBox">
+     <p style="letter-spacing:.25em;margin:0">DAFTER QUEST</p>
+     <h2>Certificate of Completion</h2>
+     <div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>
+     <p>This certifies that a brave applicant conquered<br><strong style="font-size:1.25rem">${esc(q.title)}</strong></p>
+     <p>Rank: <strong>${esc(rank)}</strong> · Score ${score}/100 · Mistakes survived: ${G.mistakes}</p>
+     <p class="hand">Paperwork, conquered.</p>
+     <div class="big-stamp">APPROVED ✓</div>
+   </div>
+   ${munshiHTML("“"+esc((q.steps[q.steps.length-1]||{}).body||"Done!")+" Take your checklist — and tell your cousin.”")}
+   ${glossary?`<h3>Words you now own</h3><ul>${glossary}</ul>`:""}
+   <p>
+     <button class="btn btn-approve" id="dlChecklist">⬇ Printable checklist (PNG)</button>
+     <button class="btn btn-primary" id="dlCert">⬇ Certificate (PNG)</button>
+   </p>
+   <p><button class="btn btn-token" id="againBtn">🗂️ Pick another quest</button>
+      <button class="btn btn-ghost" id="shareBtn">📤 Share</button></p>
+   <p style="font-size:.88rem;color:#5a6a7a">Verified ${esc(q.verifiedOn||"—")} · Sources: ${esc((q.sources||[]).join("; "))}. Educational guide — confirm with the official source.</p>`);
+  requestAnimationFrame(()=>$("#certBox").classList.add("stamped"));
+  renderMeters();renderQuests();renderWallet();
+  $("#dlChecklist").onclick=()=>exportChecklist(q.id);
+  $("#dlCert").onclick=()=>exportCertificate(q.id);
+  $("#againBtn").onclick=()=>{$("#gameScreen").classList.remove("open");
+    $("#quests").scrollIntoView({behavior:REDUCED?"auto":"smooth"})};
+  $("#shareBtn").onclick=async()=>{const text="I conquered '"+q.title+"' in Dafter Quest — paperwork, conquered! 🗂️";
+    try{if(navigator.share)await navigator.share({title:"Dafter Quest",text,url:location.href});
+      else{await navigator.clipboard.writeText(text+" "+location.href);toast("📋 Share text copied!")}}catch(e){}};
+}
+
+/* ---------- PNG exports ---------- */
+function wrapText(ctx,text,x,y,maxW,lh){const words=String(text).split(" ");let line="",yy=y;
+  for(const w of words){const test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=test}
+  if(line)ctx.fillText(line,x,yy);return yy+lh}
+function downloadCanvas(cv,name){const a=document.createElement("a");
+  a.download=name;a.href=cv.toDataURL("image/png");a.click();toast("⬇ Downloaded "+name)}
+function exportChecklist(id){
+  const q=QUESTS.find(x=>x.id===id);if(!q)return;
+  const cl=q.checklist||{documents:[],steps:[],tips:[]};
+  const cv=document.createElement("canvas");cv.width=1080;cv.height=1920;
+  const ctx=cv.getContext("2d");
+  ctx.fillStyle="#fbf6e9";ctx.fillRect(0,0,1080,1920);
+  ctx.fillStyle="#1f3a5f";ctx.fillRect(0,0,1080,210);
+  ctx.fillStyle="#f2b632";ctx.font="700 44px 'Courier Prime',monospace";ctx.textAlign="center";
+  ctx.fillText("DAFTER QUEST",540,82);
+  ctx.fillStyle="#fff";ctx.font="700 58px 'Zilla Slab',Georgia,serif";
+  wrapText(ctx,q.title+" — Checklist",540,158,960,64);
+  ctx.textAlign="left";let y=300;
+  const section=(title,items,check)=>{ctx.fillStyle="#1f3a5f";ctx.font="700 42px 'Zilla Slab',Georgia,serif";
+    ctx.fillText(title,80,y);y+=24;ctx.fillStyle="#ee7b30";ctx.fillRect(80,y,920,5);y+=58;
+    ctx.fillStyle="#26303a";ctx.font="36px 'DM Sans',sans-serif";
+    for(const it of items){if(y>1740)break;
+      if(check){ctx.strokeStyle="#2e8b57";ctx.lineWidth=4;ctx.strokeRect(84,y-32,34,34)}
+      else{ctx.fillStyle="#ee7b30";ctx.beginPath();ctx.arc(100,y-13,9,0,6.29);ctx.fill();ctx.fillStyle="#26303a"}
+      y=wrapText(ctx,it,150,y,850,46)+14}
+    y+=36};
+  section("📁 Documents to bring",cl.documents||[],true);
+  section("🗺️ Steps, in order",cl.steps||[],false);
+  section("⚠️ Common mistakes",(q.mistakes||[]),false);
+  section("💡 Tips",cl.tips||[],false);
+  ctx.save();ctx.translate(880,1780);ctx.rotate(-.21);
+  ctx.strokeStyle="#c1272d";ctx.lineWidth=6;ctx.strokeRect(-130,-42,260,84);
+  ctx.fillStyle="#c1272d";ctx.font="700 44px 'Courier Prime',monospace";ctx.textAlign="center";
+  ctx.fillText("SAMPLE",0,16);ctx.restore();
+  ctx.fillStyle="#5a6a7a";ctx.font="29px 'DM Sans',sans-serif";ctx.textAlign="center";
+  wrapText(ctx,"Verified "+(q.verifiedOn||"—")+" · "+(q.sources||[]).join("; ")+
+    " · Educational guide, not an official service — confirm fees & requirements with the official source before you go.",
+    540,1836,940,38);
+  downloadCanvas(cv,"dafter-quest-"+id+"-checklist.png");
+}
+function exportCertificate(id){
+  const q=QUESTS.find(x=>x.id===id);if(!q)return;
+  const c=SAVE.completed[id]||{stars:3,rank:"Paperwork Pilot",score:100};
+  const cv=document.createElement("canvas");cv.width=1600;cv.height=1131;
+  const ctx=cv.getContext("2d");
+  ctx.fillStyle="#fffdf4";ctx.fillRect(0,0,1600,1131);
+  ctx.strokeStyle="#d8c3a0";ctx.lineWidth=14;ctx.strokeRect(36,36,1528,1059);
+  ctx.lineWidth=4;ctx.strokeRect(66,66,1468,999);
+  ctx.textAlign="center";ctx.fillStyle="#8a7a5c";
+  ctx.font="700 40px 'Courier Prime',monospace";ctx.fillText("D A F T E R   Q U E S T",800,180);
+  ctx.fillStyle="#1f3a5f";ctx.font="700 84px 'Zilla Slab',Georgia,serif";
+  ctx.fillText("Certificate of Completion",800,300);
+  ctx.fillStyle="#f2b632";ctx.font="92px sans-serif";
+  ctx.fillText("★".repeat(c.stars||3)+"☆".repeat(3-(c.stars||3)),800,430);
+  ctx.fillStyle="#26303a";ctx.font="42px 'DM Sans',sans-serif";
+  ctx.fillText("This certifies that a brave applicant conquered",800,530);
+  ctx.fillStyle="#1f3a5f";ctx.font="700 72px 'Zilla Slab',Georgia,serif";
+  wrapText(ctx,q.title,800,630,1300,80);
+  ctx.fillStyle="#26303a";ctx.font="42px 'DM Sans',sans-serif";
+  ctx.fillText("Rank: "+(c.rank||"Paperwork Pilot")+"  ·  Score "+(c.score||100)+"/100",800,760);
+  ctx.fillStyle="#6b4e12";ctx.font="600 56px Caveat,cursive";
+  ctx.fillText("Paperwork, conquered.",800,870);
+  ctx.fillStyle="#5a6a7a";ctx.font="30px 'DM Sans',sans-serif";
+  ctx.fillText("Built by Aijaz Shaikh · Educational guide — not an official service",800,1010);
+  ctx.save();ctx.translate(1290,900);ctx.rotate(-.21);
+  ctx.strokeStyle="#2e8b57";ctx.lineWidth=8;ctx.strokeRect(-190,-58,380,116);
+  ctx.fillStyle="#2e8b57";ctx.font="700 58px 'Courier Prime',monospace";
+  ctx.fillText("APPROVED ✓",0,20);ctx.restore();
+  downloadCanvas(cv,"dafter-quest-"+id+"-certificate.png");
+}
+
+/* ---------- Main loop & controls ---------- */
+let lastT=performance.now(),fpsCount=0,fpsTime=0,fps=60;
+function loop(now){
+  dtFrame=clamp((now-lastT)/1000,0,.05);lastT=now;
+  fpsCount++;fpsTime+=dtFrame;if(fpsTime>=.5){fps=Math.round(fpsCount/fpsTime);fpsCount=0;fpsTime=0}
+  updatePower(now);
+  const dt=dtFrame*CityFX.speed*(REDUCED?.35:1);
+  if(heroScene){const r=heroScene.cv.getBoundingClientRect();
+    if(r.bottom>0&&r.top<innerHeight){heroScene.update(dt);heroScene.draw()}}
+  if(gameScene&&$("#gameScreen").classList.contains("open")){gameScene.update(dt);gameScene.draw()}
+  if(DEBUG){const d=$("#debugPanel");d.style.display="block";
+    d.textContent="fps "+fps+" · agents "+((heroScene?heroScene.agents.length:0)+(gameScene?gameScene.agents.length:0))+
+      "\nmode "+(gameScene?gameScene.mode:"-")+" · step "+(G?G.stepIdx:"-")+
+      "\nquest "+(G?G.quest.id:"-")+" · token "+CityFX.token+
+      "\npower "+CityFX.power.toFixed(2)+" · rain "+CityFX.rain+" · lite "+LITE}
+  requestAnimationFrame(loop);
+}
+addEventListener("resize",()=>{if(heroScene){heroScene.resize();heroScene.populate()}
+  if(gameScene)gameScene.resize()});
+document.addEventListener("keydown",e=>{
+  if(!$("#gameScreen").classList.contains("open"))return;
+  if(/^[1-9]$/.test(e.key)){const b=$$("#stepPanel .choice")[+e.key-1];
+    if(b&&document.activeElement.tagName!=="INPUT")b.click()}
+  if(e.key==="Enter"&&document.activeElement.tagName!=="INPUT"){
+    const b=$("#contBtn");if(b&&!b.disabled)b.click()}
+});
+$("#soundBtn").onclick=e=>{AudioSys.init();AudioSys.muted=!AudioSys.muted;
+  e.currentTarget.setAttribute("aria-pressed",!AudioSys.muted);
+  e.currentTarget.textContent=AudioSys.muted?"🔇 Muted":"🔊 Sound";
+  if(AudioSys.music)AudioSys.music.muted=AudioSys.muted};
+$("#rainBtn").onclick=e=>{CityFX.rain=!CityFX.rain;
+  e.currentTarget.setAttribute("aria-pressed",CityFX.rain);
+  if(CityFX.rain)AudioSys.thunder();toast(CityFX.rain?"🌧️ Monsoon mode: umbrellas up!":"☀️ Rain cleared")};
+$("#liteBtn").onclick=e=>{LITE=!LITE;e.currentTarget.setAttribute("aria-pressed",LITE);
+  if(heroScene)heroScene.populate();if(gameScene)gameScene.populate();
+  toast(LITE?"🐢 Lite mode on — fewer people, same paperwork":"🚀 Full city mode")};
+$("#powerBtn").onclick=()=>{AudioSys.init();triggerPowerCut();
+  toast("💡 Power cut! Fan slowing… generator coughing…")};
+$("#ffBtn").onclick=e=>{CityFX.speed=CityFX.speed===1?6:1;
+  e.currentTarget.setAttribute("aria-pressed",CityFX.speed>1);
+  toast(CityFX.speed>1?"⏩ Time-lapse: the office day flies by":"▶️ Normal time")};
+$("#exitGameBtn").onclick=()=>{$("#gameScreen").classList.remove("open");
+  $("#quests").scrollIntoView({behavior:REDUCED?"auto":"smooth"})};
+$("#copyCodeBtn").onclick=async()=>{const code=passportCode();
+  try{await navigator.clipboard.writeText(code);toast("📋 Passport code copied — keep it safe!")}
+  catch(e){prompt("Copy your passport code:",code)}};
+$("#importCodeBtn").onclick=()=>{const code=prompt("Paste your passport code:");
+  if(code)toast(importCode(code)?"✅ Progress restored. Welcome back, Pilot!":"❌ That code didn't work.")};
+
+/* ---------- Init ---------- */
+(async function init(){
+  document.body.classList.add("loaded");
+  $("#liteBtn").setAttribute("aria-pressed",LITE);
+  heroScene=new CityScene($("#cityCanvas"));
+  renderQuests();renderBosses();renderWallet();drawFallbackPortraits();
+  requestAnimationFrame(loop);
+  await loadData();           /* swap in real data files when present */
+  renderQuests();renderBosses();renderWallet();
+  if(DEBUG)console.log("[DafterQuest] quests:",QUESTS.map(q=>q.id),"bosses:",BOSSES.length);
+})();
+</script>
+</body>
+</html>

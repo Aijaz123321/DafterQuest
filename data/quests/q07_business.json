@@ -1,0 +1,210 @@
+{
+  "id": "q07_business",
+  "title": "Register a Business",
+  "tagline": "From idea to official: name it, register it, open the account.",
+  "district": "business_bazaar",
+  "icon": "shop",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "Securities & Exchange Commission / registrar of firms (official websites) — verify before launch"
+  ],
+  "intake": [
+    {
+      "id": "structure",
+      "q": "What structure are you thinking?",
+      "options": [
+        "Sole proprietor",
+        "Partnership",
+        "Private company",
+        "Not sure yet"
+      ]
+    },
+    {
+      "id": "name",
+      "q": "Have you checked your business name is available?",
+      "options": [
+        "Checked, it is free",
+        "Have a shortlist",
+        "One name, fingers crossed"
+      ]
+    },
+    {
+      "id": "partners",
+      "q": "Are partners involved?",
+      "options": [
+        "Just me",
+        "Partner(s) with ID cards ready",
+        "Partner(s), documents pending"
+      ]
+    },
+    {
+      "id": "bank",
+      "q": "Do you need a business bank account?",
+      "options": [
+        "Yes, straight after",
+        "Later"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "type": "documents",
+      "where": "home",
+      "title": "Gather your documents",
+      "body": "Munshi polishes an imaginary shop sign. 'A business begins as a name and a folder. Make both solid.'",
+      "tip": "Requirements differ by structure — check the official registrar guidance for yours.",
+      "docs": [
+        {
+          "id": "national_id",
+          "label": "Owner/partners' ID cards (originals and copies)"
+        },
+        {
+          "id": "name_options",
+          "label": "Business name options, in order of preference"
+        },
+        {
+          "id": "address_proof",
+          "label": "Business address proof (rent agreement or ownership)"
+        },
+        {
+          "id": "partnership_deed",
+          "label": "Partnership deed, if registering a partnership"
+        },
+        {
+          "id": "photos",
+          "label": "Recent photos of owners/partners"
+        }
+      ],
+      "decoys": [
+        "A logo as the only document",
+        "A name identical to a famous brand",
+        "An address you have not actually rented"
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "counter",
+      "where": "business_bazaar",
+      "title": "Choose your structure",
+      "body": "The chatty clerk draws three doors: sole proprietor, partnership, company. 'Each door, different paperwork, different protection.'",
+      "tip": "Structure affects liability and tax; get professional advice for bigger ventures.",
+      "clerk": "chatty",
+      "choices": [
+        {
+          "text": "Compare structures and pick the one that fits your risk and size",
+          "correct": true,
+          "feedback": "'Sensible. Most small shops start simple and grow.'"
+        },
+        {
+          "text": "Pick whichever sounds most impressive",
+          "correct": false,
+          "feedback": "Impressive is not a legal structure."
+        },
+        {
+          "text": "Skip registration and just start selling",
+          "correct": false,
+          "feedback": "Unregistered means no business bank account and plenty of headaches."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "form",
+      "where": "business_bazaar",
+      "title": "Name reservation",
+      "body": "You submit your name options. The system checks availability. Filey holds his breath, which for a pigeon is dramatic.",
+      "tip": "Keep 3 name options ready; first choices are often taken."
+    },
+    {
+      "id": "s4",
+      "type": "boss",
+      "where": "business_bazaar",
+      "title": "Boss: The Wrong Stamp",
+      "body": "A giant rubber stamp with a grumpy face drips ink over your deed. Wrong stamp paper, wrong value, start again.",
+      "tip": "Confirm stamp paper requirements before buying; values vary by document and province.",
+      "boss": "boss_wrong_stamp"
+    },
+    {
+      "id": "s5",
+      "type": "queue",
+      "where": "business_bazaar",
+      "title": "Submit and wait",
+      "body": "Documents submitted, fee paid through official channels, receipt in folder. Processing typically takes days to a few weeks depending on structure.",
+      "tip": "Check the official site for the current amount and timelines."
+    },
+    {
+      "id": "s6",
+      "type": "payment",
+      "where": "business_bazaar",
+      "title": "Tax registration",
+      "body": "Next, register for tax as a business and get your NTN sorted. Munshi: 'The tax tower and the bazaar are neighbours. Visit both.'",
+      "tip": "Keep registration and tax documents together; banks ask for both."
+    },
+    {
+      "id": "s7",
+      "type": "twist",
+      "where": "business_bazaar",
+      "title": "Twist: name taken",
+      "body": "Your first-choice name belongs to a bakery two cities away. Option two, however, is free — and honestly catchier.",
+      "tip": "Shortlists save weeks. Always bring a shortlist."
+    },
+    {
+      "id": "s8",
+      "type": "outcome",
+      "where": "business_bazaar",
+      "title": "Registered!",
+      "body": "Certificate in hand, bank account next, signboard after. The bazaar applauds politely; the chai vendor insists on a free cup.",
+      "tip": "Renewals and annual filings exist — diary them now."
+    }
+  ],
+  "mistakes": [
+    "Choosing a name that is already taken",
+    "Wrong stamp paper value for the deed",
+    "Skipping tax registration after registering",
+    "No address proof for the business premises"
+  ],
+  "glossary": [
+    "sole proprietor",
+    "partnership deed",
+    "stamp paper",
+    "NTN",
+    "incorporation"
+  ],
+  "outcome": {
+    "stars": [
+      60,
+      80,
+      95
+    ],
+    "certificate": "cert_business",
+    "rank": [
+      "Rookie Applicant",
+      "Queue Survivor",
+      "Paperwork Pilot",
+      "Grand Munshi"
+    ]
+  },
+  "checklist": {
+    "documents": [
+      "Owners/partners' ID cards (originals + copies)",
+      "3 business name options",
+      "Business address proof",
+      "Partnership deed if applicable",
+      "Photos of owners/partners"
+    ],
+    "steps": [
+      "Choose structure (get advice if unsure)",
+      "Reserve/check business name",
+      "Prepare deed/documents on correct stamp paper",
+      "Submit and pay official fee",
+      "Register for tax (NTN)",
+      "Open business bank account"
+    ],
+    "tips": [
+      "Bring a name shortlist",
+      "Check the official site for the current amount",
+      "Diary annual filings and renewals"
+    ]
+  }
+}

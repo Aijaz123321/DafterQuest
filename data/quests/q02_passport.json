@@ -1,0 +1,216 @@
+{
+  "id": "q02_passport",
+  "title": "Get a Passport",
+  "tagline": "The little green book that opens big doors.",
+  "district": "passport_plaza",
+  "icon": "passport",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "Directorate General of Immigration & Passports (official website) — verify before launch"
+  ],
+  "intake": [
+    {
+      "id": "type",
+      "q": "New passport, renewal, or lost?",
+      "options": [
+        "Brand new",
+        "Renewal",
+        "Lost passport",
+        "Urgent travel coming up"
+      ]
+    },
+    {
+      "id": "minor",
+      "q": "Is the applicant under 18?",
+      "options": [
+        "Yes, a child",
+        "No, an adult"
+      ]
+    },
+    {
+      "id": "id",
+      "q": "Is your national ID card valid and up to date?",
+      "options": [
+        "Yes",
+        "Expired",
+        "Details need correction first"
+      ]
+    },
+    {
+      "id": "photo",
+      "q": "Do you have recent photos with a plain background?",
+      "options": [
+        "Yes",
+        "No, will take them there"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "type": "documents",
+      "where": "home",
+      "title": "Gather your documents",
+      "body": "Munshi lines up your papers like aircraft on a runway. 'Passport office loves order. Give it order.'",
+      "tip": "Requirements differ for new, renewal, lost and minor cases — check the official site for yours.",
+      "docs": [
+        {
+          "id": "national_id",
+          "label": "National ID card (original and copy)"
+        },
+        {
+          "id": "old_passport",
+          "label": "Old passport, if renewing"
+        },
+        {
+          "id": "photos",
+          "label": "Recent photos, plain light background"
+        },
+        {
+          "id": "birth_cert",
+          "label": "Birth certificate for a minor applicant"
+        },
+        {
+          "id": "fee_challan",
+          "label": "Fee payment slip (challan) from the correct bank/channel"
+        }
+      ],
+      "decoys": [
+        "An expired ID card",
+        "A wedding photo with everyone cropped out",
+        "Last year's fee slip for a different amount"
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "payment",
+      "where": "passport_plaza",
+      "title": "Pay the fee the right way",
+      "body": "The fee goes through the official bank or payment channel with a challan — a payment slip with your details on it. Wrong details, wrong queue, long day.",
+      "tip": "Check the official site for the current amount and accepted payment channels."
+    },
+    {
+      "id": "s3",
+      "type": "queue",
+      "where": "passport_plaza",
+      "title": "Token and queue",
+      "body": "Passport Plaza hums. Filey does a lap of the courtyard and lands near the entrance queue, looking official.",
+      "tip": "Keep your challan and ID together; they will be asked for together."
+    },
+    {
+      "id": "s4",
+      "type": "counter",
+      "where": "passport_plaza",
+      "title": "At the counter",
+      "body": "The strict clerk aligns your papers with a ruler. 'Challan?' One word, full sentence energy.",
+      "tip": "Answer briefly and hand over exactly what is asked.",
+      "clerk": "strict",
+      "choices": [
+        {
+          "text": "Present ID, challan and copies in order",
+          "correct": true,
+          "feedback": "A nod. From this clerk, a nod is a standing ovation."
+        },
+        {
+          "text": "Ask if it can be done without the challan",
+          "correct": false,
+          "feedback": "The ruler stops moving. The answer is no, in several languages."
+        },
+        {
+          "text": "Offer to pay cash at the counter instead",
+          "correct": false,
+          "feedback": "Fees go through official channels only. The clerk points at the sign."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "boss",
+      "where": "passport_plaza",
+      "title": "Boss: The Challan Serpent",
+      "body": "A long paper slip uncoils across the counter, curling at the edges, hissing bank stamps.",
+      "tip": "Check name, ID number and amount on the challan before you queue.",
+      "boss": "boss_challan"
+    },
+    {
+      "id": "s6",
+      "type": "photo",
+      "where": "passport_plaza",
+      "title": "Photo and biometrics",
+      "body": "Plain background, face centred, no shadows. This photo will judge you at airports for years. Smile like a person who queues well.",
+      "tip": "Remove glasses if asked; glare ruins passport photos."
+    },
+    {
+      "id": "s7",
+      "type": "form",
+      "where": "passport_plaza",
+      "title": "Check every detail",
+      "body": "Name spelling, date of birth, place of birth. Munshi: 'A passport typo travels further than you do.'",
+      "tip": "Read the printed details before you sign or confirm."
+    },
+    {
+      "id": "s8",
+      "type": "twist",
+      "where": "passport_plaza",
+      "title": "Twist: verification questions",
+      "body": "An officer asks a few questions to verify your details. Calm, honest answers. This is routine, not a quiz show.",
+      "tip": "Answer with the details on your documents, exactly as written."
+    },
+    {
+      "id": "s9",
+      "type": "outcome",
+      "where": "passport_plaza",
+      "title": "Track and collect",
+      "body": "You get a receipt with a tracking reference. Delivery or collection typically takes days to a few weeks depending on category — urgent categories exist; check the official site.",
+      "tip": "Keep the receipt until the passport is physically in your hand."
+    }
+  ],
+  "mistakes": [
+    "Paying the fee on a challan with wrong details",
+    "Expired ID card discovered at the counter",
+    "Photos with busy backgrounds or glare",
+    "Not checking spelling before confirming"
+  ],
+  "glossary": [
+    "challan",
+    "biometrics",
+    "attested copy",
+    "token",
+    "verification"
+  ],
+  "outcome": {
+    "stars": [
+      60,
+      80,
+      95
+    ],
+    "certificate": "cert_passport",
+    "rank": [
+      "Rookie Applicant",
+      "Queue Survivor",
+      "Paperwork Pilot",
+      "Grand Munshi"
+    ]
+  },
+  "checklist": {
+    "documents": [
+      "National ID card (original + copy)",
+      "Old passport if renewing",
+      "Recent photos, plain background",
+      "Fee challan from the correct channel",
+      "Birth certificate for minors"
+    ],
+    "steps": [
+      "Check your category's requirements on the official site",
+      "Pay the fee via the official channel; verify challan details",
+      "Token, queue, counter check",
+      "Photo, fingerprints and detail check",
+      "Keep receipt, track, collect or receive delivery"
+    ],
+    "tips": [
+      "Check the official site for the current amount",
+      "Spell-check like your trip depends on it — it does",
+      "Arrive early with everything in one folder"
+    ]
+  }
+}

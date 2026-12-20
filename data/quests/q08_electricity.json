@@ -1,0 +1,209 @@
+{
+  "id": "q08_electricity",
+  "title": "Electricity Connection",
+  "tagline": "New home, new shop, one meter to rule the bill.",
+  "district": "utility_hub",
+  "icon": "bulb",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "Local electricity distribution company (official website) — verify before launch"
+  ],
+  "intake": [
+    {
+      "id": "kind",
+      "q": "Home or shop connection?",
+      "options": [
+        "Home",
+        "Shop / commercial",
+        "Shifting an existing connection"
+      ]
+    },
+    {
+      "id": "ownership",
+      "q": "Do you own or rent the premises?",
+      "options": [
+        "Own it",
+        "Renting, with landlord documents",
+        "Renting, landlord is abroad"
+      ]
+    },
+    {
+      "id": "load",
+      "q": "Roughly how much load do you need?",
+      "options": [
+        "Basic home use",
+        "Home with ACs",
+        "Shop equipment"
+      ]
+    },
+    {
+      "id": "wiring",
+      "q": "Is internal wiring ready for inspection?",
+      "options": [
+        "Yes, electrician-approved",
+        "Not yet"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "type": "documents",
+      "where": "home",
+      "title": "Gather your documents",
+      "body": "Munshi flicks a torch on and off. 'Soon, this will be unnecessary. Folder first, light later.'",
+      "tip": "Requirements vary by company and connection type — check your distribution company's official guidance.",
+      "docs": [
+        {
+          "id": "national_id",
+          "label": "Applicant ID card (original and copy)"
+        },
+        {
+          "id": "ownership",
+          "label": "Ownership documents or rent agreement with owner consent"
+        },
+        {
+          "id": "site_plan",
+          "label": "Simple site/house plan if asked"
+        },
+        {
+          "id": "neighbour_bill",
+          "label": "Neighbour's electricity bill copy (reference), if asked"
+        },
+        {
+          "id": "form",
+          "label": "Connection application form"
+        }
+      ],
+      "decoys": [
+        "A candle as proof of address",
+        "Someone else's meter number",
+        "A rent agreement with no owner details"
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "queue",
+      "where": "utility_hub",
+      "title": "Submit the application",
+      "body": "Utility Hub: long counters, longer fans, and a board of token numbers. Filey perches on a (switched-off) transformer model.",
+      "tip": "Ask for the application reference number and note it down."
+    },
+    {
+      "id": "s3",
+      "type": "counter",
+      "where": "utility_hub",
+      "title": "At the counter",
+      "body": "The sleepy clerk wakes with professional speed. 'New connection? Documents, then survey. The surveyor visits, then demand notice.'",
+      "tip": "Confirm your phone number twice; the surveyor will call it.",
+      "clerk": "sleepy",
+      "choices": [
+        {
+          "text": "Submit documents and confirm your phone number clearly",
+          "correct": true,
+          "feedback": "'Survey within some days. Keep the phone near.'"
+        },
+        {
+          "text": "Give a phone number you rarely check",
+          "correct": false,
+          "feedback": "The surveyor called. Twice. The meter waits."
+        },
+        {
+          "text": "Ask to skip the site survey",
+          "correct": false,
+          "feedback": "No survey, no connection. The wires must be checked."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "twist",
+      "where": "utility_hub",
+      "title": "Twist: the survey visit",
+      "body": "The surveyor measures, checks wiring readiness, and notes the load. Tea is offered; measurements continue regardless.",
+      "tip": "Have an adult present who knows where the meter should go."
+    },
+    {
+      "id": "s5",
+      "type": "boss",
+      "where": "utility_hub",
+      "title": "Boss: The Token Dragon",
+      "body": "A serpent of paper tokens coils around the payment counter, digits glowing. Your number is close. So close.",
+      "tip": "Keep your token and demand notice together; both are asked for.",
+      "boss": "boss_token_dragon"
+    },
+    {
+      "id": "s6",
+      "type": "payment",
+      "where": "utility_hub",
+      "title": "Demand notice and payment",
+      "body": "The demand notice states the official charges for your connection. Pay through the bank/official channel before its expiry date.",
+      "tip": "Check the notice for the current amount and due date; expired notices mean re-issue."
+    },
+    {
+      "id": "s7",
+      "type": "queue",
+      "where": "utility_hub",
+      "title": "Meter installation queue",
+      "body": "Paid and waiting: the installation team schedules your meter. Typically days to a few weeks, depending on area and workload.",
+      "tip": "Keep the payment receipt ready for the installation team."
+    },
+    {
+      "id": "s8",
+      "type": "outcome",
+      "where": "utility_hub",
+      "title": "Lights on!",
+      "body": "The meter clicks, the fan spins, Munshi does a small dignified dance. First bill arrives next cycle — check the reading matches.",
+      "tip": "Photograph the meter reading on day one."
+    }
+  ],
+  "mistakes": [
+    "Missing owner consent for rented premises",
+    "Unreachable phone number for the surveyor",
+    "Letting the demand notice expire unpaid",
+    "Wiring not ready at inspection"
+  ],
+  "glossary": [
+    "demand notice",
+    "meter",
+    "load",
+    "survey",
+    "distribution company"
+  ],
+  "outcome": {
+    "stars": [
+      60,
+      80,
+      95
+    ],
+    "certificate": "cert_electricity",
+    "rank": [
+      "Rookie Applicant",
+      "Queue Survivor",
+      "Paperwork Pilot",
+      "Grand Munshi"
+    ]
+  },
+  "checklist": {
+    "documents": [
+      "Applicant ID card (original + copy)",
+      "Ownership papers or rent agreement + owner consent",
+      "Site plan if asked",
+      "Neighbour bill copy if asked",
+      "Application form"
+    ],
+    "steps": [
+      "Check requirements with your distribution company",
+      "Submit application; note reference number",
+      "Site survey visit",
+      "Receive demand notice; pay before expiry via official channel",
+      "Meter installation",
+      "Photograph first reading; check first bill"
+    ],
+    "tips": [
+      "Keep your phone reachable for the surveyor",
+      "Check the demand notice for the current amount",
+      "Photograph the meter on installation day"
+    ]
+  }
+}
